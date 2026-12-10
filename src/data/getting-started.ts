@@ -154,6 +154,7 @@ export const PROVIDERS = [
   "GitHub Models",
   "Cursor",
   "OpenCode",
+  "Claude Code",
   "OpenAI",
   "Anthropic",
   "Gemini",

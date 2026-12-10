@@ -267,7 +267,7 @@ const SETTING_RULES: [area: string, test: RegExp][] = [
   ["diagnostics", /^(telemetry\.|debug$)/],
   ["connections", /^(connections$|sentinel\.)/],
   ["mcp", /^mcp\./],
-  ["ai", /^(ai|opencode)/],
+  ["ai", /^(ai|opencode|claudeCode)/],
   ["schema", /^dbIndex\./],
   ["explorer", /^(ddlViewer\.|autoRefresh\.)/],
   ["performance", /^performance\.slowQueryThresholdMs$/],
