@@ -1,6 +1,6 @@
 # Canvas → site pages
 
-The NexQL sites (this one, `nexql-mcp`, `nexql-themes`, `nexql-desktop`) share one design, kept as a
+The four NexQL sites (`nexql`, `nexql-mcp`, `nexql-themes`, `nexql-desktop`) share one design, kept as a
 design canvas. Its pages live in `design/canvas/*.dc.html`: plain HTML with `{{holes}}`, `<sc-for>` /
 `<sc-if>` blocks, and a small component class.
 
