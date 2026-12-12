@@ -8,12 +8,16 @@
 import "../styles/nexql-web.css";
 import "../canvas/canvas.css";
 import Head from "./Head.astro";
+import type { Props as HeadProps } from "./Head.astro";
+
+type Props = HeadProps;
+const props: Props = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Head {...Astro.props}><slot name="head" slot="head" /></Head>
+    <Head {...props}><slot name="head" slot="head" /></Head>
     <style is:global>
       html, body { margin: 0; }
       body { min-height: 100vh; }
