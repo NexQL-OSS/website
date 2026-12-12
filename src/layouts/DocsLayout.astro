@@ -1,7 +1,7 @@
 ---
 /**
  * Docs shell for /docs/*, /features/*, /privacy and /terms. Modelled on the
- * NexQL MCP docs layout: BaseLayout + SiteHeader + SiteFooter, a sidebar with
+ * Docs layout: BaseLayout + the NexQL family header/footer (canvas/Chrome.js), a sidebar with
  * the docs navigation (Getting started, Guides, Features, Reference; a
  * disclosure on phones), a breadcrumb, the page, and previous / next links.
  * The navigation lives in data/docs.ts (DOCS_NAV).
@@ -17,8 +17,9 @@
  * inside <div class="prose">.
  */
 import BaseLayout from "./BaseLayout.astro";
-import SiteHeader from "../components/SiteHeader.astro";
-import SiteFooter from "../components/SiteFooter.astro";
+import Chrome from "../canvas/Chrome.js";
+import "../styles/nexql-web.css";
+import "../canvas/canvas.css";
 import { DOCS_NAV } from "../data/docs";
 
 interface Link {
@@ -46,7 +47,7 @@ const onFeatures = path === "/features" || path.startsWith("/features/");
 ---
 
 <BaseLayout {title} {description} {canonical}>
-  <SiteHeader />
+  <Chrome client:load site="vsc" />
   <div class:list={["wrap", "docs", { "docs--solo": !sidebar }]}>
     {
       sidebar && (
@@ -156,7 +157,7 @@ const onFeatures = path === "/features" || path.startsWith("/features/");
       }
     </main>
   </div>
-  <SiteFooter />
+  <Chrome client:visible site="vsc" part="footer" />
 </BaseLayout>
 
 <script>

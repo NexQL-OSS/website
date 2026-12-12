@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexQL Desktop — Download</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1388fa4dc3b55cee78d18e33deeab668">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* NexQL Desktop — Instrument: graphite, cyan phosphor, keycaps with lamps, hairline rulers. Amber stays reserved for WRITE / PROD. */
+.th.site-desk { --bg: #0a0d12; --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; --lit: rgba(127,214,232,.07);
+  --glow-a: rgba(64,170,200,.15); --glow-b: rgba(80,112,214,.12); --glow-c: rgba(127,214,232,.08);
+  --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(64,170,200,.15), transparent 62%), radial-gradient(700px 420px at 0% 30%, rgba(80,112,214,.08), transparent 60%), #0a0d12;
+  --tick: rgba(127,214,232,.16); }
+.th.light.site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
+  --accent: #0b6c80; --accent-hi: #0d7d94; --accent-ink: #f5fbfc; --lit: rgba(11,108,128,.06); --tick: rgba(11,108,128,.18);
+  --glow-a: rgba(11,108,128,.10); --glow-b: rgba(80,112,214,.07); --glow-c: rgba(11,108,128,.06);
+  --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(11,108,128,.10), transparent 62%), #f2f4f6; }
+.th.site-desk .ed, .th.light.site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; }
+.site-desk h1, .site-desk h2 { font-weight: 500 !important; letter-spacing: -0.035em !important; }
+.site-desk .em { font-family: 'Space Grotesk', sans-serif; font-style: normal; font-weight: 500; color: var(--accent); }
+
+/* ruler: hairline ticks every 8px, a taller one every 64px */
+.site-desk .ruler { height: 14px; background: repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent) 0 1px, transparent 1px 64px);
+  background-size: 100% 6px, 100% 14px; background-repeat: repeat-x; background-position: 0 100%, 0 100%; opacity: .8; }
+
+/* keycap — ric-v/design-tokens physics: bevel, 4px ledge, spring press, glowing segment lamp */
+.site-desk .key { position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 16px 14px; min-width: 0; border-radius: 14px; text-align: left;
+  background: var(--control-bg); border: 1px solid; border-color: var(--bevel); color: var(--fg); font: 500 14px 'Space Grotesk', sans-serif;
+  box-shadow: var(--control-shadow), 0 4px 0 var(--ledge); transition: transform .14s var(--quick), box-shadow .2s var(--quick), background .2s; }
+.site-desk .key:hover { background: var(--control-bg-hover); box-shadow: var(--control-shadow-hover), 0 4px 0 var(--ledge); }
+.site-desk .key:active { transform: translateY(4px); box-shadow: var(--control-shadow-active), 0 0 0 var(--ledge); }
+.site-desk .key .lamp { position: absolute; top: 9px; right: 12px; width: 18px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent); transition: background .3s, box-shadow .3s; }
+.site-desk .key[aria-pressed="true"] { transform: translateY(2px); box-shadow: var(--control-shadow), 0 2px 0 var(--ledge); }
+.site-desk .key[aria-pressed="true"] .lamp { background: var(--accent); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 70%, transparent); }
+.site-desk .key .kl { font-size: 13px; color: var(--muted); }
+.site-desk .cap { font: 500 12px 'JetBrains Mono', monospace; min-width: 22px; text-align: center; padding: 5px 8px; border-radius: 7px; color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); border: 1px solid var(--line-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 var(--ledge); }
+
+/* section label = the keys that do it */
+.site-desk .klbl { display: inline-flex; align-items: center; gap: 6px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .04em; color: var(--faint); }
+.site-desk .klbl kbd { color: var(--accent); }
+
+/* native window (always dark, sized in em so it scales with its column) */
+.site-desk .wwrap { container-type: inline-size; }
+.site-desk .win { font-size: calc(100cqw / 73.75); border-radius: .8em; overflow: hidden; background: #0c1016; border: 1px solid #232b37; color: #c9d1d9;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5), 0 40px 90px -30px rgba(0,0,0,.9), 0 0 60px -10px rgba(64,170,200,.25), inset 0 1px 0 rgba(255,255,255,.08); }
+.site-desk .win .mono { font-family: 'JetBrains Mono', monospace; }
+@keyframes rowin { from { opacity: 0; transform: translateX(-.6em); } to { opacity: 1; transform: none; } }
+@keyframes barin { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes palin { from { opacity: 0; transform: translate(-50%, -.6em) scale(.98); } to { opacity: 1; transform: translate(-50%, 0); } }
+.site-desk .row-in { animation: rowin .38s var(--ease) both; }
+.site-desk .bar-in { transform-origin: left; animation: barin .7s var(--ease) both; }
+.site-desk .seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--well); box-shadow: var(--well-shadow); border: 1px solid var(--line); }
+.site-desk .seg button { cursor: pointer; border: 0; padding: 8px 14px; border-radius: 9px; background: transparent; color: var(--muted); font: 500 13px 'JetBrains Mono', monospace; transition: background .2s, color .2s, box-shadow .2s; }
+.site-desk .seg button[aria-pressed="true"] { background: var(--control-bg); color: var(--fg); box-shadow: var(--control-shadow); }
+.site-desk .tile { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-1); }
+
+</style>
+</helmet>
+<div class="th site-desk {{rootCls}}" style="min-height: 100vh; overflow-x: clip">
+
+<dc-import name="Header" site="desk" active="DeskGet.dc.html" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
+
+<section style="max-width: 1236px; margin: 0 auto; padding: 96px 28px 0">
+<div class="enter" style="display: flex; flex-direction: column; gap: 18px; max-width: 780px">
+<span class="klbl"><kbd>v0.1</kbd> public beta</span>
+<h1 style="margin: 0; font-size: clamp(42px, 6vw, 76px); line-height: 1">Download the beta. <span class="em">It’s one file.</span></h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted)">No installer and no runtime to set up — unpack it and open it. Pick your computer:</p>
+</div>
+
+<div role="radiogroup" aria-label="Your computer" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px">
+<sc-for list="{{oses}}" as="o" hint-placeholder-count="3"><button class="key" role="radio" aria-checked="{{o.on}}" aria-pressed="{{o.on}}" onClick="{{o.go}}"><span class="lamp"></span><span style="font-size: 19px; font-weight: 500">{{o.t}}</span><span class="mono" style="font-size: 12px; color: var(--faint); overflow-wrap: anywhere">{{o.file}}</span></button></sc-for>
+</div>
+
+<div class="card" style="margin-top: 22px; padding: clamp(20px, 3vw, 32px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="{{dlHref}}" style="align-self: flex-start; max-width: 100%; padding: 14px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; white-space: normal">↓ Download for {{osName}}</a>
+<span class="mono" style="font-size: 12px; color: var(--faint); overflow-wrap: anywhere">{{fileName}} · from GitHub Releases</span>
+<ol style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><li style="display: flex; gap: 14px; align-items: flex-start"><span class="cap" style="flex-shrink: 0">{{s.n}}</span><span style="font-size: 15px; line-height: 1.6; color: var(--prose); overflow-wrap: anywhere">{{s.t}}</span></li></sc-for>
+</ol>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="padding: 16px 18px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 8%, transparent); display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; font-weight: 500; color: var(--fg)">Early builds aren’t code-signed yet</span>
+<span style="font-size: 14.5px; line-height: 1.6; color: var(--muted)">{{signNote}}</span>
+</div>
+<div class="well" style="padding: 16px 18px; border-radius: 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; font-weight: 500; color: var(--fg)">For the psql pane and backups</span>
+<span style="font-size: 14.5px; line-height: 1.6; color: var(--muted)">NexQL uses your own <span class="mono" style="font-size: 13px">psql</span>, <span class="mono" style="font-size: 13px">pg_dump</span> and <span class="mono" style="font-size: 13px">pg_restore</span>. It finds them on your PATH, or set <span class="mono" style="font-size: 13px">pg_tools_dir</span> in Settings.</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DOCTOR -->
+<section style="max-width: 1236px; margin: 0 auto; padding: 130px 28px 0">
+<div class="sr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span class="klbl"><kbd>--doctor</kbd> ten-second check</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05">Check it before <span class="em">you connect anything.</span></h2>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.65; color: var(--muted)">The doctor prints where NexQL keeps its files, how many profiles it found, and which PostgreSQL tools it will use. It reads no passwords.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{flags}}" as="f" hint-placeholder-count="3"><button class="tb" onClick="{{f.go}}" aria-pressed="{{f.on}}" style="padding: 8px 14px; border-radius: 999px; border: 1px solid {{f.line}}; background: {{f.bg}}; color: {{f.c}}; font: 500 13px 'JetBrains Mono', monospace">{{f.t}}</button></sc-for></div>
+<span style="font-size: 14.5px; line-height: 1.6; color: var(--muted)">{{flagNote}}</span>
+</div>
+<div class="ed" style="border-radius: 14px; background: #090c12; border: 1px solid #222a37; box-shadow: var(--shadow-3); overflow: hidden">
+<div class="mono" style="height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 12px; color: #7d8590; border-bottom: 1px solid #1a212c"><span style="width: 9px; height: 9px; border-radius: 50%; background: #2f3848"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #2f3848"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #2f3848"></span><span style="margin-left: 8px">Terminal</span></div>
+<pre class="mono" style="margin: 0; padding: 18px 20px; font-size: 13px; line-height: 1.85; color: #c9d1d9; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #7fd6e8">$</span> {{termCmd}}
+<sc-for list="{{termOut}}" as="l" hint-placeholder-count="6"><span style="display: block; color: {{l.c}}">{{l.t}}</span></sc-for></pre>
+</div>
+</div>
+</section>
+
+<!-- FIRST RUN -->
+<section style="max-width: 1236px; margin: 0 auto; padding: 130px 28px 0">
+<div class="sr" style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<span class="klbl"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> first run</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05">From open to first plan <span class="em">in four keys.</span></h2>
+</div>
+<div class="sr" style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px">
+<sc-for list="{{first}}" as="f" hint-placeholder-count="4"><div class="tile lit" onMouseMove="{{lit}}" style="display: flex; flex-direction: column; gap: 12px"><span style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{f.caps}}" as="c" hint-placeholder-count="2"><span class="cap">{{c.t}}</span></sc-for></span><span style="font-size: 17px; font-weight: 500; color: var(--fg)">{{f.t}}</span><span style="font-size: 14px; line-height: 1.55; color: var(--muted)">{{f.d}}</span></div></sc-for>
+</div>
+</section>
+
+<!-- FILES -->
+<section style="max-width: 1236px; margin: 0 auto; padding: 130px 28px 0">
+<div class="sr" style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<span class="klbl"><kbd>~/.config/nexql</kbd> what it keeps</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05">Every file it writes, <span class="em">in plain view.</span></h2>
+</div>
+<div class="sr card" style="margin-top: 28px; overflow: hidden">
+<sc-for list="{{files}}" as="f" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 6px 24px; padding: 16px 22px; border-top: 1px solid var(--hair)"><span class="mono" style="font-size: 13px; color: var(--accent); overflow-wrap: anywhere">{{f.p}}</span><span style="font-size: 14.5px; line-height: 1.55; color: var(--prose)">{{f.d}}</span></div></sc-for>
+</div>
+</section>
+
+<!-- FIXES -->
+<section style="max-width: 860px; margin: 0 auto; padding: 130px 28px 0">
+<div class="sr" style="text-align: center"><span class="klbl"><kbd>?</kbd> if something’s off</span><h2 style="margin: 14px 0 26px; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.06">Known limits, <span class="em">said plainly.</span></h2></div>
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid var(--line)">
+<button class="tb" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; border: 0; background: transparent; color: var(--fg); font: 400 17px 'Space Grotesk', sans-serif; text-align: left">{{q.q}}<span class="cap" aria-hidden="true" style="transform: rotate({{q.rot}}deg); transition: transform .5s var(--spring)">+</span></button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><div class="msg" style="margin: 0 0 20px; font-size: 15px; line-height: 1.65; color: var(--muted)">{{q.a}}<span class="mono" style="display: block; margin-top: 8px; color: var(--accent); font-size: 12.5px; overflow-wrap: anywhere">{{q.code}}</span></div></sc-if>
+</div>
+</sc-for>
+<p style="margin: 24px 0 0; font-size: 15px; text-align: center"><a href="https://github.com/NexQL-OSS/desktop/issues">Found something else? Tell us ↗</a></p>
+</section>
+
+<div style="padding-top: 130px"><dc-import name="NextStep" href="DeskHome.dc.html" title="Not sure yet?" em="Press a few keys first." sub="The home page runs a live window: run, explain, the palette and the READ guard — on sample data." cta="Try the keys" in-page="{{ true }}" hint-size="100%,360px"></dc-import></div>
+<dc-import name="Footer" site="desk" in-page="{{ true }}" hint-size="100%,330px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["system","dark","light"],"default":"system","section":"Brand"},"motion":{"editor":"boolean","default":true,"section":"Brand"},"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  brand() {
+    const P = this.props;
+    if (P.theme !== this._pt) { this._pt = P.theme; if (this._th !== undefined) this._th = P.theme || 'system'; }
+    if (this._th === undefined) { let v = null; try { v = localStorage.getItem('nexql-desktop-theme'); } catch (e) {} this._th = v || P.theme || 'system'; }
+    let sys = false; try { sys = window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) {}
+    const light = this._th === 'light' || (this._th === 'system' && sys);
+    const ac = { periwinkle: ' ac-peri', mint: ' ac-mint' }[P.accent] || '';
+    return {
+      rootCls: (light ? 'light' : '') + ac + (P.motion === false ? ' still' : ''), theme: this._th,
+      setTheme: (v) => { this._th = v; try { localStorage.setItem('nexql-desktop-theme', v); } catch (e) {} this.forceUpdate(); },
+      lit: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); },
+      mag: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--tx', ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px'); el.style.setProperty('--ty', ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px'); },
+      unmag: (e) => { e.currentTarget.style.setProperty('--tx', '0px'); e.currentTarget.style.setProperty('--ty', '0px'); }
+    };
+  }
+  constructor(p) { super(p); this.state = { os: 0, flag: 0, faq: 0 }; }
+  componentDidMount() { try { const u = (navigator.userAgent || '').toLowerCase(); const os = u.includes('windows') ? 2 : u.includes('mac') ? 0 : u.includes('linux') ? 1 : 0; if (os !== this.state.os) this.setState({ os }); } catch (e) {} }
+  renderVals() {
+    const B = this.brand(), s = this.state;
+    const OS = [['macOS', 'Apple silicon', 'nexql-desktop-macos-arm64.tar.gz', ['Double-click the download to unpack it.', 'Open nexql-desktop. The first time, macOS stops it: open System Settings › Privacy & Security and choose Open Anyway.', 'It opens on an empty workspace. Add a connection — or import yours.'], 'macOS will say the app is from an unidentified developer. That’s expected for the beta; signed builds come before 1.0.'],
+      ['Linux', 'x86_64', 'nexql-desktop-linux-x86_64.tar.gz', ['tar xzf nexql-desktop-linux-x86_64.tar.gz', './nexql-desktop — it needs a Vulkan driver and a Wayland or X11 session.', 'It opens on an empty workspace. Add a connection — or import yours.'], 'Each release ships SHA256SUMS.txt, so you can check the download. An AppImage and an Arch PKGBUILD are being prepared.'],
+      ['Windows', 'x64', 'nexql-desktop-windows-x86_64.zip', ['Right-click the zip and choose Extract All.', 'Open nexql-desktop.exe. If SmartScreen appears, choose More info › Run anyway.', 'It opens on an empty workspace. Add a connection — or import yours.'], 'Windows SmartScreen will warn about an unknown publisher. That’s expected for the beta; Authenticode signing comes before 1.0.']];
+    const o = OS[s.os];
+    const FL = [['--doctor', 'Where files live, profiles found, which psql/pg_dump/pg_restore it will use.'], ['--gpu-info', 'Your display session and GPU devices — the first thing to share if the window looks wrong (Linux).'], ['--diagnostics-bundle', 'A secret-free JSON report (file mode 0600) to attach to an issue. No passwords, no SQL.']];
+    const OUT = [
+      [['=== NexQL Desktop Doctor ===', '#e6edf3'], ['version=0.1.0', '#c9d1d9'], ['config_path=~/.config/nexql/config.toml', '#c9d1d9'], ['data_dir=~/.local/share/nexql', '#c9d1d9'], ['profiles_loaded=3', '#7ee8a8'], ['tool_psql=psql (PostgreSQL) 17.2 (/usr/bin/psql, source=PATH)', '#c9d1d9'], ['tool_pg_dump=pg_dump (PostgreSQL) 17.2 (/usr/bin/pg_dump, source=PATH)', '#c9d1d9'], ['tool_pg_restore=not_found (install or set pg_tools_dir)', '#f5b23a']],
+      [['=== NexQL Desktop GPU & Session Diagnostics ===', '#e6edf3'], ['XDG_SESSION_TYPE=wayland', '#c9d1d9'], ['WAYLAND_DISPLAY=wayland-0', '#c9d1d9'], ['DISPLAY=:0', '#c9d1d9'], ['DRI_PRIME=<unset>', '#7d8590'], ['VK_ICD_FILENAMES=<unset>', '#7d8590'], ['-- /dev/dri --', '#7d8590'], ['  /dev/dri/card1', '#c9d1d9'], ['  /dev/dri/renderD128', '#c9d1d9']],
+      [['diagnostics_bundle=~/.local/share/nexql/nexql-diagnostics-20261212_093000.json', '#7ee8a8'], ['# version, theme count, PG tool resolution, session type,', '#7d8590'], ['# update channel, keymap preset, telemetry opt-in', '#7d8590'], ['# no passwords · no SSH keys · no SQL · mode 0600', '#7d8590']]];
+    return { ...B,
+      oses: OS.map((x, i) => ({ t: x[0] + ' · ' + x[1], file: x[2], on: s.os === i, go: () => this.setState({ os: i }) })),
+      osName: o[0] + ' (' + o[1] + ')', fileName: o[2], dlHref: 'https://github.com/NexQL-OSS/desktop/releases/latest/download/' + o[2],
+      steps: o[3].map((t, i) => ({ n: i + 1, t })), signNote: o[4],
+      flags: FL.map((f, i) => { const on = s.flag === i; return { t: f[0], on, go: () => this.setState({ flag: i }), line: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'color-mix(in srgb, var(--accent) 12%, transparent)' : 'transparent', c: on ? 'var(--fg)' : 'var(--muted)' }; }),
+      flagNote: FL[s.flag][1], termCmd: 'nexql-desktop ' + FL[s.flag][0], termOut: OUT[s.flag].map(l => ({ t: l[0], c: l[1] })),
+      first: [[['+'], 'Add a connection', 'Paste a URL, or import from pgAdmin, DBeaver, pg_service.conf, .pgpass or the VS Code extension.'], [['READ'], 'It opens read-only', 'Every new connection starts in READ. A profile’s ceiling can keep it there for good.'], [['Ctrl', 'Enter'], 'Run', 'One result tab per statement. Ctrl+K finds anything else.'], [['Ctrl', 'Shift', 'Enter'], 'Explain', 'The plan as a tree, with the bottleneck marked.']].map(f => ({ caps: f[0].map(t => ({ t })), t: f[1], d: f[2] })),
+      files: [['~/.config/nexql/config.toml', 'Connection profiles — shared with NexQL MCP and the VS Code extension. No passwords.'], ['~/.config/nexql/settings.json', 'Theme, privacy mode, result memory, autocomplete. Comments allowed.'], ['~/.config/nexql/keymap.json', 'Your key overrides, e.g. {"run": "f5"}.'], ['~/.config/nexql/themes/', 'Custom themes.'], ['~/.config/nexql/mcp-clients.json', 'AI programs you have approved to attach.'], ['~/.local/share/nexql/', 'Encrypted state: history, saved queries, open tabs, the write audit log. Key in your OS keyring.']].map(f => ({ p: f[0], d: f[1] })),
+      faq: [['The window is blank or looks wrong', 'NexQL draws on the GPU. Update your graphics driver; on Linux make sure Vulkan is installed. Then share your session details in an issue:', 'nexql-desktop --gpu-info'],
+        ['The psql pane or backup can’t find PostgreSQL tools', 'Install the PostgreSQL client tools, or point NexQL at them with pg_tools_dir in Settings. The doctor shows what it found.', 'nexql-desktop --doctor'],
+        ['I can’t edit cells behind PgBouncer', 'Behind a transaction-mode pooler, column types are known only for SELECT and VALUES, and the grid is editable only when a SELECT reads one table with plain columns. Set pooler_mode per profile if detection guesses wrong.', '[profiles.prod.desktop] pooler_mode = "transaction"'],
+        ['It asks for my SSH key passphrase after every restart', 'By design — the passphrase is kept in memory only and never saved. Add the key to ssh-agent and NexQL uses it without asking.', 'ssh-add ~/.ssh/id_ed25519'],
+        ['Screen readers and translations', 'Not there yet. Both are on the list before 1.0.', '']].map((q, k) => ({ q: q[0], a: q[1], code: q[2], open: s.faq === k, rot: s.faq === k ? 45 : 0, toggle: () => this.setState({ faq: s.faq === k ? -1 : k }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

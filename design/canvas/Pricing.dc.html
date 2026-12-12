@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexQL — Pricing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1388fa4dc3b55cee78d18e33deeab668">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ct{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid var(--hair);border-radius:18px;font-size:14px}
+.ct th,.ct td{padding:18px 20px;border-bottom:1px solid var(--hair);text-align:left;font-weight:400}
+.ct tbody tr:last-child th,.ct tbody tr:last-child td{border-bottom:0}
+.fq{cursor:pointer;transition:color .3s}
+.fq:hover{color:var(--accent)}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div class="th site-vsc {{rootCls}}" style="min-height: 100vh">
+
+<dc-import name="Header" active="Pricing.dc.html" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
+
+<section class="enter" style="max-width: 1180px; margin: 0 auto; padding: 112px 28px 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+<h1 class="rv" style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 76px); letter-spacing: -0.03em; line-height: 1.04">Free does the work. <span style="font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent-hi)">Paid says thanks.</span></h1>
+<p class="rv" style="margin: 24px 0 0; font-size: 18px; color: var(--muted); font-weight: 300; max-width: 520px; line-height: 1.6; animation-delay: .08s">Every tier gets the explorer, notebooks, dashboard, MCP server and an unlimited assistant.</p>
+<div class="rv" style="margin-top: 40px; position: relative; display: flex; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--fg) 4%, transparent); border: 1px solid var(--line); box-shadow: inset 1px 1px 3px rgba(0,0,0,0.55), inset -1px -1px 0 rgba(255,255,255,0.04); animation-delay: .14s">
+<span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: 120px; height: 40px; border-radius: 10px; background: var(--control-bg); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.14), inset -1px -1px 0 rgba(0,0,0,0.45), 0 2px 0 rgba(2,4,10,0.85); transform: translateX({{indX}}px); transition: transform .55s cubic-bezier(.34,1.45,.64,1)"><span style="position: absolute; left: 32%; right: 32%; bottom: 4px; height: 2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent)"></span></span>
+<button class="tb" onClick="{{toM}}" style="position: relative; width: 120px; height: 40px; border: 0; background: transparent; color: {{mC}}; font: 500 13px 'Space Grotesk', sans-serif">Monthly</button>
+<button class="tb" onClick="{{toA}}" style="position: relative; width: 120px; height: 40px; border: 0; background: transparent; color: {{aC}}; font: 500 13px 'Space Grotesk', sans-serif">Annual <span style="color: var(--ok); font-weight: 400">−17%</span></button>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 56px 28px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start">
+<sc-for list="{{tiers}}" as="t" hint-placeholder-count="3">
+<div class="lit" onMouseMove="{{lit}}" style="padding: 32px; border-radius: 16px; background: {{t.bg}}; border: 1px solid {{t.line}}; box-shadow: var(--shadow-2); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 18px">{{t.name}}</span><span style="font-size: 12px; color: var(--faint)">{{t.seats}}</span></div>
+<div style="margin-top: 24px; display: flex; align-items: baseline; gap: 6px; overflow: hidden; height: 64px">
+<sc-if value="{{t.isM}}" hint-placeholder-val="{{ true }}"><span style="font-size: 60px; font-weight: 300; letter-spacing: -0.035em; line-height: 1; animation: tick .5s cubic-bezier(.2,.8,.2,1) both">{{t.pm}}</span></sc-if>
+<sc-if value="{{t.isA}}" hint-placeholder-val="{{ false }}"><span style="font-size: 60px; font-weight: 300; letter-spacing: -0.035em; line-height: 1; animation: tick .5s cubic-bezier(.2,.8,.2,1) both">{{t.pa}}</span></sc-if>
+<span style="font-size: 14px; color: var(--faint)">{{t.per}}</span>
+</div>
+<div style="font-size: 13px; color: var(--faint); min-height: 20px">{{t.note}}</div>
+<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); font-weight: 300; min-height: 48px">{{t.pitch}}</p>
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{t.key}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; font-size: 14px; color: var(--prose)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M3.5 8.5l3 3 6-7" style="stroke: var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{f.x}}</div>
+</sc-for>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{t.more}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; gap: 12px; font-size: 14px; color: var(--muted); animation: open .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: {{f.delay}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" style="color: var(--faint)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{f.x}}</div>
+</sc-for>
+</sc-if>
+</div>
+<button class="tb" onClick="{{t.toggle}}" style="margin-top: 16px; align-self: flex-start; padding: 6px 0; border: 0; background: transparent; color: var(--muted); font: 400 13px 'Space Grotesk', sans-serif">{{t.toggleLabel}}</button>
+<a class="tb {{t.btnCls}}" href="{{t.href}}" style="margin-top: 22px; text-align: center; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 600">{{t.cta}}</a>
+</div>
+</sc-for>
+</section>
+<p style="max-width: 1180px; margin: 20px auto 0; padding: 0 28px; text-align: center; font-size: 13px; color: var(--faint)">Paid checkout is temporarily unavailable — Free has everything you need to start today.</p>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 200px 28px 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px">
+<h2 class="sr" style="margin: 0; font-weight: 400; font-size: 36px; letter-spacing: -0.03em">Next to the usual suspects</h2>
+<span style="font-size: 13px; color: var(--faint)">NexQL column highlighted</span>
+</div>
+<div style="overflow-x: auto">
+<table class="ct" style="min-width: 760px">
+<thead>
+<tr><th scope="col" style="width: 28%; color: var(--faint); font-size: 13px">Capability</th><th scope="col" style="width: 18%; color: var(--fg); background: color-mix(in srgb, var(--accent) 7%, transparent)">NexQL</th><th scope="col" style="width: 18%; color: var(--muted)">pgAdmin</th><th scope="col" style="width: 18%; color: var(--muted)">DBeaver</th><th scope="col" style="width: 18%; color: var(--muted)">TablePlus</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="color: var(--prose)">Lives in VS Code</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">Native</td><td style="color: var(--faint)">No</td><td style="color: var(--faint)">No</td><td style="color: var(--faint)">No</td></tr>
+<tr><th scope="row" style="color: var(--prose)">SQL notebooks</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">Interactive .pgsql</td><td style="color: var(--faint)">No</td><td style="color: var(--faint)">No</td><td style="color: var(--faint)">No</td></tr>
+<tr><th scope="row" style="color: var(--prose)">AI assistant</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">Built in, schema-aware</td><td style="color: var(--faint)">No</td><td style="color: var(--faint)">No</td><td style="color: var(--faint)">No</td></tr>
+<tr><th scope="row" style="color: var(--prose)">MCP server for agents</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">Bundled binary</td><td style="color: var(--faint)">No</td><td style="color: var(--faint)">No</td><td style="color: var(--faint)">No</td></tr>
+<tr><th scope="row" style="color: var(--prose)">Real-time dashboard</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">Yes</td><td style="color: var(--muted)">Yes</td><td style="color: var(--muted)">Limited</td><td style="color: var(--muted)">Limited</td></tr>
+<tr><th scope="row" style="color: var(--prose)">In-grid editing</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">Yes, explicit commit</td><td style="color: var(--muted)">Yes</td><td style="color: var(--muted)">Yes</td><td style="color: var(--muted)">Yes</td></tr>
+<tr><th scope="row" style="color: var(--prose)">Export formats</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">CSV, JSON, Excel</td><td style="color: var(--muted)">CSV, JSON</td><td style="color: var(--muted)">CSV, JSON, Excel</td><td style="color: var(--muted)">CSV, JSON, SQL</td></tr>
+<tr><th scope="row" style="color: var(--prose)">Foreign data wrappers</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">Full management</td><td style="color: var(--muted)">Yes</td><td style="color: var(--muted)">Limited</td><td style="color: var(--faint)">No</td></tr>
+<tr><th scope="row" style="color: var(--prose)">License</th><td style="background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--fg)">MIT core</td><td style="color: var(--muted)">PostgreSQL License</td><td style="color: var(--muted)">Apache 2.0</td><td style="color: var(--muted)">Proprietary</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="max-width: 820px; margin: 0 auto; padding: 200px 32px 80px">
+<h2 class="sr" style="margin: 0 0 24px; font-weight: 400; font-size: 36px; letter-spacing: -0.03em">Questions, answered once</h2>
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="6">
+<div style="border-bottom: 1px solid var(--hair)">
+<button class="fq" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0; border: 0; background: transparent; color: var(--fg); font: 400 19px 'Space Grotesk', sans-serif; text-align: left; letter-spacing: -0.01em">{{f.q}}<span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; transform: rotate({{f.rot}}deg); transition: transform .5s cubic-bezier(.34,1.45,.64,1); color: var(--muted); font-size: 16px">+</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 0 48px 28px 0; font-size: 16px; line-height: 1.7; color: var(--muted); font-weight: 300; animation: open .5s cubic-bezier(.2,.8,.2,1) both">{{f.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</section>
+<dc-import name="NextStep" href="https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer" title="Still deciding?" em="Free never expires." sub="Install today and keep every core feature. Sponsor later, if NexQL earns it." cta="Install — free" pad="40px 28px 140px" in-page="{{ true }}" hint-size="100%,300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "enum", "options": ["rose", "periwinkle", "mint"], "default": "rose", "section": "Brand"}, "theme": {"editor": "enum", "options": ["system", "dark", "light"], "default": "system", "section": "Brand"}, "motion": {"editor": "boolean", "default": true, "section": "Brand"}, "$preview": {"width": 1440, "height": 3270}}'>
+class Component extends DCLogic {
+  brand() {
+    const P = this.props;
+    if (P.theme !== this._pt) { this._pt = P.theme; if (this._th !== undefined) this._th = P.theme || 'system'; }
+    if (this._th === undefined) { let v = null; try { v = localStorage.getItem('nexql-theme'); } catch (e) {} this._th = v || P.theme || 'system'; }
+    let sys = false; try { sys = window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) {}
+    const light = this._th === 'light' || (this._th === 'system' && sys);
+    const ac = { periwinkle: ' ac-peri', mint: ' ac-mint' }[P.accent] || '';
+    return {
+      rootCls: (light ? 'light' : '') + ac + (P.motion === false ? ' still' : ''), theme: this._th,
+      setTheme: (v) => { this._th = v; try { localStorage.setItem('nexql-theme', v); } catch (e) {} this.forceUpdate(); },
+      lit: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); },
+      mag: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--tx', ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px'); el.style.setProperty('--ty', ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px'); },
+      unmag: (e) => { e.currentTarget.style.setProperty('--tx', '0px'); e.currentTarget.style.setProperty('--ty', '0px'); }
+    };
+  }
+  constructor(p) { super(p); this.state = { annual: false, open: {}, faq: 0 }; }
+  renderVals() {
+    const B = this.brand();
+    const s = this.state, A = s.annual;
+    const tg = (k) => () => this.setState({ open: Object.assign({}, s.open, { [k]: !s.open[k] }) });
+    const mk = (arr) => arr.map((x, i) => ({ x, delay: (i * 0.05) + 's' }));
+    const tiers = [
+      { id: 'f', name: 'Free', seats: '1 developer', m: '$0', a: '$0', pitch: 'The whole workbench. No card, no trial clock.', key: ['Explorer, notebooks, saved queries, history', 'Unlimited AI assistant', 'MCP server and live dashboard'], more: ['Import, backup and indexing', '~600K smart-tier tokens / month'], cta: 'Install from Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer', hi: false },
+      { id: 's', name: 'Sponsor', seats: '1 developer', m: '$2', a: '$1.67', pitch: 'Keep NexQL weekly — and unlock the deeper tools.', key: ['Everything in Free', '~3M engineer-model tokens / month', 'Unlimited Schema Diff, ERD, Plan Studio'], more: ['Unlimited saved queries and notebooks'], cta: 'Become a sponsor', href: 'https://nexql.astrx.dev/#pricing', hi: true },
+      { id: 'x', name: 'Singularity', seats: 'up to 5 developers', m: '$9', a: '$7.50', pitch: 'For a small team that shares one workspace.', key: ['Everything in Sponsor', '~10M architect-model tokens / month', 'Cloud sync and workspace sharing'], more: ['Device-limit management', 'Up to five developers'], cta: 'Licence a team', href: 'https://nexql.astrx.dev/#pricing', hi: false }
+    ];
+    const faq = [
+      ['Do I need an API key for AI features?', 'No. A free built-in provider works without a key or an account. You can add your own provider keys if you want.'],
+      ['Will it run a query without asking?', 'No. The assistant writes SQL into a notebook cell and waits for you. Risky statements on production connections need an extra confirmation.'],
+      ['Is it actually open source?', 'The core is MIT-licensed and forkable. The Marketplace build adds premium features on top.'],
+      ['Does it work with Neon and Supabase?', 'Yes, and with any PostgreSQL-compatible service. Use direct connections, or Supabase’s session pooler — transaction-mode poolers break some features.'],
+      ['How are credentials stored?', 'In VS Code’s OS-backed secret storage. .pgpass files work too.'],
+      ['What does telemetry collect?', 'Never SQL text, schema or object names, hostnames or credentials. And you can turn it off.']
+    ];
+    return { ...B,
+      indX: A ? 120 : 0, mC: A ? 'var(--faint)' : 'var(--fg)', aC: A ? 'var(--fg)' : 'var(--faint)',
+      toM: () => this.setState({ annual: false }), toA: () => this.setState({ annual: true }),
+      tiers: tiers.map(t => {
+        const free = t.id === 'f', o = !!s.open[t.id];
+        return {
+          name: t.name, seats: t.seats, pitch: t.pitch, cta: t.cta, href: t.href,
+          isM: !A, isA: A, pm: t.m, pa: t.a,
+          per: free ? 'forever' : '/ month',
+          note: free ? '' : (A ? 'billed yearly' : 'billed monthly'),
+          key: mk(t.key), more: mk(t.more), open: o, toggle: tg(t.id), toggleLabel: o ? 'Show less' : 'Everything included ↓',
+          bg: t.hi ? 'var(--surface-hi)' : 'var(--surface)', line: t.hi ? 'color-mix(in srgb, var(--accent) 45%, transparent)' : 'rgba(255,255,255,0.07)',
+          btnCls: free ? 'bp' : 'bs', ctaBg: free ? 'var(--fg)' : 'transparent', ctaFg: free ? 'var(--bg)' : 'var(--fg)', ctaLine: free ? 'var(--fg)' : 'rgba(255,255,255,0.12)'
+        };
+      }),
+      faq: faq.map((f, i) => ({ q: f[0], a: f[1], open: s.faq === i, rot: s.faq === i ? 45 : 0, toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,34 +1,12 @@
 ---
-/**
- * Home page. Order: header, hero, story, playground, sections, footer.
- * Section components live in src/components/landing/ (see each file's header
- * comment for who owns it and what it must contain).
- */
-import BaseLayout from "../layouts/BaseLayout.astro";
-import SiteHeader from "../components/SiteHeader.astro";
-import SiteFooter from "../components/SiteFooter.astro";
-import Hero from "../components/landing/Hero.astro";
-import Story from "../components/landing/Story.astro";
-import Playground from "../components/landing/Playground.astro";
-import Sections from "../components/landing/Sections.astro";
-import PageScripts from "../components/landing/PageScripts.astro";
+// Built from the NexQL design canvas (Main.dc.html) — see src/canvas/README.md.
+import CanvasLayout from "../layouts/CanvasLayout.astro";
+import Page from "../canvas/Main.js";
 ---
 
-<BaseLayout>
-  <SiteHeader />
-  <main id="main" tabindex="-1">
-    <Hero />
-    <Story />
-    <Playground />
-    <Sections />
-  </main>
-  <SiteFooter />
-  <PageScripts />
-</BaseLayout>
-
-<style>
-  /* The hero's dot grid bleeds past its box; clip, not hidden, so sticky still works. */
-  main {
-    overflow-x: clip;
-  }
-</style>
+<CanvasLayout
+  title="NexQL — Postgres, without leaving your editor"
+  description="Explorer, SQL notebooks, a live dashboard and a schema-grounded AI assistant in one VS Code extension. Read-only by default, MIT core, PostgreSQL 12–17."
+>
+  <Page client:load />
+</CanvasLayout>

@@ -11,6 +11,8 @@
     "sync:manifest": "node scripts/sync-manifest.mjs"
   },
   "dependencies": {
-    "astro": "^7.1.3"
+    "@astrojs/preact": "^6.1.7",
+    "astro": "^7.1.3",
+    "preact": "^10.29.8"
   }
 }

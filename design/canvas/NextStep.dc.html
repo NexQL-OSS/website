@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexQL — Next step component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1388fa4dc3b55cee78d18e33deeab668">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.nsa{transition:transform .5s var(--spring)}.lit:hover .nsa{transform:translateX(5px)}
+</style>
+</helmet>
+<section class="{{rootCls}}" style="max-width: 1180px; margin: 0 auto; padding: {{pad}}; box-sizing: border-box; background: transparent">
+<a class="lit card sr" href="{{href}}" onMouseMove="{{lit}}" style="display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; padding: 40px 44px; color: var(--fg); text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<span class="lbl">Next step</span>
+<span style="font-size: 34px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.12">{{title}} <span class="em">{{em}}</span></span>
+<span style="font-size: 16px; line-height: 1.6; color: var(--muted); font-weight: 300">{{sub}}</span>
+</span>
+<span class="bp" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 12px; font-weight: 600; font-size: 15px">{{cta}} <span class="nsa">→</span></span>
+</a>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"href":{"editor":"text","default":"Playground.dc.html"},"title":{"editor":"text","default":"Now drive it yourself."},"em":{"editor":"text","default":"No install needed."},"sub":{"editor":"text","default":"The playground runs the same workbench on sample data."},"cta":{"editor":"text","default":"Open the playground"},"pad":{"editor":"text","default":"40px 28px 140px"},"inPage":{"editor":null},"$preview":{"width":1440,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = this.props;
+    return {
+      rootCls: P.inPage ? '' : 'th', href: P.href ?? 'Playground.dc.html', title: P.title ?? 'Now drive it yourself.', em: P.em ?? 'No install needed.',
+      sub: P.sub ?? 'The playground runs the same workbench on sample data.', cta: P.cta ?? 'Open the playground', pad: P.pad ?? '40px 28px 140px',
+      lit: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+    };
+  }
+}
+</script>
+</body>
+</html>

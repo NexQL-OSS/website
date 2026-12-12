@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexQL — Open core</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1388fa4dc3b55cee78d18e33deeab668">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pf{transition:border-color .4s,background .4s,color .4s}
+.pf:hover{border-color:color-mix(in srgb, var(--accent) 30%, transparent);background:var(--panel);color:var(--fg)}
+.rl{transition:padding .5s cubic-bezier(.2,.8,.2,1)}
+.rl:hover{padding-left:12px}
+</style>
+</helmet>
+<div class="th site-vsc {{rootCls}}" style="min-height: 100vh">
+
+<dc-import name="Header" active="OpenCore.dc.html" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
+
+<section class="enter" style="max-width: 1180px; margin: 0 auto; padding: 112px 28px 0; display: flex; gap: 64px; flex-wrap: wrap">
+<div style="flex: 1.2 1 420px">
+<h1 style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.4vw, 72px); letter-spacing: -0.03em; line-height: 1.04">Open at the core. <span style="font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent-hi)">Shipped every week.</span></h1>
+<p style="margin: 26px 0 0; font-size: 18px; line-height: 1.65; color: var(--muted); font-weight: 300; max-width: 520px">The core is MIT-licensed — read it, fork it, keep it. The Marketplace build adds premium features on top.</p>
+<div style="margin-top: 36px; display: flex; gap: 10px; flex-wrap: wrap">
+<a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="https://github.com/dev-asterix/NexQL" style="padding: 14px 22px; border-radius: 10px; background: var(--fg); color: var(--accent-ink); font-weight: 500; font-size: 14px">Read the source</a>
+<a class="tb bs" href="https://open-vsx.org/extension/ric-v/postgres-explorer" style="padding: 14px 22px; border-radius: 10px; border: 1px solid var(--line); color: var(--fg); font-size: 14px">Also on Open VSX</a>
+</div>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column">
+<span class="lbl" style="margin-bottom: 8px">Recent releases</span>
+<a class="rl" href="https://github.com/dev-asterix/NexQL/blob/main/CHANGELOG.md" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--hair); color: var(--fg)">
+<span style="position: relative; width: 8px; height: 8px; flex-shrink: 0"><span style="position: absolute; inset: -3px; border-radius: 50%; background: var(--accent); animation: breathe 3s ease-in-out infinite"></span><span style="position: absolute; inset: 0; border-radius: 50%; background: var(--accent)"></span></span>
+<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.5.0</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">Nightly channel</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Aug 08</span></a>
+<a class="rl" href="https://github.com/dev-asterix/NexQL/blob/main/CHANGELOG.md" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--hair); color: var(--fg)">
+<span style="width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--ok)"></span>
+<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.4.0</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">NexQL Bot and smarter MCP setup</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Aug 08</span></a>
+<a class="rl" href="https://github.com/dev-asterix/NexQL/blob/main/CHANGELOG.md" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--hair); color: var(--fg)">
+<span style="width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--line-2)"></span>
+<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.2.3</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">MCP server moves to stdio</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Jul 29</span></a>
+<a href="https://github.com/dev-asterix/NexQL/blob/main/CHANGELOG.md" style="margin-top: 18px; font-size: 14px">Full changelog ↗</a>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 200px 28px 0">
+<span class="lbl">Compatibility</span>
+<h2 class="sr" style="margin: 18px 0 0; font-weight: 400; font-size: 40px; letter-spacing: -0.035em">PostgreSQL 12 through 17.</h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; max-width: 640px">
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--muted)">12</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--muted)">13</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--muted)">14</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--prose)">15</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--fg)">16</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font: 400 18px 'JetBrains Mono', monospace; color: var(--accent-hi)">17</span>
+</div>
+<p style="margin: 18px 0 0; font-size: 14px; color: var(--faint)">Self-hosted, in Docker, or managed:</p>
+<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px">
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">Neon</span>
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">Supabase</span>
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">TimescaleDB</span>
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">YugabyteDB</span>
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">AWS RDS</span>
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">Aurora</span>
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">Cloud SQL</span>
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">AlloyDB</span>
+<span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">Azure Flexible</span>
+</div>
+<p style="margin: 28px 0 0; max-width: 620px; font-size: 14px; line-height: 1.7; color: var(--faint)">On Supabase, use a direct connection or the session pooler — transaction-mode poolers break some features.</p>
+</section>
+
+<dc-import name="NextStep" href="https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer" title="Read it, then run it." em="Same code, in your editor." sub="The MIT core is on GitHub. The Marketplace build installs in one command." cta="Install — free" pad="160px 28px 140px" in-page="{{ true }}" hint-size="100%,300px"></dc-import>
+<dc-import name="Footer" in-page="{{ true }}" hint-size="100%,330px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "enum", "options": ["rose", "periwinkle", "mint"], "default": "rose", "section": "Brand"}, "theme": {"editor": "enum", "options": ["system", "dark", "light"], "default": "system", "section": "Brand"}, "motion": {"editor": "boolean", "default": true, "section": "Brand"}, "$preview": {"width": 1440, "height": 1800}}'>
+class Component extends DCLogic {
+  brand() {
+    const P = this.props;
+    if (P.theme !== this._pt) { this._pt = P.theme; if (this._th !== undefined) this._th = P.theme || 'system'; }
+    if (this._th === undefined) { let v = null; try { v = localStorage.getItem('nexql-theme'); } catch (e) {} this._th = v || P.theme || 'system'; }
+    let sys = false; try { sys = window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) {}
+    const light = this._th === 'light' || (this._th === 'system' && sys);
+    const ac = { periwinkle: ' ac-peri', mint: ' ac-mint' }[P.accent] || '';
+    return {
+      rootCls: (light ? 'light' : '') + ac + (P.motion === false ? ' still' : ''), theme: this._th,
+      setTheme: (v) => { this._th = v; try { localStorage.setItem('nexql-theme', v); } catch (e) {} this.forceUpdate(); },
+      lit: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); },
+      mag: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty('--tx', ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px'); el.style.setProperty('--ty', ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px'); },
+      unmag: (e) => { e.currentTarget.style.setProperty('--tx', '0px'); e.currentTarget.style.setProperty('--ty', '0px'); }
+    };
+  }
+  renderVals() {
+    const B = this.brand(); return { ...B }; }
+}
+</script>
+</body>
+</html>
