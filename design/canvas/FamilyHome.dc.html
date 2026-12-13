@@ -45,8 +45,8 @@ body{margin:0}
 .fh-tile:hover::after { opacity: 1; }
 .fh-tile:active { transform: translateY(-2px) scale(.99); transition-duration: .18s; }
 .fh-cat .fh-tile:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 26px; }
-.fh-vis { position: relative; height: 236px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pc) 13%, transparent), transparent 72%), color-mix(in srgb, var(--pc) 3%, var(--surface)); }
-.fh-glyph { width: min(300px, 76%); transition: transform .8s var(--spring); }
+.fh-vis { position: relative; height: 268px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pc) 13%, transparent), transparent 72%), color-mix(in srgb, var(--pc) 3%, var(--surface)); }
+.fh-glyph { width: min(340px, 86%); transition: transform .8s var(--spring); }
 .fh-tile:hover .fh-glyph, .fh-tile:focus-visible .fh-glyph { transform: translateY(-3px) scale(1.045); }
 .fh-meta { display: flex; align-items: center; gap: 18px; padding: 22px 24px 24px; }
 .fh-name { font-size: 21px; font-weight: 500; letter-spacing: -0.015em; }
@@ -55,55 +55,68 @@ body{margin:0}
 .fh-go { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .35s, color .35s, border-color .35s, transform .55s var(--spring); }
 .fh-tile:hover .fh-go, .fh-tile:focus-visible .fh-go { background: var(--pc); border-color: var(--pc); color: #fff; transform: translateX(4px); }
 
-/* glyph: VS Code editor with a PROD stripe and a reading sweep */
+/* product scenes: real SQL typed out, then what the product does with it. playScene() drives them;
+   without it (no script, reduced motion, motion off) every scene shows its finished frame. */
+.fh-scene { transition: opacity .45s var(--ease); }
+.fh-scene.out { opacity: 0; }
+.fh-code { font: 500 11.5px/1.75 'JetBrains Mono', monospace; }
+.fh-tl { display: inline-block; vertical-align: top; white-space: pre; overflow: hidden; border-right: 2px solid transparent; }
+.fh-scene.run .fh-tl { max-width: calc(var(--n, 0) * 1ch); }
+.fh-tl.cur { border-right-color: var(--pc); animation: fhcar 1s steps(1) infinite; }
+@keyframes fhcar { 50% { border-right-color: transparent; } }
+.fh-scene [data-show], .fh-scene [data-only] { transition: opacity .45s var(--ease), transform .6s var(--spring); }
+.fh-scene.run [data-show]:not(.on), .fh-scene.run [data-only]:not(.on) { opacity: 0; transform: translateY(6px); }
+.fh-scene:not(.run) [data-only]:not([data-only="0"]) { opacity: 0; }
+.fh-sk { color: var(--kw); } .fh-ss { color: var(--str); } .fh-sf { color: var(--ok); }
+
+/* editor frame (VS Code, Desktop) */
 .fh-ed { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); overflow: hidden; }
 .fh-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
 .fh-d3 { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 15%, transparent); }
 .fh-chip { margin-left: auto; font: 600 10px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 5px; color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); display: flex; align-items: center; gap: 5px; }
-.fh-body { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 16px; border-left: 3px solid var(--pc); }
-.fh-ln { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; }
-.fh-tk { height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 16%, transparent); }
-.fh-sweep { position: absolute; left: 0; right: 0; top: 9px; height: 17px; background: color-mix(in srgb, var(--pc) 13%, transparent); animation: fhsweep 8s var(--ease) infinite; }
-@keyframes fhsweep { 0%, 19% { transform: translateY(0); } 25%, 44% { transform: translateY(17px); } 50%, 69% { transform: translateY(34px); } 75%, 94% { transform: translateY(51px); } 100% { transform: translateY(0); } }
-.fh-caret { width: 2px; height: 11px; background: var(--pc); animation: fhblink 1.1s steps(1) infinite; }
-@keyframes fhblink { 50% { opacity: 0; } }
-
-/* glyph: MCP conversation — question, a short think, an answer, a read-only tool chip */
-.fh-chat { display: flex; flex-direction: column; gap: 10px; }
-.fh-bub { max-width: 82%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.35; }
-.fh-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--pc); color: #fff; }
-.fh-ai { position: relative; align-self: flex-start; width: 70%; height: 44px; box-sizing: border-box; border-bottom-left-radius: 4px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
-.fh-typ { position: absolute; left: 14px; top: 50%; translate: 0 -50%; display: flex; gap: 4px; opacity: 0; animation: fhtyp 8s infinite; }
-.fh-typ > span { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); animation: fhbob 1.1s var(--ease) infinite; }
-.fh-typ > span:nth-child(2) { animation-delay: .15s; } .fh-typ > span:nth-child(3) { animation-delay: .3s; }
-@keyframes fhbob { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-4px); } }
-@keyframes fhtyp { 0%, 34% { opacity: 1; } 40%, 95% { opacity: 0; } 100% { opacity: 1; } }
-.fh-ans { position: absolute; inset: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: fhans 8s var(--ease) infinite; }
-@keyframes fhans { 0%, 36% { opacity: 0; transform: translateY(5px); } 44%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-.fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.fh-src { padding: 10px 12px 10px 0; color: var(--prose); }
+.fh-stripe { border-left: 3px solid var(--pc); }
+.fh-cl { display: flex; }
+.fh-gn { flex: none; width: 28px; padding-right: 10px; box-sizing: border-box; text-align: right; color: var(--faint); user-select: none; }
 .fh-live { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); animation: fhping 2.4s var(--ease) infinite; }
 @keyframes fhping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pc) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
 
-/* glyph: Desktop window in READ, a column scan over a result grid */
-.fh-g4 { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 14px; }
-.fh-cell { position: relative; z-index: 1; height: 11px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
-.fh-hd { background: color-mix(in srgb, var(--fg) 20%, transparent); }
-.fh-scan { position: absolute; inset: 8px 10px; }
-.fh-scan > span { display: block; width: 25%; height: 100%; border-radius: 7px; background: color-mix(in srgb, var(--pc) 15%, transparent); animation: fhscan 8s var(--ease) infinite; }
-@keyframes fhscan { 0%, 19% { transform: translateX(0); } 25%, 44% { transform: translateX(100%); } 50%, 69% { transform: translateX(200%); } 75%, 94% { transform: translateX(300%); } 100% { transform: translateX(0); } }
+/* VS Code: a risky DELETE on a PROD connection gets a second look */
+.fh-look { margin: 0 10px 10px; padding: 9px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 9%, var(--surface)); display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--fg); }
+.fh-lt { display: flex; align-items: center; gap: 7px; font-weight: 500; }
+.fh-btns { display: flex; align-items: center; gap: 6px; }
+.fh-btn { font: 500 11px 'Space Grotesk', sans-serif; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background .3s, color .3s, border-color .3s, transform .25s var(--spring); }
+.fh-scene[data-p="2"] .fh-cancel { background: var(--pc); border-color: var(--pc); color: #fff; transform: scale(.95); }
+.fh-done { margin-right: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--ok); }
 
-/* glyph: Themes — a palette drifting past, and one line of SQL turning day and night */
-.fh-sw { display: flex; flex-direction: column; gap: 16px; }
-.fh-strip { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-.fh-track { display: flex; gap: 10px; width: max-content; animation: fhmarq 22s linear infinite; }
-.fh-track > span { width: 34px; height: 34px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(127,127,127,.25); }
-@keyframes fhmarq { to { transform: translateX(-50%); } }
-.fh-sql { padding: 12px 14px; border-radius: 12px; font: 500 13px 'JetBrains Mono', monospace; white-space: nowrap; background: #1c1e26; color: #d8d5cf; box-shadow: var(--shadow-2); animation: fhday 10s var(--ease) infinite; }
-.fh-k { color: #f08a6a; animation: fhk 10s var(--ease) infinite; } .fh-f { color: #8fb0ff; animation: fhf 10s var(--ease) infinite; } .fh-t { color: #9fd3a6; animation: fht 10s var(--ease) infinite; }
-@keyframes fhday { 0%, 40% { background: #1c1e26; color: #d8d5cf; } 50%, 90% { background: #f6f2ea; color: #34322e; } 100% { background: #1c1e26; color: #d8d5cf; } }
-@keyframes fhk { 0%, 40% { color: #f08a6a; } 50%, 90% { color: #a8401f; } 100% { color: #f08a6a; } }
-@keyframes fhf { 0%, 40% { color: #8fb0ff; } 50%, 90% { color: #3552c4; } 100% { color: #8fb0ff; } }
-@keyframes fht { 0%, 40% { color: #9fd3a6; } 50%, 90% { color: #2d7442; } 100% { color: #9fd3a6; } }
+/* MCP: a question, a read-only query, a masked row, an answer */
+.fh-chat { display: flex; flex-direction: column; gap: 8px; }
+.fh-bub { max-width: 84%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.35; }
+.fh-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--pc); color: #fff; }
+.fh-ai { align-self: flex-start; border-bottom-left-radius: 4px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); box-shadow: var(--shadow-1); }
+.fh-call { display: flex; flex-direction: column; gap: 6px; }
+.fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.fh-well { padding: 7px 11px; border-radius: 10px; background: var(--well); border: 1px solid var(--line); color: var(--prose); }
+.fh-res { align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; padding: 4px 9px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--fg) 22%, transparent); color: var(--muted); }
+.fh-res b { font-weight: 500; color: var(--pc); }
+
+/* Desktop: the UPDATE is previewed, then refused because the tab is in READ */
+.fh-prev { margin: 0 10px 8px; padding: 6px 10px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 5%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); }
+.fh-prev b { font-weight: 500; color: var(--fg); }
+.fh-deny { margin: 0 10px 10px; padding: 7px 10px; border-radius: 9px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--fg); background: color-mix(in srgb, var(--pc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); }
+.fh-deny .fh-chip { margin-left: 0; }
+
+/* Themes: one query, shown in four real NexQL themes in turn */
+.fh-thm { display: flex; flex-direction: column; gap: 12px; }
+.fh-stack { display: grid; }
+.fh-stack > * { grid-area: 1 / 1; }
+.fh-tc { position: relative; padding: 30px 14px 12px; border-radius: 12px; border: 1px solid rgba(127,127,127,.24); box-shadow: var(--shadow-2); }
+.fh-scene.run .fh-tc:not(.on) { transform: none; }
+.fh-tname { position: absolute; top: 9px; left: 14px; font: 500 10.5px 'JetBrains Mono', monospace; opacity: .72; }
+.fh-tk { color: var(--tk); } .fh-tf { color: var(--tf); } .fh-tnum { color: var(--tn); } .fh-tcm { color: var(--tc); font-style: italic; }
+.fh-tdots { display: flex; justify-content: center; gap: 6px; }
+.fh-tdots > span { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 20%, transparent); transition: width .5s var(--spring), background .4s; }
+.fh-scene:not(.run) .fh-tdots > span:nth-child(1), .fh-scene[data-p="0"] .fh-tdots > span:nth-child(1), .fh-scene[data-p="1"] .fh-tdots > span:nth-child(2), .fh-scene[data-p="2"] .fh-tdots > span:nth-child(3), .fh-scene[data-p="3"] .fh-tdots > span:nth-child(4) { width: 18px; background: var(--pc); }
 
 /* PROMISES: a quiet list; one row open at a time, advancing on its own until you pick one */
 .fh-acc { margin-top: 56px; border-top: 1px solid var(--line); }
@@ -157,7 +170,7 @@ body{margin:0}
 .fh-fk { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); overflow-wrap: anywhere; }
 .fh-ft { font-size: 19px; font-weight: 500; color: var(--fg); }
 .fh-fd { font-size: 15px; line-height: 1.6; color: var(--muted); }
-@media (max-width: 640px) { .fh-sec { padding-top: 150px; } .fh-orbit { opacity: .5; } .fh-vis { height: 210px; } .fh-pbody { padding-left: 8px; } }
+@media (max-width: 640px) { .fh-sec { padding-top: 150px; } .fh-orbit { opacity: .5; } .fh-vis { height: 260px; } .fh-pbody { padding-left: 8px; } }
 </style>
 </helmet>
 <div class="th {{rootCls}}" style="min-height: 100vh; overflow-x: clip">
@@ -187,10 +200,10 @@ body{margin:0}
 <a class="fh-tile sr" href="{{p.href}}" onMouseMove="{{lit}}" onPointerDown="{{press}}" style="--pc: {{p.pc}}">
 <span class="fh-fx" aria-hidden="true"></span>
 <div class="fh-vis" aria-hidden="true">
-<sc-if value="{{p.isVsc}}"><div class="fh-glyph fh-ed"><div class="fh-bar"><span class="fh-d3"></span><span class="fh-d3"></span><span class="fh-d3"></span><span style="margin-left: 6px">cleanup.sql</span><span class="fh-chip">PROD</span></div><div class="fh-body"><span class="fh-sweep"></span><div class="fh-ln"><span class="fh-tk" style="width: 20%; background: var(--pc)"></span><span class="fh-tk" style="width: 32%"></span><span class="fh-tk" style="width: 14%"></span></div><div class="fh-ln"><span class="fh-tk" style="width: 12%"></span><span class="fh-tk" style="width: 40%"></span><span class="fh-caret"></span></div><div class="fh-ln"><span class="fh-tk" style="width: 18%; background: var(--pc)"></span><span class="fh-tk" style="width: 24%"></span><span class="fh-tk" style="width: 22%"></span></div><div class="fh-ln"><span class="fh-tk" style="width: 30%"></span><span class="fh-tk" style="width: 16%"></span></div></div></div></sc-if>
-<sc-if value="{{p.isMcp}}"><div class="fh-glyph fh-chat"><span class="fh-bub fh-me">Which orders shipped late?</span><span class="fh-bub fh-ai"><span class="fh-typ"><span></span><span></span><span></span></span><span class="fh-ans"><span class="fh-tk" style="width: 88%"></span><span class="fh-tk" style="width: 56%"></span></span></span><span class="fh-tool"><span class="fh-live"></span>run_select · read-only</span></div></sc-if>
-<sc-if value="{{p.isDesk}}"><div class="fh-glyph fh-ed"><div class="fh-bar"><span class="fh-d3"></span><span class="fh-d3"></span><span class="fh-d3"></span><span style="margin-left: 6px">prod-replica</span><span class="fh-chip"><span class="fh-live"></span>READ</span></div><div class="fh-g4"><span class="fh-scan"><span></span></span><span class="fh-cell fh-hd"></span><span class="fh-cell fh-hd"></span><span class="fh-cell fh-hd"></span><span class="fh-cell fh-hd"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span><span class="fh-cell"></span></div></div></sc-if>
-<sc-if value="{{p.isThemes}}"><div class="fh-glyph fh-sw"><div class="fh-strip"><div class="fh-track"><sc-for list="{{swatches}}" as="c" hint-placeholder-count="14"><span style="background: {{c.c}}"></span></sc-for></div></div><div class="fh-sql"><span class="fh-k">SELECT</span> <span class="fh-f">count</span>(*) <span class="fh-k">FROM</span> <span class="fh-t">orders</span>;</div></div></sc-if>
+<sc-if value="{{p.isVsc}}"><div class="fh-glyph fh-ed fh-scene" data-seq="w600 t0 t1 t2 w500 p1 w1400 p2 w2400 f w600 r"><div class="fh-bar"><span class="fh-d3"></span><span class="fh-d3"></span><span class="fh-d3"></span><span style="margin-left: 6px">cleanup.sql</span><span class="fh-chip">PROD</span></div><div class="fh-code fh-src fh-stripe"><div class="fh-cl"><span class="fh-gn">1</span><span class="fh-tl"><span class="fh-sk">DELETE FROM</span> orders</span></div><div class="fh-cl"><span class="fh-gn">2</span><span class="fh-tl"><span class="fh-sk">WHERE</span> placed_at &lt; <span class="fh-sf">now</span>()</span></div><div class="fh-cl"><span class="fh-gn">3</span><span class="fh-tl">  - <span class="fh-sk">interval</span> <span class="fh-ss">'2 years'</span>;</span></div></div><div class="fh-look" data-show="1"><span class="fh-lt"><span style="color: var(--warn)">⚠</span>Second look: this deletes rows on PROD</span><span class="fh-btns"><span class="fh-done" data-show="2">✓ nothing ran</span><span class="fh-btn fh-cancel">Cancel</span><span class="fh-btn">Run anyway</span></span></div></div></sc-if>
+<sc-if value="{{p.isMcp}}"><div class="fh-glyph fh-chat fh-scene" data-seq="w300 p1 w800 p2 t0 t1 w500 p3 w900 p4 w2800 f w600 r"><span class="fh-bub fh-me" data-show="1">Which orders shipped late?</span><div class="fh-call" data-show="2"><span class="fh-tool"><span class="fh-live"></span>run_select · read-only</span><div class="fh-code fh-well"><div><span class="fh-tl"><span class="fh-sk">SELECT</span> id, email <span class="fh-sk">FROM</span> orders</span></div><div><span class="fh-tl"><span class="fh-sk">WHERE</span> shipped_at &gt; due_at;</span></div></div></div><span class="fh-res" data-show="3">1042 · <b>&lt;redacted&gt;</b> · +2 days</span><span class="fh-bub fh-ai" data-show="4">12 orders shipped late. Emails stayed masked.</span></div></sc-if>
+<sc-if value="{{p.isDesk}}"><div class="fh-glyph fh-ed fh-scene" data-seq="w600 t0 t1 t2 w500 p1 w1300 p2 w2600 f w600 r"><div class="fh-bar"><span class="fh-d3"></span><span class="fh-d3"></span><span class="fh-d3"></span><span style="margin-left: 6px">prod-replica</span><span class="fh-chip"><span class="fh-live"></span>READ</span></div><div class="fh-code fh-src"><div class="fh-cl"><span class="fh-gn">1</span><span class="fh-tl"><span class="fh-sk">UPDATE</span> orders</span></div><div class="fh-cl"><span class="fh-gn">2</span><span class="fh-tl"><span class="fh-sk">SET</span> status = <span class="fh-ss">'refunded'</span></span></div><div class="fh-cl"><span class="fh-gn">3</span><span class="fh-tl"><span class="fh-sk">WHERE</span> id = <span class="fh-sf">1042</span>;</span></div></div><div class="fh-prev" data-show="1">Preview · <b>1 row</b> · shipped → refunded</div><div class="fh-deny" data-show="2"><span class="fh-chip">READ</span>Not run: this tab is read-only</div></div></sc-if>
+<sc-if value="{{p.isThemes}}"><div class="fh-glyph fh-thm fh-scene" data-seq="w500 t0 t1 t2 w1500 p1 w1700 p2 w1700 p3 w1900 f w600 r"><div class="fh-stack"><sc-for list="{{thm}}" as="m" hint-placeholder-count="4"><div class="fh-tc fh-code" data-only="{{m.i}}" style="background: {{m.bg}}; color: {{m.fg}}; --tk: {{m.kw}}; --tf: {{m.fn}}; --tn: {{m.num}}; --tc: {{m.cm}}"><span class="fh-tname">{{m.name}}</span><div><span class="{{m.tl}}"><span class="fh-tcm">-- big orders</span></span></div><div><span class="{{m.tl}}"><span class="fh-tk">SELECT</span> id, <span class="fh-tf">count</span>(*)</span></div><div><span class="{{m.tl}}"><span class="fh-tk">FROM</span> orders <span class="fh-tk">WHERE</span> total &gt; <span class="fh-tnum">100</span>;</span></div></div></sc-for></div><div class="fh-tdots" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></sc-if>
 </div>
 <div class="fh-meta">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span class="fh-name">{{p.name}}</span><span class="fh-line">{{p.line}}</span><span class="fh-tag">{{p.tag}}</span></div>
@@ -241,6 +254,38 @@ body{margin:0}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["system","dark","light"],"default":"system","section":"Brand"},"motion":{"editor":"boolean","default":true,"section":"Brand"},"$preview":{"width":1440,"height":4200}}'>
+// Plays a product scene: "t<i>" types line i, "w<ms>" waits, "p<n>" shows phase n, "f" fades out, "r" starts over.
+// Pauses while off screen or in a background tab; runs faster while the pointer is on its tile.
+function playScene(el) {
+  const seq = (el.getAttribute('data-seq') || '').trim().split(/\s+/);
+  const lines = Array.from(el.querySelectorAll('.fh-tl')), lens = lines.map(l => l.textContent.length);
+  const parts = Array.from(el.querySelectorAll('[data-show],[data-only]')), tile = el.closest('.fh-tile');
+  let i = 0, wait = 0, li = -1, ch = 0, seen = !('IntersectionObserver' in window);
+  const io = seen ? null : new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; });
+  if (io) io.observe(el);
+  const phase = (n) => { el.setAttribute('data-p', n); parts.forEach(x => { const sh = x.getAttribute('data-show'), on = sh != null ? +sh <= n : +x.getAttribute('data-only') === n; x.classList.toggle('on', on); }); };
+  const reset = () => { lines.forEach(l => { l.style.setProperty('--n', '0'); l.classList.remove('cur'); }); phase(0); el.classList.remove('out'); i = 0; li = -1; };
+  el.classList.add('run'); reset();
+  const STEP = 45, timer = setInterval(() => {
+    if (!seen || document.hidden) return;
+    const fast = tile && tile.matches(':hover') ? 2.5 : 1;
+    if (li >= 0) {
+      ch = Math.min(lens[li], ch + fast);
+      lines[li].style.setProperty('--n', String(Math.floor(ch)));
+      if (ch >= lens[li]) { lines[li].classList.remove('cur'); li = -1; }
+      return;
+    }
+    if (wait > 0) { wait -= STEP * fast; return; }
+    const op = seq[i++] || 'r', v = +op.slice(1);
+    if (op[0] === 't' && lines[v]) { li = v; ch = 0; lines[v].classList.add('cur'); }
+    else if (op[0] === 'w') wait = v;
+    else if (op[0] === 'p') phase(v);
+    else if (op[0] === 'f') el.classList.add('out');
+    else reset();
+  }, STEP);
+  return () => { clearInterval(timer); if (io) io.disconnect(); };
+}
+
 class Component extends DCLogic {
   brand() { return {}; }
   constructor(p) {
@@ -266,8 +311,13 @@ class Component extends DCLogic {
     };
     this.untilt = (e) => { const o = e.currentTarget.querySelector('.fh-orbit'); if (o) { o.style.setProperty('--px', '0px'); o.style.setProperty('--py', '0px'); } };
   }
-  componentDidMount() { this.iv = setInterval(() => { if (this.state.auto && !document.hidden) this.setState({ pr: (this.state.pr + 1) % 4 }); }, 7000); }
-  componentWillUnmount() { clearInterval(this.iv); }
+  componentDidMount() {
+    this.iv = setInterval(() => { if (this.state.auto && !document.hidden) this.setState({ pr: (this.state.pr + 1) % 4 }); }, 7000);
+    let calm = this.props.motion === false;
+    try { calm = calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { /* no media queries */ }
+    this.stops = calm || !this.base ? [] : Array.from(this.base.querySelectorAll('.fh-scene')).map(playScene);
+  }
+  componentWillUnmount() { clearInterval(this.iv); (this.stops || []).forEach(f => f()); }
   renderVals() {
     const B = this.brand(), s = this.state;
     const PC = { vsc: '#c2569a', mcp: '#5b78e6', desk: '#1f9bb3', themes: '#b84a2a' };
@@ -285,11 +335,13 @@ class Component extends DCLogic {
         [['vsc', 'NexQL for VS Code', 'Production connections get tinted chrome, and risky statements get a scored second look before they run.'], ['desk', 'NexQL Desktop', 'Cell edits and guided dialogs show the exact SQL first; SQL the assistant proposes runs only after you approve it.'], ['mcp', 'NexQL MCP', 'New databases are added read-only, and you type the password on your own machine — never in the chat.']]],
       ['Open by default', 'You can read every line that touches your database, and keep using it.',
         [['vsc', 'NexQL for VS Code', 'MIT-licensed core, released weekly.'], ['mcp', 'NexQL MCP', 'GPL-3.0-only, on GitHub.'], ['desk', 'NexQL Desktop', 'Apache-2.0 OR GPL-3.0-only.'], ['themes', 'NexQL Themes', 'MIT.']]]];
-    const SW = ['#1c1e26', '#f08a6a', '#e9c46a', '#9fd3a6', '#8fb0ff', '#c792ea', '#f6f2ea', '#2a3a4a', '#a8401f', '#3552c4', '#2d7442', '#b84a2a', '#5b78e6', '#1f9bb3'];
+    // real token colours from four NexQL themes (themes/*.json): name, background, foreground, keyword, function, number, comment
+    const TH = [['Mute Dark', '#0B0E14', '#E6EDF3', '#7688B8', '#C4A4B8', '#7EE8A8', '#586674'], ['Postgres Homage Dark', '#121C28', '#EDE8DF', '#8CB4D9', '#6BB3E8', '#D9A032', '#5A6F82'],
+      ['Paper White', '#FFFFFF', '#111111', '#0033CC', '#990066', '#006600', '#777777'], ['Sage Day', '#F0F3EC', '#262A26', '#5E6B58', '#0F766E', '#A16207', '#9AA293']];
     return { ...B, press: this.press, tilt: this.tilt, untilt: this.untilt,
       planets: [['vsc', '6%', '64s', '-6s'], ['mcp', '19%', '48s', '-30s'], ['desk', '32%', '36s', '-14s'], ['themes', '19%', '48s', '-6s']].map(o => ({ pc: PC[o[0]], i: o[1], d: o[2], o: o[3] })),
       products: P.map(p => ({ pc: PC[p[0]], isVsc: p[0] === 'vsc', isMcp: p[0] === 'mcp', isDesk: p[0] === 'desk', isThemes: p[0] === 'themes', name: p[1], line: p[2], tag: p[3], href: p[4] })),
-      swatches: SW.concat(SW).map(c => ({ c })),
+      thm: TH.map((t, i) => ({ i, name: 'NexQL ' + t[0], bg: t[1], fg: t[2], kw: t[3], fn: t[4], num: t[5], cm: t[6], tl: i === 0 ? 'fh-tl' : '' })),
       pr: PR.map((x, i) => { const on = i === s.pr; return { n: '0' + (i + 1), t: x[0], why: x[1], on, open: on ? 'true' : 'false', id: 'fh-pr-' + i, bid: 'fh-prb-' + i,
         go: () => this.setState({ pr: i, auto: false }), keep: x[2].map(h => ({ pc: PC[h[0]] })), how: x[2].map(h => ({ pc: PC[h[0]], p: h[1], t: h[2] })),
         anim: on && s.auto ? (s.pr % 2 ? 'fhfill2' : 'fhfill') + ' 7s linear both' : 'none' }; }),

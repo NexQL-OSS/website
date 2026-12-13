@@ -40,8 +40,8 @@
 :where(.th) .fh-tile:hover::after { opacity: 1; }
 :where(.th) .fh-tile:active { transform: translateY(-2px) scale(.99); transition-duration: .18s; }
 :where(.th) .fh-cat .fh-tile:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 26px; }
-:where(.th) .fh-vis { position: relative; height: 236px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pc) 13%, transparent), transparent 72%), color-mix(in srgb, var(--pc) 3%, var(--surface)); }
-:where(.th) .fh-glyph { width: min(300px, 76%); transition: transform .8s var(--spring); }
+:where(.th) .fh-vis { position: relative; height: 268px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pc) 13%, transparent), transparent 72%), color-mix(in srgb, var(--pc) 3%, var(--surface)); }
+:where(.th) .fh-glyph { width: min(340px, 86%); transition: transform .8s var(--spring); }
 :where(.th) .fh-tile:hover .fh-glyph, :where(.th) .fh-tile:focus-visible .fh-glyph { transform: translateY(-3px) scale(1.045); }
 :where(.th) .fh-meta { display: flex; align-items: center; gap: 18px; padding: 22px 24px 24px; }
 :where(.th) .fh-name { font-size: 21px; font-weight: 500; letter-spacing: -0.015em; }
@@ -50,55 +50,68 @@
 :where(.th) .fh-go { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .35s, color .35s, border-color .35s, transform .55s var(--spring); }
 :where(.th) .fh-tile:hover .fh-go, :where(.th) .fh-tile:focus-visible .fh-go { background: var(--pc); border-color: var(--pc); color: #fff; transform: translateX(4px); }
 
-/* glyph: VS Code editor with a PROD stripe and a reading sweep */
+/* product scenes: real SQL typed out, then what the product does with it. playScene() drives them;
+   without it (no script, reduced motion, motion off) every scene shows its finished frame. */
+:where(.th) .fh-scene { transition: opacity .45s var(--ease); }
+:where(.th) .fh-scene.out { opacity: 0; }
+:where(.th) .fh-code { font: 500 11.5px/1.75 'JetBrains Mono', monospace; }
+:where(.th) .fh-tl { display: inline-block; vertical-align: top; white-space: pre; overflow: hidden; border-right: 2px solid transparent; }
+:where(.th) .fh-scene.run .fh-tl { max-width: calc(var(--n, 0) * 1ch); }
+:where(.th) .fh-tl.cur { border-right-color: var(--pc); animation: fhcar 1s steps(1) infinite; }
+@keyframes fhcar { 50% { border-right-color: transparent; } }
+:where(.th) .fh-scene [data-show], :where(.th) .fh-scene [data-only] { transition: opacity .45s var(--ease), transform .6s var(--spring); }
+:where(.th) .fh-scene.run [data-show]:not(.on), :where(.th) .fh-scene.run [data-only]:not(.on) { opacity: 0; transform: translateY(6px); }
+:where(.th) .fh-scene:not(.run) [data-only]:not([data-only="0"]) { opacity: 0; }
+:where(.th) .fh-sk { color: var(--kw); } :where(.th) .fh-ss { color: var(--str); } :where(.th) .fh-sf { color: var(--ok); }
+
+/* editor frame (VS Code, Desktop) */
 :where(.th) .fh-ed { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); overflow: hidden; }
 :where(.th) .fh-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
 :where(.th) .fh-d3 { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 15%, transparent); }
 :where(.th) .fh-chip { margin-left: auto; font: 600 10px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 5px; color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); display: flex; align-items: center; gap: 5px; }
-:where(.th) .fh-body { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 16px; border-left: 3px solid var(--pc); }
-:where(.th) .fh-ln { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; }
-:where(.th) .fh-tk { height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 16%, transparent); }
-:where(.th) .fh-sweep { position: absolute; left: 0; right: 0; top: 9px; height: 17px; background: color-mix(in srgb, var(--pc) 13%, transparent); animation: fhsweep 8s var(--ease) infinite; }
-@keyframes fhsweep { 0%, 19% { transform: translateY(0); } 25%, 44% { transform: translateY(17px); } 50%, 69% { transform: translateY(34px); } 75%, 94% { transform: translateY(51px); } 100% { transform: translateY(0); } }
-:where(.th) .fh-caret { width: 2px; height: 11px; background: var(--pc); animation: fhblink 1.1s steps(1) infinite; }
-@keyframes fhblink { 50% { opacity: 0; } }
-
-/* glyph: MCP conversation — question, a short think, an answer, a read-only tool chip */
-:where(.th) .fh-chat { display: flex; flex-direction: column; gap: 10px; }
-:where(.th) .fh-bub { max-width: 82%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.35; }
-:where(.th) .fh-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--pc); color: #fff; }
-:where(.th) .fh-ai { position: relative; align-self: flex-start; width: 70%; height: 44px; box-sizing: border-box; border-bottom-left-radius: 4px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
-:where(.th) .fh-typ { position: absolute; left: 14px; top: 50%; translate: 0 -50%; display: flex; gap: 4px; opacity: 0; animation: fhtyp 8s infinite; }
-:where(.th) .fh-typ > span { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); animation: fhbob 1.1s var(--ease) infinite; }
-:where(.th) .fh-typ > span:nth-child(2) { animation-delay: .15s; } :where(.th) .fh-typ > span:nth-child(3) { animation-delay: .3s; }
-@keyframes fhbob { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-4px); } }
-@keyframes fhtyp { 0%, 34% { opacity: 1; } 40%, 95% { opacity: 0; } 100% { opacity: 1; } }
-:where(.th) .fh-ans { position: absolute; inset: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 6px; animation: fhans 8s var(--ease) infinite; }
-@keyframes fhans { 0%, 36% { opacity: 0; transform: translateY(5px); } 44%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-:where(.th) .fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+:where(.th) .fh-src { padding: 10px 12px 10px 0; color: var(--prose); }
+:where(.th) .fh-stripe { border-left: 3px solid var(--pc); }
+:where(.th) .fh-cl { display: flex; }
+:where(.th) .fh-gn { flex: none; width: 28px; padding-right: 10px; box-sizing: border-box; text-align: right; color: var(--faint); user-select: none; }
 :where(.th) .fh-live { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); animation: fhping 2.4s var(--ease) infinite; }
 @keyframes fhping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pc) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
 
-/* glyph: Desktop window in READ, a column scan over a result grid */
-:where(.th) .fh-g4 { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 14px; }
-:where(.th) .fh-cell { position: relative; z-index: 1; height: 11px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
-:where(.th) .fh-hd { background: color-mix(in srgb, var(--fg) 20%, transparent); }
-:where(.th) .fh-scan { position: absolute; inset: 8px 10px; }
-:where(.th) .fh-scan > span { display: block; width: 25%; height: 100%; border-radius: 7px; background: color-mix(in srgb, var(--pc) 15%, transparent); animation: fhscan 8s var(--ease) infinite; }
-@keyframes fhscan { 0%, 19% { transform: translateX(0); } 25%, 44% { transform: translateX(100%); } 50%, 69% { transform: translateX(200%); } 75%, 94% { transform: translateX(300%); } 100% { transform: translateX(0); } }
+/* VS Code: a risky DELETE on a PROD connection gets a second look */
+:where(.th) .fh-look { margin: 0 10px 10px; padding: 9px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 9%, var(--surface)); display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--fg); }
+:where(.th) .fh-lt { display: flex; align-items: center; gap: 7px; font-weight: 500; }
+:where(.th) .fh-btns { display: flex; align-items: center; gap: 6px; }
+:where(.th) .fh-btn { font: 500 11px 'Space Grotesk', sans-serif; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background .3s, color .3s, border-color .3s, transform .25s var(--spring); }
+:where(.th) .fh-scene[data-p="2"] .fh-cancel { background: var(--pc); border-color: var(--pc); color: #fff; transform: scale(.95); }
+:where(.th) .fh-done { margin-right: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--ok); }
 
-/* glyph: Themes — a palette drifting past, and one line of SQL turning day and night */
-:where(.th) .fh-sw { display: flex; flex-direction: column; gap: 16px; }
-:where(.th) .fh-strip { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
-:where(.th) .fh-track { display: flex; gap: 10px; width: max-content; animation: fhmarq 22s linear infinite; }
-:where(.th) .fh-track > span { width: 34px; height: 34px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(127,127,127,.25); }
-@keyframes fhmarq { to { transform: translateX(-50%); } }
-:where(.th) .fh-sql { padding: 12px 14px; border-radius: 12px; font: 500 13px 'JetBrains Mono', monospace; white-space: nowrap; background: #1c1e26; color: #d8d5cf; box-shadow: var(--shadow-2); animation: fhday 10s var(--ease) infinite; }
-:where(.th) .fh-k { color: #f08a6a; animation: fhk 10s var(--ease) infinite; } :where(.th) .fh-f { color: #8fb0ff; animation: fhf 10s var(--ease) infinite; } :where(.th) .fh-t { color: #9fd3a6; animation: fht 10s var(--ease) infinite; }
-@keyframes fhday { 0%, 40% { background: #1c1e26; color: #d8d5cf; } 50%, 90% { background: #f6f2ea; color: #34322e; } 100% { background: #1c1e26; color: #d8d5cf; } }
-@keyframes fhk { 0%, 40% { color: #f08a6a; } 50%, 90% { color: #a8401f; } 100% { color: #f08a6a; } }
-@keyframes fhf { 0%, 40% { color: #8fb0ff; } 50%, 90% { color: #3552c4; } 100% { color: #8fb0ff; } }
-@keyframes fht { 0%, 40% { color: #9fd3a6; } 50%, 90% { color: #2d7442; } 100% { color: #9fd3a6; } }
+/* MCP: a question, a read-only query, a masked row, an answer */
+:where(.th) .fh-chat { display: flex; flex-direction: column; gap: 8px; }
+:where(.th) .fh-bub { max-width: 84%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.35; }
+:where(.th) .fh-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--pc); color: #fff; }
+:where(.th) .fh-ai { align-self: flex-start; border-bottom-left-radius: 4px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); box-shadow: var(--shadow-1); }
+:where(.th) .fh-call { display: flex; flex-direction: column; gap: 6px; }
+:where(.th) .fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+:where(.th) .fh-well { padding: 7px 11px; border-radius: 10px; background: var(--well); border: 1px solid var(--line); color: var(--prose); }
+:where(.th) .fh-res { align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; padding: 4px 9px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--fg) 22%, transparent); color: var(--muted); }
+:where(.th) .fh-res b { font-weight: 500; color: var(--pc); }
+
+/* Desktop: the UPDATE is previewed, then refused because the tab is in READ */
+:where(.th) .fh-prev { margin: 0 10px 8px; padding: 6px 10px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 5%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); }
+:where(.th) .fh-prev b { font-weight: 500; color: var(--fg); }
+:where(.th) .fh-deny { margin: 0 10px 10px; padding: 7px 10px; border-radius: 9px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--fg); background: color-mix(in srgb, var(--pc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); }
+:where(.th) .fh-deny .fh-chip { margin-left: 0; }
+
+/* Themes: one query, shown in four real NexQL themes in turn */
+:where(.th) .fh-thm { display: flex; flex-direction: column; gap: 12px; }
+:where(.th) .fh-stack { display: grid; }
+:where(.th) .fh-stack > * { grid-area: 1 / 1; }
+:where(.th) .fh-tc { position: relative; padding: 30px 14px 12px; border-radius: 12px; border: 1px solid rgba(127,127,127,.24); box-shadow: var(--shadow-2); }
+:where(.th) .fh-scene.run .fh-tc:not(.on) { transform: none; }
+:where(.th) .fh-tname { position: absolute; top: 9px; left: 14px; font: 500 10.5px 'JetBrains Mono', monospace; opacity: .72; }
+:where(.th) .fh-tk { color: var(--tk); } :where(.th) .fh-tf { color: var(--tf); } :where(.th) .fh-tnum { color: var(--tn); } :where(.th) .fh-tcm { color: var(--tc); font-style: italic; }
+:where(.th) .fh-tdots { display: flex; justify-content: center; gap: 6px; }
+:where(.th) .fh-tdots > span { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 20%, transparent); transition: width .5s var(--spring), background .4s; }
+:where(.th) .fh-scene:not(.run) .fh-tdots > span:nth-child(1), :where(.th) .fh-scene[data-p="0"] .fh-tdots > span:nth-child(1), :where(.th) .fh-scene[data-p="1"] .fh-tdots > span:nth-child(2), :where(.th) .fh-scene[data-p="2"] .fh-tdots > span:nth-child(3), :where(.th) .fh-scene[data-p="3"] .fh-tdots > span:nth-child(4) { width: 18px; background: var(--pc); }
 
 /* PROMISES: a quiet list; one row open at a time, advancing on its own until you pick one */
 :where(.th) .fh-acc { margin-top: 56px; border-top: 1px solid var(--line); }
@@ -152,7 +165,7 @@
 :where(.th) .fh-fk { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); overflow-wrap: anywhere; }
 :where(.th) .fh-ft { font-size: 19px; font-weight: 500; color: var(--fg); }
 :where(.th) .fh-fd { font-size: 15px; line-height: 1.6; color: var(--muted); }
-@media (max-width: 640px) { :where(.th) .fh-sec { padding-top: 150px; } :where(.th) .fh-orbit { opacity: .5; } :where(.th) .fh-vis { height: 210px; } :where(.th) .fh-pbody { padding-left: 8px; } }
+@media (max-width: 640px) { :where(.th) .fh-sec { padding-top: 150px; } :where(.th) .fh-orbit { opacity: .5; } :where(.th) .fh-vis { height: 260px; } :where(.th) .fh-pbody { padding-left: 8px; } }
 
 /* Tour */
 @keyframes fade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
