@@ -1,12 +1,32 @@
 ---
-// Built from the NexQL design canvas (Main.dc.html) — see src/canvas/README.md.
+// The NexQL family home: every product and the principles they share.
+// Built from the NexQL design canvas (FamilyHome.dc.html) — see src/canvas/README.md.
 import CanvasLayout from "../layouts/CanvasLayout.astro";
-import Page from "../canvas/Main.js";
+import Page from "../canvas/FamilyHome.js";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "NexQL",
+  url: "https://nexql.astrx.dev/",
+  description:
+    "Open-source PostgreSQL tools: NexQL for VS Code, NexQL MCP, NexQL Desktop and NexQL Themes.",
+  hasPart: [
+    { "@type": "SoftwareApplication", name: "NexQL for VS Code", url: "https://nexql.astrx.dev/vscode" },
+    { "@type": "SoftwareApplication", name: "NexQL MCP", url: "https://nexql.astrx.dev/mcp" },
+    { "@type": "SoftwareApplication", name: "NexQL Desktop", url: "https://nexql.astrx.dev/desktop" },
+    { "@type": "SoftwareApplication", name: "NexQL Themes", url: "https://nexql.astrx.dev/themes" },
+  ],
+};
 ---
 
 <CanvasLayout
-  title="NexQL — Postgres, without leaving your editor"
-  description="Explorer, SQL notebooks, a live dashboard and a schema-grounded AI assistant in one VS Code extension. Read-only by default, MIT core, PostgreSQL 12–17."
+  site=""
+  title="NexQL — PostgreSQL tools that ask before they write"
+  description="Open-source PostgreSQL tools for VS Code, your AI apps, the desktop and the colours you read SQL in — writing is a deliberate step, your data stays on your machine, and you see what will run first."
+  ogTitle="NexQL — PostgreSQL tools that ask before they write"
+  ogDescription="NexQL for VS Code, NexQL MCP, NexQL Desktop and NexQL Themes: one family, one set of promises."
+  jsonLd={jsonLd}
 >
   <Page client:load />
 </CanvasLayout>

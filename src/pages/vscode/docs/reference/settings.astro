@@ -1,9 +1,9 @@
 ---
-import DocsLayout from "../../../layouts/DocsLayout.astro";
-import FilterBar from "../../../components/docs/FilterBar.astro";
-import AreaJump from "../../../components/docs/AreaJump.astro";
-import ProBadge from "../../../components/docs/ProBadge.astro";
-import Code from "../../../components/ui/Code.astro";
+import DocsLayout from "../../../../layouts/DocsLayout.astro";
+import FilterBar from "../../../../components/docs/FilterBar.astro";
+import AreaJump from "../../../../components/docs/AreaJump.astro";
+import ProBadge from "../../../../components/docs/ProBadge.astro";
+import Code from "../../../../components/ui/Code.astro";
 import {
   AREAS,
   SETTINGS,
@@ -18,12 +18,12 @@ import {
   renderMarkdown,
   plainText,
   type DocSetting,
-} from "../../../data/docs";
-import { SITE_URL } from "../../../data/site";
+} from "../../../../data/docs";
+import { SITE_URL } from "../../../../data/site";
 
 const title = `NexQL settings: all ${SETTINGS.length} settings, defaults and allowed values`;
 const description = `Every NexQL setting for VS Code, by area: key, type, default, allowed values, scope and a settings.json snippet you can copy.`;
-const canonical = `${SITE_URL}/docs/reference/settings`;
+const canonical = `${SITE_URL}/vscode/docs/reference/settings`;
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const search = (s: DocSetting) =>
@@ -36,7 +36,7 @@ const enumNotes = (s: DocSetting) => s.markdownEnumDescriptions ?? s.enumDescrip
   {title}
   {description}
   {canonical}
-  crumbs={[{ label: "Docs", href: "/docs" }, { label: "Reference", href: "/docs/reference" }, { label: "Settings" }]}
+  crumbs={[{ label: "Docs", href: "/vscode/docs" }, { label: "Reference", href: "/vscode/docs/reference" }, { label: "Settings" }]}
   width="wide"
 >
   <p class="eyebrow">Reference</p>
@@ -58,7 +58,7 @@ const enumNotes = (s: DocSetting) => s.markdownEnumDescriptions ?? s.enumDescrip
         <p class="intro">{a.intro}</p>
         {commandsIn(a.id).length > 0 && (
           <p class="also">
-            <a href={`/docs/reference/commands#${areaAnchor(a.id)}`}>{commandsIn(a.id).length} {commandsIn(a.id).length === 1 ? "command" : "commands"} in this area →</a>
+            <a href={`/vscode/docs/reference/commands#${areaAnchor(a.id)}`}>{commandsIn(a.id).length} {commandsIn(a.id).length === 1 ? "command" : "commands"} in this area →</a>
           </p>
         )}
         <ul class="settings">

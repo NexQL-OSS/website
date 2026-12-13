@@ -5,6 +5,25 @@
 /* NextStep */
 :where(.th) .nsa{transition:transform .5s var(--spring)}:where(.th) .lit:hover .nsa{transform:translateX(5px)}
 
+/* FamilyHome */
+/* Family home: the plain NexQL brand; each product card wears its own site's accent. */
+:where(.th) .fh-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); color: var(--fg); overflow: hidden; transition: transform .5s var(--spring), box-shadow .3s var(--ease), border-color .3s; }
+:where(.th) .fh-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); border-color: color-mix(in srgb, var(--pc) 45%, var(--line)); }
+:where(.th) .fh-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--pc); opacity: .9; }
+:where(.th) .fh-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 70%, transparent); }
+:where(.th) .fh-tab { cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 18px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: var(--muted); font: 500 16px 'Space Grotesk', sans-serif; text-align: left; transition: background .3s, color .3s, border-color .3s; }
+:where(.th) .fh-tab[aria-selected="true"] { background: var(--surface); color: var(--fg); border-color: var(--line); box-shadow: var(--shadow-1); }
+:where(.th) .fh-num { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); }
+:where(.th) .fh-tab[aria-selected="true"] .fh-num { color: var(--accent); }
+:where(.th) .fh-bar { height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--fg) 8%, transparent); overflow: hidden; }
+:where(.th) .fh-bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+@keyframes fhfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fhfill2 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fhin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+:where(.th) .fh-in { animation: fhin .5s var(--ease) both; }
+:where(.th) .fh-route { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: transform .4s var(--spring), border-color .3s; }
+:where(.th) .fh-route:hover { transform: translateX(6px); border-color: color-mix(in srgb, var(--pc) 50%, var(--line)); }
+
 /* Tour */
 @keyframes fade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}

@@ -1,16 +1,16 @@
 ---
-import DocsLayout from "../../layouts/DocsLayout.astro";
-import DocCard from "../../components/docs/DocCard.astro";
-import { AREAS, COMMANDS, SETTINGS, GUIDES, areaAnchor, areaHasPro, commandsIn, settingsIn, guideHref } from "../../data/docs";
-import { FEATURES, GROUPS, featureHref } from "../../data/feature-stories";
-import { SITE_URL } from "../../data/site";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import DocCard from "../../../components/docs/DocCard.astro";
+import { AREAS, COMMANDS, SETTINGS, GUIDES, areaAnchor, areaHasPro, commandsIn, settingsIn, guideHref } from "../../../data/docs";
+import { FEATURES, GROUPS, featureHref } from "../../../data/feature-stories";
+import { SITE_URL } from "../../../data/site";
 
 const title = "NexQL docs: getting started, features and reference";
 const description = `Documentation for the NexQL PostgreSQL extension for VS Code: get started, how each feature works, and a reference of all ${COMMANDS.length} commands and ${SETTINGS.length} settings.`;
-const canonical = `${SITE_URL}/docs`;
+const canonical = `${SITE_URL}/vscode/docs`;
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
-const areaTarget = (id: string) => (commandsIn(id).length ? `/docs/reference/commands#${areaAnchor(id)}` : `/docs/reference/settings#${areaAnchor(id)}`);
+const areaTarget = (id: string) => (commandsIn(id).length ? `/vscode/docs/reference/commands#${areaAnchor(id)}` : `/vscode/docs/reference/settings#${areaAnchor(id)}`);
 ---
 
 <DocsLayout {title} {description} {canonical} crumbs={[{ label: "Docs" }]} width="wide">
@@ -22,17 +22,17 @@ const areaTarget = (id: string) => (commandsIn(id).length ? `/docs/reference/com
   </p>
 
   <div class="starts">
-    <a class="start" href="/docs/getting-started">
+    <a class="start" href="/vscode/docs/getting-started">
       <span class="k">New here?</span>
       <strong>Getting started</strong>
       <span class="s">Install NexQL, add a connection and run your first query.</span>
     </a>
-    <a class="start" href="/docs/reference/commands">
+    <a class="start" href="/vscode/docs/reference/commands">
       <span class="k">Looking for one?</span>
       <strong>Search all {COMMANDS.length} commands</strong>
       <span class="s">Filter by name, id or where you find it.</span>
     </a>
-    <a class="start" href="/docs/reference/settings">
+    <a class="start" href="/vscode/docs/reference/settings">
       <span class="k">Tuning something?</span>
       <strong>Search all {SETTINGS.length} settings</strong>
       <span class="s">Defaults, allowed values and a settings.json line to copy.</span>
@@ -97,10 +97,10 @@ const areaTarget = (id: string) => (commandsIn(id).length ? `/docs/reference/com
   <section aria-labelledby="ref-h">
     <h2 id="ref-h">Reference</h2>
     <div class="grid">
-      <DocCard href="/docs/reference" kicker="Overview" title="Reference" body="Commands, settings, shortcuts, sidebar views and walkthroughs." />
-      <DocCard href="/docs/reference/commands" kicker="Commands" title={`${COMMANDS.length} commands`} body="Where to find each one and its keyboard shortcut." />
-      <DocCard href="/docs/reference/settings" kicker="Settings" title={`${SETTINGS.length} settings`} body="Type, default, allowed values and a settings.json snippet." />
-      <DocCard href="/docs/reference/shortcuts" kicker="Shortcuts" title="Keyboard shortcuts" body="Default keybindings for Windows, Linux and macOS." />
+      <DocCard href="/vscode/docs/reference" kicker="Overview" title="Reference" body="Commands, settings, shortcuts, sidebar views and walkthroughs." />
+      <DocCard href="/vscode/docs/reference/commands" kicker="Commands" title={`${COMMANDS.length} commands`} body="Where to find each one and its keyboard shortcut." />
+      <DocCard href="/vscode/docs/reference/settings" kicker="Settings" title={`${SETTINGS.length} settings`} body="Type, default, allowed values and a settings.json snippet." />
+      <DocCard href="/vscode/docs/reference/shortcuts" kicker="Shortcuts" title="Keyboard shortcuts" body="Default keybindings for Windows, Linux and macOS." />
     </div>
   </section>
 </DocsLayout>

@@ -42,7 +42,7 @@ function hole(expr, scope) {
   if (/^(true|false|null|undefined|-?\d+(\.\d+)?)$/.test(e) || /^'.*'$/.test(e) || /^".*"$/.test(e)) return e;
   const root = e.match(/^[A-Za-z_$][\w$]*/);
   if (!root) throw new Error(name + ': odd hole {{' + e + '}}');
-  return scope.has(root[0]) ? e : 'v.' + e;
+  return scope.has(root[0]) ? scope.get(root[0]) + e.slice(root[0].length) : 'v.' + e;
 }
 function interp(str, scope, wantString) {
   const parts = [];
@@ -85,9 +85,10 @@ function node(n, scope) {
   if (tag === 'sc-for') {
     const list = hole(n.attribs.list.replace(/^\{\{|\}\}$/g, ''), scope);
     const as = n.attribs.as;
-    const inner = new Set(scope); inner.add(as);
+    const js = '$' + as;
+    const inner = new Map(scope); inner.set(as, js);
     const ch = kids(n.children, inner);
-    return `(${list} || []).map((${as}, $i) => h(Fragment, { key: $i }, ${ch.join(', ')}))`;
+    return `(${list} || []).map((${js}, $$k) => h(Fragment, { key: $$k }, ${ch.join(', ')}))`;
   }
   if (tag === 'sc-if') {
     const cond = hole(n.attribs.value.replace(/^\{\{|\}\}$/g, ''), scope);
@@ -103,7 +104,7 @@ function node(n, scope) {
   return `h(${J(tag)}, ${attrsToProps(n.attribs, scope, false)}${ch.length ? ', ' + ch.join(', ') : ''})`;
 }
 const roots = doc.children.filter(n => !(n.type === 'text' && !n.data.trim()));
-const rootExpr = roots.length === 1 ? node(roots[0], new Set()) : `h(Fragment, null, ${kids(roots, new Set()).join(', ')})`;
+const rootExpr = roots.length === 1 ? node(roots[0], new Map()) : `h(Fragment, null, ${kids(roots, new Map()).join(', ')})`;
 
 // import only what this component uses
 const uses = (re, text) => re.test(text);

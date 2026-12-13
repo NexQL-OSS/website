@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexQL — Home</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1388fa4dc3b55cee78d18e33deeab668">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+/* Family home: the plain NexQL brand; each product card wears its own site's accent. */
+.fh-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); color: var(--fg); overflow: hidden; transition: transform .5s var(--spring), box-shadow .3s var(--ease), border-color .3s; }
+.fh-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); border-color: color-mix(in srgb, var(--pc) 45%, var(--line)); }
+.fh-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--pc); opacity: .9; }
+.fh-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 70%, transparent); }
+.fh-tab { cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 18px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: var(--muted); font: 500 16px 'Space Grotesk', sans-serif; text-align: left; transition: background .3s, color .3s, border-color .3s; }
+.fh-tab[aria-selected="true"] { background: var(--surface); color: var(--fg); border-color: var(--line); box-shadow: var(--shadow-1); }
+.fh-num { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); }
+.fh-tab[aria-selected="true"] .fh-num { color: var(--accent); }
+.fh-bar { height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--fg) 8%, transparent); overflow: hidden; }
+.fh-bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+@keyframes fhfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fhfill2 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fhin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fh-in { animation: fhin .5s var(--ease) both; }
+.fh-route { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: transform .4s var(--spring), border-color .3s; }
+.fh-route:hover { transform: translateX(6px); border-color: color-mix(in srgb, var(--pc) 50%, var(--line)); }
+</style>
+</helmet>
+<div class="th {{rootCls}}" style="min-height: 100vh; overflow-x: clip">
+
+<dc-import name="Header" site="home" active="" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
+
+<!-- HERO -->
+<section style="max-width: 1236px; margin: 0 auto; padding: 110px 28px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 56px; align-items: center">
+<div class="enter" style="display: flex; flex-direction: column; gap: 22px">
+<span class="mono" style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint)">NexQL · open-source PostgreSQL tools</span>
+<h1 style="margin: 0; font-size: clamp(44px, 6.4vw, 82px); line-height: 1; font-weight: 500; letter-spacing: -0.035em">Postgres tools that <span class="em">ask before they write.</span></h1>
+<p style="margin: 0; max-width: 580px; font-size: 19px; line-height: 1.6; color: var(--muted)">A small family of tools for working with PostgreSQL — in VS Code, in your AI apps, on the desktop, and in the colours you read SQL in. They share a few promises: writing is a deliberate step, your data stays on your machine, and you see what will run before it runs.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="#products" style="padding: 14px 22px; border-radius: 12px; font-weight: 600; font-size: 15px">Pick a product ↓</a><a class="tb bs" href="#principles" style="padding: 14px 20px; border-radius: 12px; font-size: 15px">Our principles</a></div>
+</div>
+<!-- promise ticker: the same promise, in each product's voice -->
+<div class="enter card lit" onMouseMove="{{lit}}" aria-live="polite" style="padding: 26px; display: flex; flex-direction: column; gap: 18px; min-height: 300px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{tick}}" as="t" hint-placeholder-count="4"><button class="tb" onClick="{{t.go}}" aria-pressed="{{t.on}}" style="display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: {{t.c}}; font: 500 13px 'Space Grotesk', sans-serif"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{t.pc}}"></span>{{t.n}}</button></sc-for></div>
+<div class="fh-in" style="display: flex; flex-direction: column; gap: 14px; --pc: {{cur.pc}}">
+<span class="mono" style="font-size: 12px; color: var(--faint)">{{cur.where}}</span>
+<div class="well mono" style="padding: 14px 16px; border-radius: 12px; font-size: 13.5px; line-height: 1.75; color: var(--prose); overflow-wrap: anywhere">{{cur.code}}</div>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--fg)"><span class="fh-dot"></span>{{cur.say}}</span>
+</div>
+<div class="fh-bar" aria-hidden="true"><span style="animation: {{tickAnim}} {{tickDur}} linear both; animation-play-state: {{tickPlay}}"></span></div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
+<div class="sr" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<span class="mono" style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent)">01 · Products</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; font-weight: 500; letter-spacing: -0.03em">Four tools. <span class="em">Pick where you work.</span></h2>
+</div>
+<div class="sr" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 18px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<article class="fh-card lit" onMouseMove="{{lit}}" style="--pc: {{p.pc}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span style="display: flex; align-items: center; gap: 10px"><span class="fh-dot"></span><span class="mono" style="font-size: 12px; color: var(--faint)">{{p.kind}}</span></span><span class="mono" style="font-size: 11.5px; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line); color: var(--muted)">{{p.tag}}</span></div>
+<h3 style="margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -0.02em">{{p.name}}</h3>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--muted)">{{p.what}}</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{p.facts}}" as="f" hint-placeholder-count="3"><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--prose)"><span style="color: var(--pc)">✓</span>{{f.t}}</li></sc-for></ul>
+<div style="margin-top: auto; padding-top: 8px; display: flex; gap: 10px; flex-wrap: wrap"><a class="tb bp" href="{{p.href}}" style="padding: 11px 18px; border-radius: 11px; font-weight: 600; font-size: 14.5px">{{p.cta}}</a><a class="tb bs" href="{{p.href2}}" style="padding: 11px 16px; border-radius: 11px; font-size: 14.5px">{{p.cta2}}</a></div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- PRINCIPLES -->
+<section id="principles" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
+<div class="sr" style="display: flex; flex-direction: column; gap: 14px; max-width: 780px">
+<span class="mono" style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent)">02 · Principles</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; font-weight: 500; letter-spacing: -0.03em">Four promises. <span class="em">Kept the same way everywhere.</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted)">A database is the one place a tool shouldn't surprise you. Each promise below lists the products that keep it today, and how — nothing more.</p>
+</div>
+<div class="sr" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px; align-items: start">
+<div role="tablist" aria-label="Principles" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{pr}}" as="x" hint-placeholder-count="4"><button class="fh-tab" role="tab" aria-selected="{{x.on}}" onClick="{{x.go}}"><span class="fh-num">{{x.n}}</span>{{x.t}}</button></sc-for>
+</div>
+<div class="card" role="tabpanel" style="padding: 28px; display: flex; flex-direction: column; gap: 18px; grid-column: span 2">
+<div class="fh-in" style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: var(--fg)">{{prCur.t}}</span><span style="font-size: 16.5px; line-height: 1.6; color: var(--muted)">{{prCur.why}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{prCur.how}}" as="w" hint-placeholder-count="3"><div class="fh-in" style="--pc: {{w.pc}}; animation-delay: {{w.d}}; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--pc) 7%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 22%, transparent)"><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--fg)"><span class="fh-dot" style="width: 8px; height: 8px"></span>{{w.p}}</span><span style="font-size: 15px; line-height: 1.55; color: var(--prose)">{{w.t}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW THEY FIT -->
+<section id="together" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
+<div class="sr" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<span class="mono" style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent)">03 · How they fit</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; font-weight: 500; letter-spacing: -0.03em">Separate tools. <span class="em">One spine.</span></h2>
+</div>
+<div class="sr" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 14px">
+<sc-for list="{{fit}}" as="f" hint-placeholder-count="4"><div class="card lit" onMouseMove="{{lit}}" style="padding: 22px; display: flex; flex-direction: column; gap: 10px"><span class="mono" style="font-size: 12px; color: var(--accent)">{{f.k}}</span><span style="font-size: 19px; font-weight: 500; color: var(--fg)">{{f.t}}</span><span style="font-size: 14.5px; line-height: 1.6; color: var(--muted)">{{f.d}}</span></div></sc-for>
+</div>
+</section>
+
+<!-- WHERE TO START -->
+<section id="start" style="max-width: 860px; margin: 0 auto; padding: 150px 28px 0">
+<div class="sr" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<span class="mono" style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent)">04 · Where to start</span>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-weight: 500; letter-spacing: -0.03em">Start from <span class="em">where you already are.</span></h2>
+</div>
+<div class="sr" style="margin-top: 32px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{routes}}" as="r" hint-placeholder-count="4"><a class="fh-route" href="{{r.href}}" style="--pc: {{r.pc}}"><span class="fh-dot"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 17px; color: var(--fg)">{{r.who}}</span><span style="font-size: 14.5px; color: var(--muted)">{{r.go}}</span></span><span aria-hidden="true" style="color: var(--pc); font-size: 18px">→</span></a></sc-for>
+</div>
+</section>
+
+<div style="padding-top: 140px"><dc-import name="Footer" site="home" in-page="{{ true }}" hint-size="100%,330px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["system","dark","light"],"default":"system","section":"Brand"},"motion":{"editor":"boolean","default":true,"section":"Brand"},"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  brand() { return {}; }
+  constructor(p) { super(p); this.state = { t: 0, pr: 0, auto: true }; }
+  componentDidMount() { this.iv = setInterval(() => { if (!this.state.auto) return; this.setState({ t: (this.state.t + 1) % 4 }); }, 4200); }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const B = this.brand(), s = this.state;
+    const PC = { vsc: '#c2569a', mcp: '#5b78e6', desk: '#1f9bb3', themes: '#b84a2a' };
+    const TICK = [
+      ['VS Code', 'vsc', 'NexQL for VS Code · PROD · cleanup.sql', "DELETE FROM orders WHERE placed_at < now() - interval '2 years';", 'Risky statements get a scored second look before they run.'],
+      ['MCP', 'mcp', 'Claude → nexql-mcp · run_select', 'run_select · read-only · time limit · row cap', 'Your assistant can read. Writes are a switch you turn on.'],
+      ['Desktop', 'desk', 'NexQL Desktop · prod-replica · ceiling READ', "UPDATE orders SET status = 'refunded' WHERE id = 1042;", 'Shown before it commits — and refused while the tab is in READ.'],
+      ['Themes', 'themes', 'NexQL Themes · every build', 'validate: contrast pairs ✓  ·  39 themes', 'Contrast checked on every build, so SQL stays readable.']];
+    const cur = TICK[s.t];
+    const P = [
+      ['vsc', 'NexQL for VS Code', 'VS Code extension', 'v2.4.0 · MIT core', 'Postgres in the editor you already use — explorer, SQL notebooks, a live dashboard and a schema-grounded assistant.', ['Production connections tinted; risky SQL gets a second look', 'NexQL MCP bundled — 55 tools for your agent', 'PostgreSQL 12–17, weekly releases'], 'Main.dc.html', 'Explore the extension', 'https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer', 'Install — free'],
+      ['mcp', 'NexQL MCP', 'MCP server', 'v0.6.0 · GPL-3.0-only', 'Ask your database in plain English — from Claude, Cursor, VS Code and other AI apps.', ['Runs on your computer, read-only by default', 'Personal data masked before the AI sees it', 'Guided setup for Claude Desktop and npx apps'], 'McpHome.dc.html', 'Meet NexQL MCP', 'McpTour.dc.html', 'Guided setup'],
+      ['desk', 'NexQL Desktop', 'Native app · public beta', 'v0.1 · Apache-2.0 OR GPL-3.0', 'A native PostgreSQL workbench in Rust, drawn on the GPU — Postgres at the speed of your keyboard.', ['Opens in READ, with a per-profile ceiling', 'Visual EXPLAIN and hypothetical indexes', 'An assistant behind a privacy boundary'], 'DeskHome.dc.html', 'See NexQL Desktop', 'DeskGet.dc.html', 'Download beta'],
+      ['themes', 'NexQL Themes', 'VS Code themes', '39 themes · MIT', 'Colour themes made for SQL — keywords, functions, tables and strings each get their own voice.', ['25 dark, 14 light, in matched day/night families', 'Contrast checked on every build', 'One extension, any of 39 themes'], 'ThemesHome.dc.html', 'Browse the themes', 'ThemesGallery.dc.html', 'Gallery']];
+    const PR = [
+      ['Writing is a deliberate step', 'Reading a database should never be the risky part. Where a NexQL tool can change data, it makes that a choice you make on purpose.',
+        [['vsc', 'NexQL for VS Code', 'Read-only mode blocks writes on any connection, and the bundled MCP server is read-only until you say otherwise.'], ['mcp', 'NexQL MCP', 'Every connection runs read-only; changing data is a switch you turn on, and superuser logins stay read-only.'], ['desk', 'NexQL Desktop', 'Every connection opens in READ — checked in the app and by a read-only transaction on the server. A profile’s ceiling can keep it there.']]],
+      ['Your data stays put', 'The tools run where you are. What leaves your machine is the question, not the rows.',
+        [['mcp', 'NexQL MCP', 'Runs on your computer and connects straight to your database; columns that look like personal data reach the AI as <redacted>.'], ['desk', 'NexQL Desktop', 'Prompts pass a privacy boundary (literals scrubbed, rows never sent); history and the audit log are encrypted on disk.']]],
+      ['See it before it runs', 'You should never have to guess what a tool is about to do to your data.',
+        [['vsc', 'NexQL for VS Code', 'Production connections get tinted chrome, and risky statements get a scored second look before they run.'], ['desk', 'NexQL Desktop', 'Cell edits and guided dialogs show the exact SQL first; SQL the assistant proposes runs only after you approve it.'], ['mcp', 'NexQL MCP', 'New databases are added read-only, and you type the password on your own machine — never in the chat.']]],
+      ['Open by default', 'You can read every line that touches your database, and keep using it.',
+        [['vsc', 'NexQL for VS Code', 'MIT-licensed core, released weekly.'], ['mcp', 'NexQL MCP', 'GPL-3.0-only, on GitHub.'], ['desk', 'NexQL Desktop', 'Apache-2.0 OR GPL-3.0-only.'], ['themes', 'NexQL Themes', 'MIT.']]]];
+    const pc = PR[s.pr];
+    return { ...B,
+      tick: TICK.map((t, i) => { const on = i === s.t; return { n: t[0], pc: PC[t[1]], on, go: () => this.setState({ t: i, auto: false }), line: on ? PC[t[1]] : 'var(--line)', bg: on ? 'color-mix(in srgb, ' + PC[t[1]] + ' 12%, transparent)' : 'transparent', c: on ? 'var(--fg)' : 'var(--muted)' }; }),
+      cur: { pc: PC[cur[1]], where: cur[2], code: cur[3], say: cur[4] }, tickAnim: s.t % 2 ? 'fhfill2' : 'fhfill', tickDur: '4.2s', tickPlay: s.auto ? 'running' : 'paused',
+      products: P.map(p => ({ pc: PC[p[0]], name: p[1], kind: p[2], tag: p[3], what: p[4], facts: p[5].map(t => ({ t })), href: p[6], cta: p[7], href2: p[8], cta2: p[9] })),
+      pr: PR.map((x, i) => ({ n: '0' + (i + 1), t: x[0], on: i === s.pr, go: () => this.setState({ pr: i }) })),
+      prCur: { t: pc[0], why: pc[1], how: pc[2].map((h, i) => ({ pc: PC[h[0]], p: h[1], t: h[2], d: (i * 0.06) + 's' })) },
+      fit: [['nexql-conn · nexql-policy · nexql-index', 'One Rust core', 'NexQL Desktop is built on the crates that power NexQL MCP: connections, the read-only policy, the schema index and the tools.'],
+        ['~/.config/nexql/config.toml', 'Connections that follow you', 'Desktop shares its connection profiles with nexql-mcp, and the VS Code extension can start nexql-mcp itself with its saved connections.'],
+        ['nexql-desktop attach', 'Your AI apps, invited in', 'AI tools reach Desktop’s open connections read-only, and each new program waits until you approve it.'],
+        ['one design', 'Same calm, own character', 'One set of tokens, type and motion across every NexQL page — a workbench, a conversation, an instrument and a studio.']].map(f => ({ k: f[0], t: f[1], d: f[2] })),
+      routes: [['vsc', 'I live in VS Code', 'Start with the extension — install it free and connect in a minute.', 'Main.dc.html'], ['mcp', 'I ask Claude, Cursor or Copilot', 'Give your assistant your database, read-only, with the guided setup.', 'McpTour.dc.html'], ['desk', 'I want a fast standalone app', 'Download the NexQL Desktop beta — one file for Linux, macOS or Windows.', 'DeskGet.dc.html'], ['themes', 'I just want SQL I can read', 'Pick a theme from the gallery — 39 of them, day and night.', 'ThemesGallery.dc.html']].map(r => ({ pc: PC[r[0]], who: r[1], go: r[2], href: r[3] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

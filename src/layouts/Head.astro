@@ -23,6 +23,8 @@ export interface Props {
   ogTitle?: string;
   ogDescription?: string;
   noindex?: boolean;
+  /** Structured data for this page; defaults to the VS Code extension's SoftwareApplication. */
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -33,11 +35,12 @@ const {
   ogTitle = "NexQL - PostgreSQL VS Code Extension with SQL Notebooks and AI",
   ogDescription = "Run PostgreSQL workflows in VS Code with notebooks, explorer tree, AI SQL help, schema tools, and query performance insights.",
   noindex = false,
+  jsonLd: pageLd,
 } = Astro.props;
 
 const pageUrl = canonical ?? new URL(Astro.url.pathname, SITE_URL).href;
 
-const jsonLd = {
+const jsonLd = pageLd ?? {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "NexQL",
@@ -45,7 +48,7 @@ const jsonLd = {
   operatingSystem: "Windows, macOS, Linux",
   description:
     "PostgreSQL management inside VS Code with SQL notebooks, database explorer, AI assistance, schema design, and performance tools.",
-  url: `${SITE_URL}/`,
+  url: `${SITE_URL}/vscode`,
   downloadUrl: MARKETPLACE_URL,
   softwareVersion: VERSION,
   keywords: "postgresql vscode extension, sql notebooks, ai sql assistant, schema explorer, query optimization",

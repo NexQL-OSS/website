@@ -1,15 +1,15 @@
 ---
-import DocsLayout from "../../layouts/DocsLayout.astro";
-import { GROUPS, FEATURES, featureHref } from "../../data/feature-stories";
-import { MARKETPLACE_URL, SITE_URL } from "../../data/site";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { GROUPS, FEATURES, featureHref } from "../../../data/feature-stories";
+import { MARKETPLACE_URL, SITE_URL } from "../../../data/site";
 
 const title = "NexQL features: notebooks, explorer, AI assistant, safety and more";
 const description =
   "How NexQL's notebooks, explorer, AI assistant, Sentinel safety, schema tools, Plan Studio, dashboard and cloud sync work inside VS Code.";
-const canonical = `${SITE_URL}/features`;
+const canonical = `${SITE_URL}/vscode/features`;
 ---
 
-<DocsLayout {title} {description} {canonical} crumbs={[{ label: "Docs", href: "/docs" }, { label: "Features" }]} width="wide">
+<DocsLayout {title} {description} {canonical} crumbs={[{ label: "Docs", href: "/vscode/docs" }, { label: "Features" }]} width="wide">
   <p class="eyebrow">Features</p>
   <h1>Eight workflows, one <span class="serif-em grad-text">editor</span>.</h1>
   <p class="lede">

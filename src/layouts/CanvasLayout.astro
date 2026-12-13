@@ -10,8 +10,11 @@ import "../canvas/canvas.css";
 import Head from "./Head.astro";
 import type { Props as HeadProps } from "./Head.astro";
 
-type Props = HeadProps;
-const props: Props = Astro.props;
+type Props = HeadProps & {
+  /** Site skin on the body: vsc (default), or "" for the plain NexQL brand on the family home. */
+  site?: string;
+};
+const { site = "vsc", ...props }: Props = Astro.props;
 ---
 
 <!doctype html>
@@ -25,7 +28,7 @@ const props: Props = Astro.props;
       .skip:focus { left: 12px; }
     </style>
   </head>
-  <body class="th site-vsc">
+  <body class={site ? `th site-${site}` : "th"}>
     <a class="skip" href="#main">Skip to content</a>
     <main id="main" tabindex="-1"><slot /></main>
   </body>

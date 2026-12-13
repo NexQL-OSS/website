@@ -1,14 +1,14 @@
 ---
-import DocsLayout from "../../../layouts/DocsLayout.astro";
-import FilterBar from "../../../components/docs/FilterBar.astro";
-import AreaJump from "../../../components/docs/AreaJump.astro";
-import ProBadge from "../../../components/docs/ProBadge.astro";
-import { AREAS, COMMANDS, INTERNAL_COMMANDS, MANIFEST, areaAnchor, commandsIn, settingsIn, whereList, formatKey, type DocCommand } from "../../../data/docs";
-import { SITE_URL } from "../../../data/site";
+import DocsLayout from "../../../../layouts/DocsLayout.astro";
+import FilterBar from "../../../../components/docs/FilterBar.astro";
+import AreaJump from "../../../../components/docs/AreaJump.astro";
+import ProBadge from "../../../../components/docs/ProBadge.astro";
+import { AREAS, COMMANDS, INTERNAL_COMMANDS, MANIFEST, areaAnchor, commandsIn, settingsIn, whereList, formatKey, type DocCommand } from "../../../../data/docs";
+import { SITE_URL } from "../../../../data/site";
 
 const title = `NexQL commands: all ${COMMANDS.length} commands and where to find them`;
 const description = `Every NexQL command for VS Code, by area: its title, command id, where it appears (Command Palette, right-click menus, toolbars) and its keyboard shortcut.`;
-const canonical = `${SITE_URL}/docs/reference/commands`;
+const canonical = `${SITE_URL}/vscode/docs/reference/commands`;
 
 const byLabel = (a: DocCommand, b: DocCommand) => a.label.localeCompare(b.label, "en", { sensitivity: "base" });
 const search = (c: DocCommand) =>
@@ -22,7 +22,7 @@ const counts = Object.fromEntries(AREAS.map((a) => [a.id, commandsIn(a.id).lengt
   {title}
   {description}
   {canonical}
-  crumbs={[{ label: "Docs", href: "/docs" }, { label: "Reference", href: "/docs/reference" }, { label: "Commands" }]}
+  crumbs={[{ label: "Docs", href: "/vscode/docs" }, { label: "Reference", href: "/vscode/docs/reference" }, { label: "Commands" }]}
   width="wide"
 >
   <p class="eyebrow">Reference</p>
@@ -44,7 +44,7 @@ const counts = Object.fromEntries(AREAS.map((a) => [a.id, commandsIn(a.id).lengt
         <p class="intro">{a.intro}</p>
         {settingsIn(a.id).length > 0 && (
           <p class="also">
-            <a href={`/docs/reference/settings#${areaAnchor(a.id)}`}>{settingsIn(a.id).length} {settingsIn(a.id).length === 1 ? "setting" : "settings"} in this area →</a>
+            <a href={`/vscode/docs/reference/settings#${areaAnchor(a.id)}`}>{settingsIn(a.id).length} {settingsIn(a.id).length === 1 ? "setting" : "settings"} in this area →</a>
           </p>
         )}
         <ul class="cmds">

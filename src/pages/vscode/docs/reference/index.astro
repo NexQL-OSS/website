@@ -1,20 +1,20 @@
 ---
-import DocsLayout from "../../../layouts/DocsLayout.astro";
-import DocCard from "../../../components/docs/DocCard.astro";
-import ProBadge from "../../../components/docs/ProBadge.astro";
-import { MANIFEST, COMMANDS, SETTINGS, REFERENCE_LINKS, viewArea, viewCommandCount, containerTitle, areaAnchor } from "../../../data/docs";
-import { SITE_URL } from "../../../data/site";
+import DocsLayout from "../../../../layouts/DocsLayout.astro";
+import DocCard from "../../../../components/docs/DocCard.astro";
+import ProBadge from "../../../../components/docs/ProBadge.astro";
+import { MANIFEST, COMMANDS, SETTINGS, REFERENCE_LINKS, viewArea, viewCommandCount, containerTitle, areaAnchor } from "../../../../data/docs";
+import { SITE_URL } from "../../../../data/site";
 
 const title = "NexQL reference: commands, settings, shortcuts and views";
 const description = `Reference for NexQL ${MANIFEST.version}, generated from the extension manifest: ${COMMANDS.length} commands, ${SETTINGS.length} settings, keyboard shortcuts, sidebar views and walkthroughs.`;
-const canonical = `${SITE_URL}/docs/reference`;
+const canonical = `${SITE_URL}/vscode/docs/reference`;
 ---
 
 <DocsLayout
   {title}
   {description}
   {canonical}
-  crumbs={[{ label: "Docs", href: "/docs" }, { label: "Reference" }]}
+  crumbs={[{ label: "Docs", href: "/vscode/docs" }, { label: "Reference" }]}
   width="wide"
 >
   <p class="eyebrow">Reference</p>
@@ -49,7 +49,7 @@ const canonical = `${SITE_URL}/docs/reference`;
             </p>
             <p class="vm">
               {viewCommandCount(v.id)} {viewCommandCount(v.id) === 1 ? "command appears" : "commands appear"} in its menus and toolbar.
-              <a href={`/docs/reference/commands#${areaAnchor(viewArea(v.id).id)}`}>{viewArea(v.id).name} →</a>
+              <a href={`/vscode/docs/reference/commands#${areaAnchor(viewArea(v.id).id)}`}>{viewArea(v.id).name} →</a>
             </p>
           </li>
         ))

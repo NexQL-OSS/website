@@ -1,15 +1,16 @@
 // Canvas artboard -> URL on nexql.astrx.dev.
 export const ROUTES = {
-  "Main": "/",
-  "Tour": "/tour",
-  "Playground": "/playground",
+  "Main": "/vscode",
+  "Tour": "/vscode/tour",
+  "Playground": "/vscode/playground",
   "Mcp": "/mcp/vscode",
-  "Pricing": "/pricing",
-  "OpenCore": "/open-core",
+  "Pricing": "/vscode/pricing",
+  "OpenCore": "/vscode/open-core",
   "McpHome": "/mcp",
   "McpTour": "/mcp/start",
   "ThemesHome": "/themes",
   "ThemesGallery": "/themes/gallery",
   "DeskHome": "/desktop",
-  "DeskGet": "/desktop/download"
+  "DeskGet": "/desktop/download",
+  "FamilyHome": "/"
 };

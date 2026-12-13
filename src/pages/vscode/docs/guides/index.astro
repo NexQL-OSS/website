@@ -1,17 +1,17 @@
 ---
-import DocsLayout from "../../../layouts/DocsLayout.astro";
-import { AREA_BY_ID, GUIDES, guideHref } from "../../../data/docs";
-import { SITE_URL } from "../../../data/site";
+import DocsLayout from "../../../../layouts/DocsLayout.astro";
+import { AREA_BY_ID, GUIDES, guideHref } from "../../../../data/docs";
+import { SITE_URL } from "../../../../data/site";
 
 const title = "NexQL guides: step-by-step tasks";
 const description = "Step-by-step guides for common jobs in NexQL, the PostgreSQL extension for VS Code.";
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
-<DocsLayout {title} {description} canonical={`${SITE_URL}/docs/guides`} crumbs={[{ label: "Docs", href: "/docs" }, { label: "Guides" }]} width="wide">
+<DocsLayout {title} {description} canonical={`${SITE_URL}/vscode/docs/guides`} crumbs={[{ label: "Docs", href: "/vscode/docs" }, { label: "Guides" }]} width="wide">
   <p class="eyebrow">Guides</p>
   <h1>One job, <span class="serif-em grad-text">start to finish</span>.</h1>
-  <p class="lede">Each guide walks through a single task with the exact commands and settings. New to NexQL? Start with <a href="/docs/getting-started">Getting started</a>.</p>
+  <p class="lede">Each guide walks through a single task with the exact commands and settings. New to NexQL? Start with <a href="/vscode/docs/getting-started">Getting started</a>.</p>
 
   <ol class="list">
     {

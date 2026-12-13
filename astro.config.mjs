@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import preact from "@astrojs/preact";
 import sitemap from "@astrojs/sitemap";
 
-// Static marketing site for the whole NexQL family: the VS Code extension at /, NexQL MCP at /mcp,
+// Static site for the whole NexQL family: the family home at /, NexQL for VS Code at /vscode, NexQL MCP at /mcp,
 // NexQL Themes at /themes and NexQL Desktop at /desktop (their code lives in src/sites/<name>).
 // The backend lives in a separate Vercel project; vercel.json rewrites /api/* there, so no
 // adapter/SSR is needed here.
@@ -11,7 +11,7 @@ import sitemap from "@astrojs/sitemap";
 // their demos; everything else is plain Astro with small inline scripts.
 export default defineConfig({
   // /themes/<file>.json are data files (public/themes), not pages; /demo is the legacy workbench.
-  integrations: [preact(), sitemap({ filter: (page) => !/\/demo\/?$/.test(page) })],
+  integrations: [preact(), sitemap({ filter: (page) => !/\/vscode\/demo\/?$/.test(page) })],
   site: "https://nexql.astrx.dev",
   build: {
     // Emit predictable asset paths; keeps parity with the current /assets, /js layout.

@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-02
 Hosting: Vercel (`nexql.astrx.dev`); backend on `api.nexql.astrx.dev` via the `/api/*` rewrite
-One site for the whole NexQL family on nexql.astrx.dev: the VS Code extension at `/`, NexQL MCP at `/mcp`, NexQL Themes at `/themes`, NexQL Desktop at `/desktop`. The old subdomains (nexql-mcp, nexql-themes, nexql-desktop) 301 here by host (`vercel.json`). Pages from the design canvas share `src/canvas` and `src/styles/nexql-web.css`; older pages (docs, legal, per-theme pages) use `src/styles/brand.css`.
+One site for the whole NexQL family on nexql.astrx.dev: the family home at `/` (products, principles, how they fit), the VS Code extension at `/vscode` (old paths 301 there), NexQL MCP at `/mcp`, NexQL Themes at `/themes`, NexQL Desktop at `/desktop`. The old subdomains (nexql-mcp, nexql-themes, nexql-desktop) 301 here by host (`vercel.json`). Pages from the design canvas share `src/canvas` and `src/styles/nexql-web.css`; older pages (docs, legal, per-theme pages) use `src/styles/brand.css`.
 
 ## What this website is
 

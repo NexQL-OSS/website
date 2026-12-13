@@ -1,12 +1,12 @@
 ---
-import DocsLayout from "../../../layouts/DocsLayout.astro";
-import ProBadge from "../../../components/docs/ProBadge.astro";
-import { MANIFEST, formatKey, describeWhen } from "../../../data/docs";
-import { SITE_URL } from "../../../data/site";
+import DocsLayout from "../../../../layouts/DocsLayout.astro";
+import ProBadge from "../../../../components/docs/ProBadge.astro";
+import { MANIFEST, formatKey, describeWhen } from "../../../../data/docs";
+import { SITE_URL } from "../../../../data/site";
 
 const title = "NexQL keyboard shortcuts for Windows, Linux and macOS";
 const description = "The default keybindings NexQL adds to VS Code, with the command each one runs, where it applies, and the shortcut on Windows, Linux and macOS.";
-const canonical = `${SITE_URL}/docs/reference/shortcuts`;
+const canonical = `${SITE_URL}/vscode/docs/reference/shortcuts`;
 
 const rows = MANIFEST.keybindings;
 ---
@@ -15,7 +15,7 @@ const rows = MANIFEST.keybindings;
   {title}
   {description}
   {canonical}
-  crumbs={[{ label: "Docs", href: "/docs" }, { label: "Reference", href: "/docs/reference" }, { label: "Shortcuts" }]}
+  crumbs={[{ label: "Docs", href: "/vscode/docs" }, { label: "Reference", href: "/vscode/docs/reference" }, { label: "Shortcuts" }]}
   width="wide"
 >
   <p class="eyebrow">Reference</p>
@@ -41,7 +41,7 @@ const rows = MANIFEST.keybindings;
           return (
             <tr>
               <th scope="row">
-                {k.title ? <a href={`/docs/reference/commands#${k.command}`}>{k.title}</a> : <span>Select all</span>}
+                {k.title ? <a href={`/vscode/docs/reference/commands#${k.command}`}>{k.title}</a> : <span>Select all</span>}
                 {k.pro && <ProBadge />}
                 <code>{k.command}</code>
               </th>

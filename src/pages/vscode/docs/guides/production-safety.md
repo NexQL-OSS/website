@@ -1,5 +1,5 @@
 ---
-layout: ../../../layouts/GuideLayout.astro
+layout: ../../../../layouts/GuideLayout.astro
 title: Set up production guardrails
 summary: Tag production connections, turn on read-only mode, and get warnings and confirmation prompts before anything destructive runs.
 area: connections
@@ -12,12 +12,12 @@ Use this guide when a connection points at a database you can't afford to break.
 
 ## Before you start
 
-- A saved connection. Add one first with [**Add PostgreSQL Connection**](/docs/reference/commands#postgres-explorer.addConnection) if you haven't; see [Getting started](/docs/getting-started).
+- A saved connection. Add one first with [**Add PostgreSQL Connection**](/vscode/docs/reference/commands#postgres-explorer.addConnection) if you haven't; see [Getting started](/vscode/docs/getting-started).
 - A role on the server that has only the privileges you need. NexQL's checks are a second line of defence, not a replacement for database permissions.
 
 ## Tag the connection and turn on read-only
 
-1. Run [**Manage Connections**](/docs/reference/commands#postgres-explorer.manageConnections).
+1. Run [**Manage Connections**](/vscode/docs/reference/commands#postgres-explorer.manageConnections).
 2. In the table, change the **Environment** dropdown on the connection's row to **Production**. It saves immediately. To tag several at once, tick their checkboxes, pick an environment in the bar that appears and press **Tag selected**.
 3. For more control, press the edit button on the row. The form's **Environment** field offers None, Development, Staging and Production.
 4. Tick **Read-Only Mode** ("Force all transactions to be read-only").
@@ -40,7 +40,7 @@ Production connections also never fall back to an unencrypted connection when SS
 
 ## Make production obvious
 
-Sentinel colours the editor for tagged connections when a `.pgsql` notebook is focused: status bar, title and activity bars, `[P]`, `[S]` and `[D]` tab badges, a context strip in the notebook and an environment chip in NexQL Bot. Open [**Open Sentinel Settings**](/docs/reference/commands#postgres-explorer.sentinel.openSettings) to adjust it, or edit settings.json:
+Sentinel colours the editor for tagged connections when a `.pgsql` notebook is focused: status bar, title and activity bars, `[P]`, `[S]` and `[D]` tab badges, a context strip in the notebook and an environment chip in NexQL Bot. Open [**Open Sentinel Settings**](/vscode/docs/reference/commands#postgres-explorer.sentinel.openSettings) to adjust it, or edit settings.json:
 
 ```json
 {
@@ -48,7 +48,7 @@ Sentinel colours the editor for tagged connections when a `.pgsql` notebook is f
 }
 ```
 
-This shows a notification when the focused notebook moves between environments, such as staging to production. The default is `false`. See [`postgresExplorer.sentinel.notifyOnTransition`](/docs/reference/settings#postgresExplorer.sentinel.notifyOnTransition) and the other `postgresExplorer.sentinel.*` settings, all `true` by default except the theme swap. [Sentinel](/docs/features/sentinel) has the full picture.
+This shows a notification when the focused notebook moves between environments, such as staging to production. The default is `false`. See [`postgresExplorer.sentinel.notifyOnTransition`](/vscode/docs/reference/settings#postgresExplorer.sentinel.notifyOnTransition) and the other `postgresExplorer.sentinel.*` settings, all `true` by default except the theme swap. [Sentinel](/vscode/features/sentinel) has the full picture.
 
 Cap runaway queries too:
 
@@ -58,14 +58,14 @@ Cap runaway queries too:
 }
 ```
 
-This sets a global query timeout of 30 seconds; the default `0` means none. Setting **Statement Timeout** (milliseconds) under **Advanced Options** on a connection overrides it for that connection. See [`postgresExplorer.queryTimeout`](/docs/reference/settings#postgresExplorer.queryTimeout).
+This sets a global query timeout of 30 seconds; the default `0` means none. Setting **Statement Timeout** (milliseconds) under **Advanced Options** on a connection overrides it for that connection. See [`postgresExplorer.queryTimeout`](/vscode/docs/reference/settings#postgresExplorer.queryTimeout).
 
-For per-notebook presets, see [Use connection profiles](/docs/guides/connection-profiles).
+For per-notebook presets, see [Use connection profiles](/vscode/docs/guides/connection-profiles).
 
 ## If something goes wrong
 
 - **"Production connection failed: ... NexQL blocked automatic SSL downgrade on a Production environment".** The server did not complete an SSL handshake. If it really has no SSL, or you connect through a trusted SSH tunnel, open the connection, expand **Advanced Options**, and set **SSL Mode** to "Disable — No SSL". From Test Connection the error has a **Set SSL Mode to Disable** button; retest before saving.
-- **No colours or badges.** Sentinel only reacts to a focused `.pgsql` notebook on a connection that has an Environment, and only while [`postgresExplorer.sentinel.enabled`](/docs/reference/settings#postgresExplorer.sentinel.enabled) is `true`.
+- **No colours or badges.** Sentinel only reacts to a focused `.pgsql` notebook on a connection that has an Environment, and only while [`postgresExplorer.sentinel.enabled`](/vscode/docs/reference/settings#postgresExplorer.sentinel.enabled) is `true`.
 - **No confirmation on a `SELECT`.** Expected. Reads don't prompt, even on production.
 - **A write ran without a prompt on a non-production connection.** `INSERT` alone doesn't prompt there. Tag the connection, or turn on read-only.
 - **A read-only connection refuses a `SELECT` containing a write keyword.** The check also rejects statements that mention words like `INSERT` or `DELETE` in a CTE. Rewrite the query.

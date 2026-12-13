@@ -1,5 +1,5 @@
 ---
-layout: ../../../layouts/GuideLayout.astro
+layout: ../../../../layouts/GuideLayout.astro
 title: Connect through an SSH tunnel or with SSL certificates
 summary: Reach a database in a private network through a bastion host, or verify the server with a CA certificate and optional client certificate.
 area: connections
@@ -20,7 +20,7 @@ You end up with a connection that opens the tunnel itself each time it connects,
 
 ## Connect through an SSH tunnel
 
-1. Run [**Manage Connections**](/docs/reference/commands#postgres-explorer.manageConnections), then use the edit button on the connection's row. For a new one, run [**Add PostgreSQL Connection**](/docs/reference/commands#postgres-explorer.addConnection). Connections made with **Add Connection from Clipboard URL** or **Import Connection from DATABASE_URL (.env)** have no tunnel until you edit them.
+1. Run [**Manage Connections**](/vscode/docs/reference/commands#postgres-explorer.manageConnections), then use the edit button on the connection's row. For a new one, run [**Add PostgreSQL Connection**](/vscode/docs/reference/commands#postgres-explorer.addConnection). Connections made with **Add Connection from Clipboard URL** or **Import Connection from DATABASE_URL (.env)** have no tunnel until you edit them.
 2. Fill in **Host** and **Port** as the bastion sees the database, not as your laptop sees it. For an RDS instance that is the private endpoint, for example `mydb.xxx.region.rds.amazonaws.com` and `5432`.
 3. Expand **SSH Tunnel** and tick **Enable SSH Tunnel**.
 4. Fill in all four fields, which become required: **SSH Host** (such as `bastion.example.com`), **SSH Port** (22 by default), **SSH Username** and **Private Key Path**.

@@ -43,7 +43,7 @@ const path = norm(Astro.url.pathname);
 const isOn = (href: string) => norm(href) === path;
 const here = crumbs.length ? crumbs[crumbs.length - 1].label : title;
 // Keep the Features group open on any /features page.
-const onFeatures = path === "/features" || path.startsWith("/features/");
+const onFeatures = path === "/vscode/features" || path.startsWith("/vscode/features/");
 ---
 
 <BaseLayout {title} {description} {canonical}>
@@ -55,10 +55,10 @@ const onFeatures = path === "/features" || path.startsWith("/features/");
           <details class="menu" open>
             <summary class="menu-toggle">
               <span>Docs menu</span>
-              <span class="here">{path === "/docs" ? "Overview" : here}</span>
+              <span class="here">{path === "/vscode/docs" ? "Overview" : here}</span>
             </summary>
             <nav class="map" aria-label="Docs pages">
-              <a class:list={["map-top", { on: isOn("/docs") }]} href="/docs" aria-current={isOn("/docs") ? "page" : undefined}>
+              <a class:list={["map-top", { on: isOn("/vscode/docs") }]} href="/vscode/docs" aria-current={isOn("/vscode/docs") ? "page" : undefined}>
                 Docs overview
               </a>
               {DOCS_NAV.filter((sec) => sec.links.length > 0 || sec.groups?.length).map((sec) =>
@@ -115,7 +115,7 @@ const onFeatures = path === "/features" || path.startsWith("/features/");
       {
         crumbs.length > 0 && (
           <nav class="crumbs" aria-label="Breadcrumb">
-            <a href="/">Home</a>
+            <a href="/vscode">Home</a>
             {crumbs.map((c, i) => (
               <>
                 <span aria-hidden="true">/</span>
@@ -147,7 +147,7 @@ const onFeatures = path === "/features" || path.startsWith("/features/");
                 <strong>{next.label}</strong>
               </a>
             ) : (
-              <a class="pg next" href="/docs">
+              <a class="pg next" href="/vscode/docs">
                 <span class="dir">End of the list</span>
                 <strong>Docs overview</strong>
               </a>

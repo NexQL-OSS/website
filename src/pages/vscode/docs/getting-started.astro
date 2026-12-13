@@ -7,18 +7,18 @@
  *
  * Wide layout, no sidebar: the numbered rail is this page's navigation.
  */
-import DocsLayout from "../../layouts/DocsLayout.astro";
-import Code from "../../components/ui/Code.astro";
-import Figure from "../../components/story/Figure.astro";
-import TourShell from "../../components/docs/tour/TourShell.astro";
-import Stop from "../../components/docs/tour/Stop.astro";
-import Arrived from "../../components/docs/tour/Arrived.astro";
-import SidebarMock from "../../components/docs/tour/mocks/SidebarMock.astro";
-import FormMock from "../../components/docs/tour/mocks/FormMock.astro";
-import TreeMock from "../../components/docs/tour/mocks/TreeMock.astro";
-import NotebookMock from "../../components/docs/tour/mocks/NotebookMock.astro";
-import GuardMock from "../../components/docs/tour/mocks/GuardMock.astro";
-import { SITE_URL, MARKETPLACE_URL, OPENVSX_URL, REPO_URL } from "../../data/site";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import Code from "../../../components/ui/Code.astro";
+import Figure from "../../../components/story/Figure.astro";
+import TourShell from "../../../components/docs/tour/TourShell.astro";
+import Stop from "../../../components/docs/tour/Stop.astro";
+import Arrived from "../../../components/docs/tour/Arrived.astro";
+import SidebarMock from "../../../components/docs/tour/mocks/SidebarMock.astro";
+import FormMock from "../../../components/docs/tour/mocks/FormMock.astro";
+import TreeMock from "../../../components/docs/tour/mocks/TreeMock.astro";
+import NotebookMock from "../../../components/docs/tour/mocks/NotebookMock.astro";
+import GuardMock from "../../../components/docs/tour/mocks/GuardMock.astro";
+import { SITE_URL, MARKETPLACE_URL, OPENVSX_URL, REPO_URL } from "../../../data/site";
 import {
   TOUR_STOPS,
   CMD_INSTALL,
@@ -37,12 +37,12 @@ import {
   SNIPPET_SENTINEL,
   SNIPPET_AI,
   NEXT_LINKS,
-} from "../../data/getting-started";
+} from "../../../data/getting-started";
 
 const title = "Getting started with NexQL: your first 15 minutes";
 const description =
   "Install NexQL, add a connection, explore the schema, run a query in a notebook, turn on the AI assistant and set up production safety. Six stops, about fifteen minutes.";
-const canonical = `${SITE_URL}/docs/getting-started`;
+const canonical = `${SITE_URL}/vscode/docs/getting-started`;
 const c = (n: number) => TOUR_STOPS[n];
 const nextOf = (n: number) => (TOUR_STOPS[n + 1] ? { id: TOUR_STOPS[n + 1].id, label: TOUR_STOPS[n + 1].label } : undefined);
 const prompt = (s: string) => `<span class="p">$ </span>${s}`;
@@ -54,7 +54,7 @@ const prompt = (s: string) => `<span class="p">$ </span>${s}`;
   {canonical}
   sidebar={false}
   width="wide"
-  crumbs={[{ label: "Docs", href: "/docs" }, { label: "Getting started" }]}
+  crumbs={[{ label: "Docs", href: "/vscode/docs" }, { label: "Getting started" }]}
 >
   <div class="gs">
     <p class="eyebrow">Getting started</p>

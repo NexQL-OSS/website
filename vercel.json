@@ -69,6 +69,51 @@
       "permanent": true
     },
     {
+      "source": "/docs",
+      "destination": "/vscode/docs",
+      "permanent": true
+    },
+    {
+      "source": "/docs/:path*",
+      "destination": "/vscode/docs/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/features",
+      "destination": "/vscode/features",
+      "permanent": true
+    },
+    {
+      "source": "/features/:path*",
+      "destination": "/vscode/features/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/demo",
+      "destination": "/vscode/demo",
+      "permanent": true
+    },
+    {
+      "source": "/tour",
+      "destination": "/vscode/tour",
+      "permanent": true
+    },
+    {
+      "source": "/playground",
+      "destination": "/vscode/playground",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/vscode/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/open-core",
+      "destination": "/vscode/open-core",
+      "permanent": true
+    },
+    {
       "source": "/terms.html",
       "destination": "/terms",
       "permanent": true
