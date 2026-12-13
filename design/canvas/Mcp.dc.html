@@ -9,11 +9,11 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .tl{cursor:pointer;transition:background .35s,border-color .35s,transform .4s cubic-bezier(.2,.8,.2,1)}
-.tl:hover{background:var(--panel-2);border-color:var(--line-2)}
+.tl:hover{background:var(--panel-2);border-color:color-mix(in srgb, var(--accent) 30%, transparent);transform:translateY(-2px)}
 .in:focus{outline:none;border-color:color-mix(in srgb, var(--accent) 50%, transparent)!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent)}
 @keyframes travel{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(var(--d));opacity:0}}
 </style>
@@ -23,8 +23,8 @@ body{margin:0}
 <dc-import name="Header" active="Mcp.dc.html" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
 
 <section class="enter" style="max-width: 1180px; margin: 0 auto; padding: 112px 28px 0">
-<span class="rv" style="display: inline-block; font: 400 13px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">nexql-mcp · bundled with the extension</span>
-<h1 class="rv" style="margin: 22px 0 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.03em; max-width: 820px; animation-delay: .08s">Give your agent the database, not the keys</h1>
+<span class="rv" style="display: inline-block; font: 400 13px 'JetBrains Mono', monospace; color: var(--faint)">nexql-mcp · bundled with the extension</span>
+<h1 class="rv" style="margin: 22px 0 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.03em; max-width: 820px; animation-delay: .08s">Give your agent the database. <span style="font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent-hi)">Not the keys.</span></h1>
 <p class="rv" style="margin: 26px 0 0; max-width: 560px; font-size: 18px; line-height: 1.65; color: var(--muted); font-weight: 300; animation-delay: .16s">55 tools over stdio, read-only by default. Registered in VS Code for you — no URLs, ports or tokens to paste.</p>
 
 <div class="rv hide-sm" style="margin-top: 72px; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0; animation-delay: .24s">
@@ -32,7 +32,7 @@ body{margin:0}
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 28px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-2); border: 1px solid var(--hair); min-width: 200px">
 <span style="font-size: 15px">Your agent</span><span style="font-size: 12px; color: var(--faint)">Copilot · Cursor · Claude Desktop</span></div>
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 32px; border-radius: 18px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 0 60px -20px color-mix(in srgb, var(--accent) 50%, transparent)">
-<span style="font: 500 15px 'Atkinson Hyperlegible Mono', monospace; color: var(--accent-hi)">nexql-mcp</span><span style="font-size: 12px; color: var(--faint)">stdio · read-only</span></div>
+<span style="font: 500 15px 'JetBrains Mono', monospace; color: var(--accent-hi)">nexql-mcp</span><span style="font-size: 12px; color: var(--faint)">stdio · read-only</span></div>
 <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 28px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-2); border: 1px solid var(--hair); min-width: 200px">
 <span style="font-size: 15px">PostgreSQL</span><span style="font-size: 12px; color: var(--faint)">your saved connections</span></div>
 </div>
@@ -43,12 +43,12 @@ body{margin:0}
 <h2 class="sr" style="margin: 0; font-weight: 400; font-size: 36px; letter-spacing: -0.03em">What it can do</h2>
 <label style="position: relative; display: block; width: 300px; max-width: 100%">
 <span style="position: absolute; left: -9999px">Search tools</span>
-<input class="in" type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Search 55 tools" style="width: 100%; box-sizing: border-box; height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--hair); background: var(--panel); color: var(--fg); font: 400 14px 'Atkinson Hyperlegible Mono', monospace; transition: border-color .3s, box-shadow .3s">
+<input class="in" type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Search 55 tools" style="width: 100%; box-sizing: border-box; height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--hair); background: var(--panel); color: var(--fg); font: 400 14px 'JetBrains Mono', monospace; transition: border-color .3s, box-shadow .3s">
 </label>
 </div>
 <div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap">
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
-<button class="tb" onClick="{{c.pick}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.fg}}; font: 400 14px 'Atkinson Hyperlegible Next', sans-serif">{{c.name}}</button>
+<button class="tb" onClick="{{c.pick}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: {{c.fg}}; font: 400 14px 'Space Grotesk', sans-serif">{{c.name}}</button>
 </sc-for>
 </div>
 
@@ -56,8 +56,8 @@ body{margin:0}
 <div style="flex: 1.4 1 480px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
 <sc-for list="{{tools}}" as="t" hint-placeholder-count="13">
 <button class="tl rv" onClick="{{t.pick}}" style="text-align: left; padding: 18px; border-radius: 14px; border: 1px solid {{t.line}}; background: {{t.bg}}; color: var(--fg); animation-delay: {{t.delay}}; display: flex; flex-direction: column; gap: 8px">
-<span style="font: 500 14px 'Atkinson Hyperlegible Mono', monospace; color: var(--accent-hi)">{{t.name}}</span>
-<span style="font: 300 13px/1.5 'Atkinson Hyperlegible Next', sans-serif; color: var(--muted)">{{t.d}}</span>
+<span style="font: 500 14px 'JetBrains Mono', monospace; color: var(--accent-hi)">{{t.name}}</span>
+<span style="font: 300 13px/1.5 'Space Grotesk', sans-serif; color: var(--muted)">{{t.d}}</span>
 </button>
 </sc-for>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: var(--faint); font-size: 14px">Nothing matches — try “index” or “lock”.</p></sc-if>
@@ -65,7 +65,7 @@ body{margin:0}
 <div style="flex: 1 1 320px; position: relative">
 <div style="padding: 24px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-2); border: 1px solid var(--hair)">
 <div class="lbl">Agent call</div>
-<pre class="rv" style="margin: 16px 0 0; font: 400 13px/1.75 'Atkinson Hyperlegible Mono', monospace; color: var(--prose); white-space: pre-wrap"><span style="color: var(--faint)">→ </span><span style="color: var(--accent-hi)">{{sel.name}}</span>({{sel.args}})
+<pre class="rv" style="margin: 16px 0 0; font: 400 13px/1.75 'JetBrains Mono', monospace; color: var(--prose); white-space: pre-wrap"><span style="color: var(--faint)">→ </span><span style="color: var(--accent-hi)">{{sel.name}}</span>({{sel.args}})
 <span style="color: var(--faint)">← </span>{{sel.out}}</pre>
 <div style="margin-top: 20px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: {{sel.modeC}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{sel.modeC}}"></span>{{sel.mode}}</div>
 </div>

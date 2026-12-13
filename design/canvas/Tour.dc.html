@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 @keyframes fade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
@@ -25,7 +25,7 @@ body{margin:0}
 <main class="enter" style="flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; box-sizing: border-box; padding: 88px 28px 40px; display: flex; flex-direction: column">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
 <span class="lbl">Guided tour · stop {{num}} of 5</span>
-<span style="display: flex; align-items: center; gap: 16px"><span style="font: 400 13px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">≈ {{mins}} min</span><button class="tb bs" onClick="{{toggleAuto}}" style="height: 36px; padding: 0 14px; border-radius: 9px; font: 500 12px 'Atkinson Hyperlegible Mono', monospace">{{autoLabel}}</button></span>
+<span style="display: flex; align-items: center; gap: 16px"><span style="font: 400 13px 'JetBrains Mono', monospace; color: var(--faint)">≈ {{mins}} min</span><button class="tb bs" onClick="{{toggleAuto}}" style="height: 36px; padding: 0 14px; border-radius: 9px; font: 500 12px 'JetBrains Mono', monospace">{{autoLabel}}</button></span>
 </div>
 
 <div style="margin-top: 40px; display: flex; gap: 64px; flex-wrap: wrap; align-items: flex-start">
@@ -34,7 +34,7 @@ body{margin:0}
 <sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}">
 <div>
 <div class="rv" style="font-size: clamp(48px, 6vw, 80px); font-weight: 400; letter-spacing: -0.03em; line-height: 1">{{c.t}}</div>
-<p class="rv" style="margin: 22px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: 30px; line-height: 1.25; color: var(--accent-hi); animation-delay: .08s">{{c.d}}</p>
+<p class="rv" style="margin: 22px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; line-height: 1.25; color: var(--accent-hi); animation-delay: .08s">{{c.d}}</p>
 <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 18px">
 <sc-for list="{{c.pts}}" as="p" hint-placeholder-count="3">
 <div class="rv" style="display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.6; color: var(--muted); font-weight: 300; animation-delay: {{p.delay}}"><span style="width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--accent); transform: translateY(-2px)"></span>{{p.x}}</div>
@@ -50,26 +50,26 @@ body{margin:0}
 <div class="ed" style="border-radius: 15px; background: var(--win); min-height: 400px; overflow: hidden; display: flex; flex-direction: column">
 <div style="height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--hair); background: {{chrome}}; transition: background .8s">
 <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--line-2)"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: var(--line-2)"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: var(--line-2)"></span>
-<span style="margin-left: auto; font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: {{tagFg}}; padding: 3px 8px; border-radius: 6px; background: {{tagBg}}">{{tag}}</span>
+<span style="margin-left: auto; font: 500 11px 'JetBrains Mono', monospace; color: {{tagFg}}; padding: 3px 8px; border-radius: 6px; background: {{tagBg}}">{{tag}}</span>
 </div>
 <div style="flex: 1; padding: 28px">
 
 <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div class="fd" style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--hair)"><span style="font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--ok); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--ok) 10%, transparent)">DEV</span><span style="font-size: 15px">shop_dev</span><span style="margin-left: auto; font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">localhost:5432</span></div>
-<div class="fd" style="animation-delay: .1s; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--hair)"><span style="font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--accent); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 10%, transparent)">STAGE</span><span style="font-size: 15px">shop_stage</span><span style="margin-left: auto; font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">via SSH · SSL</span></div>
-<div class="fd" style="animation-delay: .2s; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--warn) 5%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent)"><span style="font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--warn); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--warn) 12%, transparent)">PROD</span><span style="font-size: 15px">shop_prod</span><span style="margin-left: auto; font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">SSL verify-full</span></div>
+<div class="fd" style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--hair)"><span style="font: 500 11px 'JetBrains Mono', monospace; color: var(--ok); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--ok) 10%, transparent)">DEV</span><span style="font-size: 15px">shop_dev</span><span style="margin-left: auto; font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">localhost:5432</span></div>
+<div class="fd" style="animation-delay: .1s; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--hair)"><span style="font: 500 11px 'JetBrains Mono', monospace; color: var(--accent); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 10%, transparent)">STAGE</span><span style="font-size: 15px">shop_stage</span><span style="margin-left: auto; font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">via SSH · SSL</span></div>
+<div class="fd" style="animation-delay: .2s; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--warn) 5%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent)"><span style="font: 500 11px 'JetBrains Mono', monospace; color: var(--warn); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--warn) 12%, transparent)">PROD</span><span style="font-size: 15px">shop_prod</span><span style="margin-left: auto; font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">SSL verify-full</span></div>
 <div class="fd" style="animation-delay: .3s; margin-top: 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--faint)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" style="color: var(--faint)" stroke-width="1.6"></rect><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" style="color: var(--faint)" stroke-width="1.6"></path></svg>Passwords live in VS Code secret storage</div>
 </div>
 </sc-if>
 
 <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; gap: 22px">
-<div class="fd" style="width: 150px; flex-shrink: 0; font: 400 13px/2 'Atkinson Hyperlegible Mono', monospace; color: var(--muted)"><div style="color: var(--fg)">▾ public</div><div style="padding-left: 14px; color: var(--accent-hi)">▾ orders</div><div style="padding-left: 28px">id · bigint</div><div style="padding-left: 28px">total · numeric</div><div style="padding-left: 28px">created_at</div><div style="padding-left: 14px">▸ customers</div></div>
+<div class="fd" style="width: 150px; flex-shrink: 0; font: 400 13px/2 'JetBrains Mono', monospace; color: var(--muted)"><div style="color: var(--fg)">▾ public</div><div style="padding-left: 14px; color: var(--accent-hi)">▾ orders</div><div style="padding-left: 28px">id · bigint</div><div style="padding-left: 28px">total · numeric</div><div style="padding-left: 28px">created_at</div><div style="padding-left: 14px">▸ customers</div></div>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div class="fd" style="animation-delay: .1s; padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 13px/1.7 'Atkinson Hyperlegible Mono', monospace; color: var(--prose)"><span style="color: var(--faint)">orders.pgsql · [1]</span><br><span style="color: var(--kw)">select</span> * <span style="color: var(--kw)">from</span> orders;</div>
+<div class="fd" style="animation-delay: .1s; padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 13px/1.7 'JetBrains Mono', monospace; color: var(--prose)"><span style="color: var(--faint)">orders.pgsql · [1]</span><br><span style="color: var(--kw)">select</span> * <span style="color: var(--kw)">from</span> orders;</div>
 <div class="fd" style="animation-delay: .2s; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 12%, transparent); overflow: hidden"><div style="height: 100%; width: 100%; background: var(--accent); transform-origin: left; animation: fill 2.4s cubic-bezier(.4,0,.2,1) infinite"></div></div>
-<div class="fd" style="animation-delay: .25s; font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">streaming 1.2M rows…</div>
+<div class="fd" style="animation-delay: .25s; font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">streaming 1.2M rows…</div>
 <div class="fd" style="animation-delay: .35s; display: flex; gap: 8px; margin-top: 6px"><span style="padding: 7px 12px; border-radius: 9px; border: 1px solid var(--hair); font-size: 13px">CSV</span><span style="padding: 7px 12px; border-radius: 9px; border: 1px solid var(--hair); font-size: 13px">JSON</span><span style="padding: 7px 12px; border-radius: 9px; border: 1px solid var(--hair); font-size: 13px">Excel</span></div>
 </div>
 </div>
@@ -78,7 +78,7 @@ body{margin:0}
 <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div class="fd" style="align-self: flex-end; padding: 12px 16px; border-radius: 16px 16px 4px 16px; background: var(--raised); font-size: 15px">Customers who never ordered?</div>
-<div class="fd" style="animation-delay: .3s; padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 13px/1.7 'Atkinson Hyperlegible Mono', monospace; color: var(--prose)"><span style="color: var(--kw)">select</span> c.* <span style="color: var(--kw)">from</span> customers c<br><span style="color: var(--kw)">left join</span> orders o <span style="color: var(--kw)">on</span> o.customer_id = c.id<br><span style="color: var(--kw)">where</span> o.id <span style="color: var(--kw)">is null</span>;</div>
+<div class="fd" style="animation-delay: .3s; padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 13px/1.7 'JetBrains Mono', monospace; color: var(--prose)"><span style="color: var(--kw)">select</span> c.* <span style="color: var(--kw)">from</span> customers c<br><span style="color: var(--kw)">left join</span> orders o <span style="color: var(--kw)">on</span> o.customer_id = c.id<br><span style="color: var(--kw)">where</span> o.id <span style="color: var(--kw)">is null</span>;</div>
 <div class="fd" style="animation-delay: .45s; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted)"><span style="display: inline-flex; width: 26px; height: 26px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" style="fill: var(--accent)"></path></svg></span>Waiting for you to press play</div>
 <div class="fd" style="animation-delay: .55s; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px"><span style="padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ok) 10%, transparent); color: var(--ok); font-size: 12px">Free default · no key</span><span style="padding: 6px 12px; border-radius: 999px; border: 1px solid var(--hair); color: var(--muted); font-size: 12px">Bring your own provider</span></div>
 </div>
@@ -88,8 +88,8 @@ body{margin:0}
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{sess}}" as="r" hint-placeholder-count="3">
 <div class="fd" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid {{r.line}}; animation-delay: {{r.delay}}">
-<span style="font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint); width: 44px">{{r.pid}}</span>
-<span style="flex: 1; min-width: 0; font: 400 13px 'Atkinson Hyperlegible Mono', monospace; color: var(--prose); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.q}}</span>
+<span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint); width: 44px">{{r.pid}}</span>
+<span style="flex: 1; min-width: 0; font: 400 13px 'JetBrains Mono', monospace; color: var(--prose); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.q}}</span>
 <span style="font-size: 12px; color: {{r.c}}">{{r.st}}</span>
 </div>
 </sc-for>
@@ -99,9 +99,9 @@ body{margin:0}
 
 <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<div class="fd" style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 13px/1.7 'Atkinson Hyperlegible Mono', monospace; color: var(--prose)"><span style="color: var(--warn)">delete from</span> orders <span style="color: var(--faint)">-- no WHERE clause</span></div>
+<div class="fd" style="padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 13px/1.7 'JetBrains Mono', monospace; color: var(--prose)"><span style="color: var(--warn)">delete from</span> orders <span style="color: var(--faint)">-- no WHERE clause</span></div>
 <div class="fd" style="animation-delay: .2s; padding: 20px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); background: color-mix(in srgb, var(--warn) 5%, transparent)">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px">This touches every row on PROD</span><span style="font: 500 13px 'Atkinson Hyperlegible Mono', monospace; color: var(--warn)">risk 9/10</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px">This touches every row on PROD</span><span style="font: 500 13px 'JetBrains Mono', monospace; color: var(--warn)">risk 9/10</span></div>
 <div style="margin-top: 14px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.06); overflow: hidden"><div style="width: 90%; height: 100%; background: var(--warn); transform-origin: left; animation: fill 1s cubic-bezier(.2,.8,.2,1) both .3s"></div></div>
 <div style="margin-top: 18px; display: flex; gap: 8px"><span style="padding: 9px 14px; border-radius: 10px; background: var(--sheen), var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 600; box-shadow: inset 1px 1px 0 rgba(255,255,255,0.5), 1px 2px 3px rgba(0,0,0,0.55)">Take me back</span><span style="padding: 9px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); color: var(--warn); font-size: 13px; animation: pulse 2.4s infinite">Type “shop_prod” to run</span></div>
 </div>
@@ -119,12 +119,12 @@ body{margin:0}
 <button class="tb bs" onClick="{{prev}}" aria-label="Previous stop" style="width: 48px; height: 48px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--fg); font-size: 18px">←</button>
 <div style="flex: 1 1 300px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{segs}}" as="g" hint-placeholder-count="5">
-<button class="tb" onClick="{{g.go}}" style="border: 0; background: transparent; padding: 10px 0; text-align: left; color: {{g.c}}; font: 400 13px 'Atkinson Hyperlegible Next', sans-serif; display: flex; flex-direction: column; gap: 10px">
+<button class="tb" onClick="{{g.go}}" style="border: 0; background: transparent; padding: 10px 0; text-align: left; color: {{g.c}}; font: 400 13px 'Space Grotesk', sans-serif; display: flex; flex-direction: column; gap: 10px">
 <span style="position: relative; display: block; height: 3px; border-radius: 3px; background: {{g.bar}}; transition: background .6s; overflow: hidden"><sc-if value="{{g.prog}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: var(--accent); box-shadow: 0 0 8px var(--accent); transform-origin: left; animation: fill 7s linear both"></span></sc-if></span>{{g.t}}</button>
 </sc-for>
 </div>
 <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}"><a class="tb bs" href="Playground.dc.html" style="height: 48px; padding: 0 20px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 500">Try it yourself →</a></sc-if>
-<button class="tb bp" onClick="{{next}}" style="height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: var(--fg); color: var(--accent-ink); font: 500 14px 'Atkinson Hyperlegible Next', sans-serif">{{nextLabel}}</button>
+<button class="tb bp" onClick="{{next}}" style="height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: var(--fg); color: var(--accent-ink); font: 500 14px 'Space Grotesk', sans-serif">{{nextLabel}}</button>
 </div>
 </main>
 <dc-import name="NextStep" href="Playground.dc.html" title="Now drive it yourself." em="No install needed." sub="The playground runs the same workbench on sample data — explorer, notebooks, NexQL Bot and 39 themes." cta="Open the playground" pad="40px 28px 140px" in-page="{{ true }}" hint-size="100%,300px"></dc-import>

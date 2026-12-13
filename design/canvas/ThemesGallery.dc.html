@@ -9,13 +9,13 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.code{font:400 12.5px/1.8 'Atkinson Hyperlegible Mono',monospace;white-space:pre}
-.gc{cursor:pointer;text-align:left;transition:transform .6s var(--ease),box-shadow .4s,border-color .4s}.gc:hover{border-color:var(--line-2)}
+.code{font:400 12.5px/1.8 'JetBrains Mono',monospace;white-space:pre}
+.gc{cursor:pointer;text-align:left;transition:transform .6s var(--ease),box-shadow .4s,border-color .4s}.gc:hover{transform:translateY(-5px);box-shadow:var(--shadow-3)}.gc:active{transform:translateY(-1px) scale(.99)}
 .chip{cursor:pointer;transition:transform .14s var(--quick),border-color .25s,background .25s}.chip:active{transform:translateY(2px)}
-.fld{width:100%;box-sizing:border-box;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--well);box-shadow:var(--well-shadow);color:var(--fg);font:400 14px 'Atkinson Hyperlegible Next',sans-serif}.fld:focus{outline:none;border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:var(--well-shadow),0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.fld{width:100%;box-sizing:border-box;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--well);box-shadow:var(--well-shadow);color:var(--fg);font:400 14px 'Space Grotesk',sans-serif}.fld:focus{outline:none;border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:var(--well-shadow),0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
 @keyframes drawer{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
 </style>
 </helmet>
@@ -25,13 +25,13 @@ body{margin:0}
 
 <main class="enter" style="max-width: 1180px; margin: 0 auto; padding: 72px 28px 0">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
-<div><span class="lbl"><b>Gallery</b> · {{count}} of 39</span><h1 style="margin: 14px 0 0; font-weight: 500; font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.03em; line-height: 1.04">Every theme in its own colours</h1></div>
+<div><span class="lbl"><b>Gallery</b> · {{count}} of 39</span><h1 style="margin: 14px 0 0; font-weight: 500; font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.03em; line-height: 1.04">Every theme, <span class="em">in its own colours.</span></h1></div>
 <label style="width: 300px; max-width: 100%; display: block"><span style="position: absolute; left: -9999px">Search themes</span><input class="fld" type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Search by name or family"></label>
 </div>
 <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3"><button class="chip" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="padding: 9px 14px; border-radius: 10px; border: 1px solid {{k.line}}; background: {{k.bg}}; color: {{k.c}}; font: 500 13.5px 'Atkinson Hyperlegible Next', sans-serif; box-shadow: 0 2px 0 var(--ledge)">{{k.n}} <span class="mono" style="font-size: 11px; opacity: .7">{{k.count}}</span></button></sc-for>
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3"><button class="chip" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="padding: 9px 14px; border-radius: 10px; border: 1px solid {{k.line}}; background: {{k.bg}}; color: {{k.c}}; font: 500 13.5px 'Space Grotesk', sans-serif; box-shadow: 0 2px 0 var(--ledge)">{{k.n}} <span class="mono" style="font-size: 11px; opacity: .7">{{k.count}}</span></button></sc-for>
 <span style="width: 1px; height: 24px; background: var(--line); margin: 0 6px"></span>
-<sc-for list="{{fams}}" as="f" hint-placeholder-count="16"><button class="chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="padding: 7px 11px; border-radius: 9px; border: 1px solid {{f.line}}; background: {{f.bg}}; color: {{f.c}}; font: 500 12.5px 'Atkinson Hyperlegible Next', sans-serif">{{f.n}}</button></sc-for>
+<sc-for list="{{fams}}" as="f" hint-placeholder-count="16"><button class="chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="padding: 7px 11px; border-radius: 9px; border: 1px solid {{f.line}}; background: {{f.bg}}; color: {{f.c}}; font: 500 12.5px 'Space Grotesk', sans-serif">{{f.n}}</button></sc-for>
 </div>
 
 <div style="margin-top: 40px; columns: 3 320px; column-gap: 18px">
@@ -40,7 +40,7 @@ body{margin:0}
 <div style="background: {{c.bg}}; padding: 18px 20px 16px"><div class="code" style="overflow: hidden"><sc-for list="{{c.lines}}" as="ln" hint-placeholder-count="4"><div><sc-for list="{{ln.t}}" as="k" hint-placeholder-count="4"><span style="color: {{k.c}}">{{k.x}}</span></sc-for>&#8203;</div></sc-for></div></div>
 <div style="display: flex; gap: 0; height: 8px"><sc-for list="{{c.band}}" as="w" hint-placeholder-count="7"><span style="flex: 1; background: {{w}}"></span></sc-for></div>
 <div style="padding: 14px 16px 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px">
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font: 500 26px/1 'Newsreader', Georgia, serif; color: var(--fg)">{{c.n}}</span><span class="mono" style="font-size: 10.5px; color: var(--faint)">{{c.f}} · {{c.kind}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font: 400 26px/1 'Instrument Serif', Georgia, serif; color: var(--fg)">{{c.n}}</span><span class="mono" style="font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint)">{{c.f}} · {{c.kind}}</span></span>
 <span class="mono" style="font-size: 11px; color: var(--faint)">{{c.hex}}</span>
 </div>
 </button>
@@ -58,8 +58,8 @@ body{margin:0}
 <div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 0 28px 18px"><sc-for list="{{d.swatches}}" as="w" hint-placeholder-count="7"><span class="mono" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; font-size: 11px; color: {{d.cm}}; border: 1px solid {{d.line}}"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{w.c}}"></span>{{w.k}} {{w.c}}</span></sc-for></div>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 20px; background: var(--glass); border-top: 1px solid var(--line)" class="{{dCls}}">
 <div style="display: flex; gap: 8px"><button class="tb bs" onClick="{{prevD}}" aria-label="Previous theme" style="width: 40px; height: 40px; border-radius: 10px; padding: 0">‹</button><button class="tb bs" onClick="{{nextD}}" aria-label="Next theme" style="width: 40px; height: 40px; border-radius: 10px; padding: 0">›</button></div>
-<button class="tb well" onClick="{{copyD}}" style="padding: 10px 14px; border-radius: 10px; color: var(--prose); font: 400 12.5px 'Atkinson Hyperlegible Mono', monospace">"workbench.colorTheme": "NexQL {{d.n}}" <span style="margin-left: 8px; color: {{copyFg}}">{{copyLabel}}</span></button>
-<div style="display: flex; gap: 8px"><a class="tb bp" href="https://marketplace.visualstudio.com/items?itemName=ric-v.nexql-themes" style="padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 14px">Install — free</a><sc-if value="{{d.href}}" hint-placeholder-val="{{ false }}"><a class="tb bs" href="{{d.href}}" style="padding: 11px 14px; border-radius: 10px; font: 500 14px 'Atkinson Hyperlegible Next', sans-serif">All colours →</a></sc-if><button class="tb bs" onClick="{{close}}" style="padding: 11px 14px; border-radius: 10px; font: 500 14px 'Atkinson Hyperlegible Next', sans-serif">Close</button></div>
+<button class="tb well" onClick="{{copyD}}" style="padding: 10px 14px; border-radius: 10px; color: var(--prose); font: 400 12.5px 'JetBrains Mono', monospace">"workbench.colorTheme": "NexQL {{d.n}}" <span style="margin-left: 8px; color: {{copyFg}}">{{copyLabel}}</span></button>
+<div style="display: flex; gap: 8px"><a class="tb bp" href="https://marketplace.visualstudio.com/items?itemName=ric-v.nexql-themes" style="padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 14px">Install — free</a><sc-if value="{{d.href}}" hint-placeholder-val="{{ false }}"><a class="tb bs" href="{{d.href}}" style="padding: 11px 14px; border-radius: 10px; font: 500 14px 'Space Grotesk', sans-serif">All colours →</a></sc-if><button class="tb bs" onClick="{{close}}" style="padding: 11px 14px; border-radius: 10px; font: 500 14px 'Space Grotesk', sans-serif">Close</button></div>
 </div>
 </div>
 </div>

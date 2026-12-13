@@ -11,65 +11,181 @@
 <helmet>
 <style>
 body{margin:0}
-/* Family home, Proof sheet: a still page. The hero shows the one moment every NexQL tool is built around,
-   a write waiting for a person. Below it, the tools and the promises as psql results. Nothing moves on its own. */
-.fh-sec { max-width: 1120px; margin: 0 auto; padding: 160px 28px 0; }
-.fh-h2 { margin: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; }
-.fh-head { display: flex; flex-direction: column; gap: 14px; max-width: 680px; }
-.fh-sub { margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
+/* Family home: a quiet showroom. The hero is the product stack: four plates, one in front playing its
+   scene, the rest resting behind; the stack moves on when a scene ends. Below it, the catalogue as an index.
+   Every loop has a finished still frame, so .still and reduced motion simply stop it. */
+.fh-sec { max-width: 1120px; margin: 0 auto; padding: 200px 28px 0; }
+.fh-eye { font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+.fh-h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; }
+.fh-head { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+
+/* press feedback: a ripple from the pointer, drawn in .fh-fx */
+.fh-fx { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 6; }
+.fh-rip { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--pc, var(--accent)) 26%, transparent); pointer-events: none; }
+.fh-cta { position: relative; overflow: hidden; }
 
 /* HERO */
-.fh-hero { max-width: 1180px; margin: 0 auto; padding: 112px 28px 24px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-.fh-hcopy { display: flex; flex-direction: column; gap: 26px; }
-.fh-h1 { margin: 0; font-size: clamp(40px, 5.2vw, 68px); line-height: 1.05; }
-.fh-lede { margin: 0; max-width: 470px; font-size: 18.5px; line-height: 1.65; color: var(--muted); }
-.fh-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 15px; font-weight: 600; }
+.fh-hero { position: relative; max-width: 1180px; margin: 0 auto; padding: 120px 28px 40px; min-height: min(88vh, 820px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px; align-items: center; }
+.fh-hcopy { display: flex; flex-direction: column; gap: 28px; }
+.fh-h1 { margin: 0; font-size: clamp(42px, 5.8vw, 78px); line-height: 1.02; font-weight: 500; letter-spacing: -0.038em; }
+.fh-lede { margin: 0; max-width: 460px; font-size: 18.5px; line-height: 1.65; color: var(--muted); }
 
-/* the review card: PROD hatching, an amber margin where the person decides */
-.fh-card { margin: 0; background: var(--panel); border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
-.fh-cbar { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); font: 400 12.5px 'Atkinson Hyperlegible Mono', monospace; color: var(--muted); }
-.fh-cbar b { color: var(--prod); font-weight: 700; }
-.fh-code { display: flex; }
-.fh-code::before { content: ""; flex: none; width: 6px; background: var(--review); }
-.fh-code pre { margin: 0; flex: 1; padding: 16px 16px 16px 12px; font: 400 14.5px/1.75 'Atkinson Hyperlegible Mono', monospace; color: var(--fg); white-space: pre-wrap; }
-.fh-code .ln { color: var(--faint); } .fh-code .k { color: var(--kw); } .fh-code .s { color: var(--str); }
-.fh-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; padding: 14px 16px; border-top: 1px solid var(--line); font: 400 13px 'Atkinson Hyperlegible Mono', monospace; }
-.fh-meta dt { color: var(--faint); } .fh-meta dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.fh-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--line); }
-.fh-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 6px; font-size: 14.5px; font-weight: 600; }
-.fh-btn.go { background: var(--review); color: var(--review-ink); }
-.fh-btn.no { border: 1px solid var(--line-2); color: var(--fg); }
-.fh-wait { font-size: 13px; color: var(--faint); }
-.fh-cap { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; color: var(--faint); }
+/* the stack */
+.fh-show { position: relative; display: flex; flex-direction: column; gap: 30px; }
+.fh-glow { position: absolute; left: 50%; top: 46%; width: 130%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; z-index: -1; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 22%, transparent), transparent); transition: opacity 1.8s cubic-bezier(.22,1,.36,1); }
+.fh-glow[data-on="true"] { opacity: 1; }
+.fh-deck { position: relative; height: 376px; perspective: 1800px; }
+.fh-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 1.8s cubic-bezier(.22,1,.36,1); }
+.fh-plate { position: absolute; left: 0; right: 0; bottom: 0; height: 314px; display: flex; flex-direction: column; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; overflow: hidden; isolation: isolate;
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent) inset, 0 30px 70px -30px rgba(0,0,0,.45), 0 10px 24px -12px rgba(0,0,0,.25);
+  transform: translate3d(0, calc(var(--k) * -24px), calc(var(--k) * -60px)) scale(calc(1 - var(--k) * .045));
+  transition: transform 1.4s cubic-bezier(.22,1,.36,1), box-shadow .6s ease, border-color .6s ease; }
+.fh-plate::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--bg); opacity: calc(var(--k) * .2); pointer-events: none; z-index: 5; transition: opacity 1.2s cubic-bezier(.22,1,.36,1); }
+.fh-plate::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; opacity: 0; transition: opacity .5s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--pc) 10%, transparent), transparent 65%); }
+.fh-plate[data-front="true"] { border-color: color-mix(in srgb, var(--pc) 30%, var(--line)); }
+.fh-plate[data-front="true"]:hover { transform: translate3d(0, -6px, 0); border-color: color-mix(in srgb, var(--pc) 50%, var(--line)); }
+.fh-plate[data-front="true"]:hover::after { opacity: 1; }
+.fh-plate[data-front="true"]:active { transform: translate3d(0, -2px, 0) scale(.992); transition-duration: .2s; }
+.fh-plate[data-front="false"] { cursor: pointer; }
+.fh-plate[data-front="false"]:hover::before { opacity: calc(var(--k) * .12); }
+.fh-deck .fh-plate:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 22px; }
+/* plate face: abstract art in the product's colour, a USP line and three facts */
+.fh-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.fh-art::before, .fh-art::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); }
+.fh-art::before { width: 70%; aspect-ratio: 1; right: -18%; top: -34%; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 34%, transparent), transparent); animation: fhdrift 18s ease-in-out infinite alternate; }
+.fh-art::after { width: 46%; aspect-ratio: 1; left: -12%; bottom: -30%; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 16%, transparent), transparent); animation: fhdrift 22s ease-in-out infinite alternate-reverse; }
+@keyframes fhdrift { to { transform: translate(-8%, 10%) scale(1.12); } }
+.fh-motif { position: absolute; right: 30px; top: 30px; width: 132px; height: 132px; }
+.fh-pc { position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 26px 28px 26px; display: flex; flex-direction: column; }
+.fh-ptop { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+.fh-pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 70%, transparent); }
+.fh-pkind { font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
+.fh-usp { margin: auto 0 0; max-width: 88%; font-size: clamp(24px, 2.5vw, 31px); line-height: 1.14; font-weight: 500; letter-spacing: -0.025em; color: var(--fg); }
+.fh-usp em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--pc); }
+.fh-pf { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 500 11.5px 'JetBrains Mono', monospace; color: var(--muted); }
+.fh-pf > span { display: flex; align-items: center; gap: 8px; }
+.fh-pf > span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--pc); opacity: .8; }
+.fh-pgo { position: absolute; right: 22px; top: 22px; z-index: 3; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1), color .3s; }
+.fh-plate[data-front="true"]:hover .fh-pgo, .fh-plate[data-front="true"]:focus-visible .fh-pgo { opacity: 1; transform: none; color: var(--fg); }
+.fh-plate[data-front="true"]:hover .fh-motif, .fh-plate[data-front="true"]:focus-visible .fh-motif { opacity: 0; }
+.fh-motif { transition: opacity .5s; }
 
-/* CATALOGUE: psql framing around one hairline row per tool */
-.fh-list { border-top: 1px solid var(--fg); }
-.fh-item { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.3fr) 32px; align-items: baseline; gap: 24px; padding: 26px 8px; border-bottom: 1px solid var(--line); color: var(--fg) !important; transition: background .15s; }
-.fh-item:hover, .fh-item:focus-visible { background: color-mix(in srgb, var(--fg) 4%, transparent); }
-.fh-in { font: 400 13px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint); }
-.fh-iname { display: flex; flex-direction: column; gap: 6px; font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; }
-.fh-ikind { font: 400 12.5px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint); }
+/* motifs — VS Code: nested frames turning slowly */
+.fh-fr { position: absolute; inset: var(--i); border-radius: 22%; border: 1px solid color-mix(in srgb, var(--pc) var(--a), transparent); animation: fhturn var(--d) linear infinite; }
+@keyframes fhturn { to { transform: rotate(1turn); } }
+/* MCP: you and your database, a message travelling between them */
+.fh-br { position: absolute; left: 10px; right: 10px; top: 50%; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 55%, transparent), color-mix(in srgb, var(--pc) 15%, transparent)); }
+.fh-nodeA, .fh-nodeB { position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--pc) 70%, transparent); }
+.fh-nodeA { left: 0; background: color-mix(in srgb, var(--pc) 25%, transparent); } .fh-nodeB { right: 0; border-radius: 6px; }
+.fh-msg { position: absolute; top: 50%; left: 16px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 12px var(--pc); animation: fhmsg 4.8s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes fhmsg { 0%, 8% { left: 16px; opacity: 0; } 14% { opacity: 1; } 46% { left: calc(100% - 23px); opacity: 1; } 54%, 100% { left: calc(100% - 23px); opacity: 0; } }
+.fh-ring2 { position: absolute; inset: 22px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--pc) 28%, transparent); animation: fhturn 60s linear infinite; }
+/* Desktop: an instrument dial, the needle resting in READ */
+.fh-dial { position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--pc) 30%, transparent); }
+.fh-dial::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--pc); border-left-color: color-mix(in srgb, var(--pc) 40%, transparent); transform: rotate(-45deg); }
+.fh-needle { position: absolute; left: 50%; top: 50%; width: 2px; height: 46px; margin-left: -1px; border-radius: 1px; background: var(--fg); opacity: .8; transform-origin: 50% 0; animation: fhneedle 7s ease-in-out infinite alternate; }
+@keyframes fhneedle { from { transform: rotate(150deg); } to { transform: rotate(205deg); } }
+.fh-hub { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--pc); }
+/* Themes: four real theme backgrounds, each ringed in its keyword colour, floating */
+.fh-discs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.fh-disc { width: 46px; height: 46px; margin-left: -12px; border-radius: 50%; background: var(--bgc); box-shadow: inset 0 0 0 3px var(--kwc), 0 8px 18px -8px rgba(0,0,0,.5); animation: fhfloat 6s ease-in-out infinite alternate; animation-delay: var(--dl); }
+@keyframes fhfloat { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+
+/* the stack's index: four names; the front one is underlined */
+.fh-idx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.fh-ix { position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 8px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--faint); font: 500 13.5px 'Space Grotesk', sans-serif; text-align: left; transition: color .4s, background .4s; }
+.fh-ix:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.fh-ix[aria-selected="true"] { color: var(--fg); }
+.fh-ixn { font: 500 10.5px 'JetBrains Mono', monospace; color: var(--faint); }
+.fh-ixbar { position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--fg) 8%, transparent); overflow: hidden; opacity: 0; transition: opacity .5s; }
+.fh-ix[aria-selected="true"] .fh-ixbar { opacity: 1; }
+.fh-ixbar > span { display: block; height: 100%; background: var(--pc); transform-origin: left; transform: scaleX(1); }
+.fh-show:hover .fh-ixbar > span { animation-play-state: paused !important; }
+@keyframes fhrun { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fhrun2 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* CATALOGUE: an index, one hairline row per product */
+.fh-list { margin-top: 56px; border-top: 1px solid var(--line); }
+.fh-item { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1.05fr) minmax(0, 1.3fr) 48px; align-items: center; gap: 24px; padding: 34px 12px; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; transition: background .6s cubic-bezier(.22,1,.36,1), padding .8s cubic-bezier(.22,1,.36,1); }
+.fh-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--pc); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.22,1,.36,1); }
+.fh-item:hover, .fh-item:focus-visible { background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 7%, transparent), transparent 70%); padding-left: 22px; }
+.fh-item:hover::after, .fh-item:focus-visible::after { transform: scaleX(1); }
+.fh-item:active { background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 12%, transparent), transparent 70%); }
+.fh-list .fh-item:focus-visible { outline: none; }
+.fh-in { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); }
+.fh-iname { display: flex; flex-direction: column; gap: 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; transition: color .5s; }
+.fh-item:hover .fh-iname { color: var(--pc); }
+.fh-ikind { font: 500 11.5px 'JetBrains Mono', monospace; letter-spacing: 0; color: var(--faint); }
 .fh-iline { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
-.fh-go { color: var(--muted); font-size: 18px; text-align: right; }
-.fh-item:hover .fh-go { color: var(--fg); }
+.fh-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .45s, color .45s, border-color .45s, transform .8s cubic-bezier(.22,1,.36,1); }
+.fh-item:hover .fh-go, .fh-item:focus-visible .fh-go { background: var(--pc); border-color: var(--pc); color: #fff; transform: translateX(4px); }
 
-/* HOW THEY FIT: a plain rail, no pulse */
-.fh-spine { margin-top: 56px; padding: 0 clamp(28px, 7%, 80px) 40px; }
-.fh-rail { position: relative; height: 1px; background: var(--line-2); }
-.fh-node { position: absolute; top: 0; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; padding: 8px; color: var(--muted) !important; }
-.fh-nd { width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--fg); }
-.fh-nl { font-size: 14px; font-weight: 600; white-space: nowrap; position: absolute; top: 30px; }
-.fh-node:hover, .fh-node:focus-visible { color: var(--fg) !important; }
-.fh-facts { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px; }
-.fh-fact { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line-2); }
-.fh-fk { font: 400 12.5px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint); overflow-wrap: anywhere; }
-.fh-ft { font-size: 19px; font-weight: 600; color: var(--fg); }
+/* PROMISES: a quiet list; one row open at a time, advancing on its own until you pick one */
+.fh-acc { margin-top: 56px; border-top: 1px solid var(--line); }
+.fh-row { border-bottom: 1px solid var(--line); }
+.fh-rb { position: relative; cursor: pointer; display: flex; align-items: center; gap: 22px; width: 100%; padding: 28px 8px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); text-align: left; font: 500 clamp(19px, 2.2vw, 24px) 'Space Grotesk', sans-serif; letter-spacing: -0.015em; transition: color .3s, background .3s, padding .5s var(--spring); }
+.fh-rb:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 3%, transparent); padding-left: 16px; }
+.fh-rb:active { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.fh-row[data-open="true"] .fh-rb { color: var(--fg); }
+.fh-n { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); transition: color .3s; }
+.fh-row[data-open="true"] .fh-n { color: var(--accent); }
+.fh-rt { flex: 1; }
+.fh-keep { display: flex; gap: 6px; }
+.fh-kd { width: 9px; height: 9px; border-radius: 50%; background: var(--pc); opacity: .55; transition: opacity .3s, transform .45s var(--spring); }
+.fh-rb:hover .fh-kd, .fh-row[data-open="true"] .fh-kd { opacity: 1; }
+.fh-row[data-open="true"] .fh-kd { transform: scale(1.2); }
+.fh-plus { position: relative; flex: none; width: 14px; height: 14px; transition: transform .5s var(--spring); }
+.fh-plus::before, .fh-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 1px; background: currentColor; }
+.fh-plus::after { transform: rotate(90deg); transition: transform .5s var(--spring); }
+.fh-row[data-open="true"] .fh-plus::after { transform: rotate(0deg); }
+.fh-row[data-open="true"] .fh-plus { transform: rotate(180deg); }
+.fh-pane { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.fh-row[data-open="true"] .fh-pane { grid-template-rows: 1fr; }
+.fh-pin { overflow: hidden; min-height: 0; }
+.fh-pbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; padding: 0 8px 32px 50px; opacity: 0; transform: translateY(-6px); transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.fh-row[data-open="true"] .fh-pbody { opacity: 1; transform: none; transition-delay: .12s; }
+.fh-why { margin: 0; font-size: 16.5px; line-height: 1.65; color: var(--muted); }
+.fh-how { display: flex; flex-direction: column; gap: 14px; }
+.fh-hw { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.55; color: var(--prose); }
+.fh-hw b { font-weight: 500; color: var(--fg); }
+.fh-prog { height: 2px; margin: -1px 0 0; background: transparent; overflow: hidden; }
+.fh-prog > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+@keyframes fhfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fhfill2 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ONE SPINE: a pulse travels the rail and lights each product as it passes */
+.fh-spine { margin-top: 72px; padding: 0 clamp(28px, 7%, 80px); }
+.fh-rail { position: relative; height: 2px; background: color-mix(in srgb, var(--fg) 10%, transparent); border-radius: 1px; }
+.fh-clip { position: absolute; inset: -4px 0; overflow: hidden; }
+.fh-pulse { position: absolute; top: 1px; left: 0; width: 64px; height: 8px; margin-left: -64px; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--accent)); opacity: 0; animation: fhrail 8s linear infinite; }
+@keyframes fhrail { 0% { left: 0; opacity: 1; } 75% { left: 100%; opacity: 1; } 78%, 100% { left: 100%; opacity: 0; } }
+.fh-node { position: absolute; top: 1px; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px; border-radius: 14px; color: var(--muted); text-decoration: none; transition: color .3s; }
+.fh-nd { width: 16px; height: 16px; border-radius: 50%; background: var(--pc); border: 4px solid var(--bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pc) 45%, transparent); animation: fhnode 8s var(--ease) infinite; animation-delay: var(--dl); transition: scale .45s var(--spring); }
+@keyframes fhnode { 0% { box-shadow: 0 0 0 1px var(--pc), 0 0 0 4px color-mix(in srgb, var(--pc) 45%, transparent); } 14%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--pc) 45%, transparent), 0 0 0 16px transparent; } }
+.fh-nl { font-size: 14px; font-weight: 500; white-space: nowrap; position: absolute; top: 44px; }
+.fh-node:hover, .fh-node:focus-visible { color: var(--fg); }
+.fh-node:hover .fh-nd, .fh-node:focus-visible .fh-nd { scale: 1.4; }
+.fh-facts { margin-top: 110px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px; }
+.fh-fact { position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 22px; }
+.fh-fact::before { content: ""; position: absolute; top: 0; left: 0; width: 28px; height: 2px; border-radius: 1px; background: var(--accent); transition: width .7s var(--spring); }
+.fh-fact:hover::before { width: 100%; }
+.fh-fk { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); overflow-wrap: anywhere; }
+.fh-ft { font-size: 19px; font-weight: 500; color: var(--fg); }
 .fh-fd { font-size: 15px; line-height: 1.6; color: var(--muted); }
-@media (max-width: 900px) { .fh-hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 88px; } }
 @media (max-width: 760px) {
-  .fh-sec { padding-top: 120px; }
-  .fh-item { grid-template-columns: 32px minmax(0, 1fr) 24px; grid-template-areas: "n name go" ". line go"; row-gap: 8px; padding: 22px 4px; }
+  .fh-sec { padding-top: 150px; }
+  .fh-hero { padding-top: 96px; gap: 48px; }
+  .fh-deck { height: 352px; }
+  .fh-plate { height: 300px; transform: translate3d(0, calc(var(--k) * -18px), calc(var(--k) * -50px)) scale(calc(1 - var(--k) * .04)); }
+  .fh-ix { padding: 8px 4px 12px; font-size: 12.5px; }
+  .fh-ixbar { left: 4px; right: 4px; }
+  .fh-motif { width: 96px; height: 96px; right: 18px; top: 58px; opacity: .75; }
+  .fh-pkind { display: none; }
+  .fh-pc { padding: 22px 22px; }
+  .fh-usp { max-width: 100%; }
+  .fh-item { grid-template-columns: 36px minmax(0, 1fr) 44px; grid-template-areas: "n name go" ". line go"; row-gap: 8px; padding: 26px 4px; }
   .fh-item .fh-in { grid-area: n; } .fh-item .fh-iname { grid-area: name; } .fh-item .fh-iline { grid-area: line; } .fh-item .fh-go { grid-area: go; }
+  .fh-pbody { padding-left: 8px; }
 }
 </style>
 </helmet>
@@ -77,92 +193,155 @@ body{margin:0}
 
 <dc-import name="Header" site="home" active="" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
 
-<!-- HERO: the moment every NexQL tool is built around, a write that waits for a person. -->
-<section class="fh-hero">
-<div class="fh-hcopy">
-<h1 class="fh-h1">Postgres tools that ask before they write.</h1>
-<p class="fh-lede">Four open-source tools, one set of promises: for the editor, your AI apps, the desktop, and the colours you read SQL in.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="tb bp fh-cta" href="#products">See the four tools</a><a class="tb bs fh-cta" href="#principles">Check the promises</a></div>
+<!-- HERO: the product stack. Each plate says what its product is for; the stack moves on as the index bar fills. -->
+<section class="fh-hero" onMouseMove="{{tilt}}" onMouseLeave="{{untilt}}">
+<div class="fh-hcopy enter">
+<span class="fh-eye">NexQL · open-source PostgreSQL tools</span>
+<h1 class="fh-h1">Postgres tools that <span class="em">ask before they write.</span></h1>
+<p class="fh-lede">Four tools, one set of promises — for the editor, your AI apps, the desktop, and the colours you read SQL in.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="tb bp mag fh-cta" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" onPointerDown="{{press}}" href="#products" style="padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>Browse the catalogue</a><a class="tb bs fh-cta" onPointerDown="{{press}}" href="#principles" style="padding: 14px 22px; border-radius: 12px; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>Our promises</a></div>
 </div>
-<figure class="fh-card" aria-label="Example: an UPDATE on a production database waiting for approval">
-<div class="prod-strip" aria-hidden="true"></div>
-<div class="fh-cbar"><b>PROD · claims_db</b><span>dry run · 18 ms</span></div>
-<div class="fh-code"><pre><span class="ln">1  </span><span class="k">UPDATE</span> claims
-<span class="ln">2  </span>   <span class="k">SET</span> status = <span class="s">'void'</span>
-<span class="ln">3  </span> <span class="k">WHERE</span> batch_id = 4127;</pre></div>
-<dl class="fh-meta"><dt>rows affected</dt><dd>1,204</dd><dt>reversible</dt><dd>inside a transaction</dd></dl>
-<div class="fh-acts" aria-hidden="true"><span class="fh-btn go">Approve and run</span><span class="fh-btn no">Stay in READ</span><span class="fh-wait">Waiting for you</span></div>
-<figcaption class="fh-cap">An example review. The amber margin marks the one place a person decides.</figcaption>
-</figure>
+<div class="fh-show enter">
+<sc-for list="{{deck}}" as="d" hint-placeholder-count="4"><span class="fh-glow" aria-hidden="true" data-on="{{d.fronts}}" style="--pc: {{d.pc}}"></span></sc-for>
+<div class="fh-deck"><div class="fh-tilt">
+<sc-for list="{{deck}}" as="d" hint-placeholder-count="4">
+<a class="fh-plate" href="{{d.href}}" data-front="{{d.fronts}}" aria-hidden="{{d.behind}}" tabindex="{{d.tab}}" onClick="{{d.click}}" onMouseMove="{{lit}}" onPointerDown="{{press}}" style="--pc: {{d.pc}}; --k: {{d.k}}; z-index: {{d.z}}">
+<span class="fh-fx" aria-hidden="true"></span>
+<span class="fh-art" aria-hidden="true"><span class="fh-motif">
+<sc-if value="{{d.isVsc}}"><span class="fh-fr" style="--i: 0; --a: 45%; --d: 40s"></span><span class="fh-fr" style="--i: 18px; --a: 30%; --d: 28s; animation-direction: reverse"></span><span class="fh-fr" style="--i: 36px; --a: 60%; --d: 20s"></span><span class="fh-hub" style="width: 8px; height: 8px; margin: -4px 0 0 -4px"></span></sc-if>
+<sc-if value="{{d.isMcp}}"><span class="fh-ring2"></span><span class="fh-br"></span><span class="fh-nodeA"></span><span class="fh-nodeB"></span><span class="fh-msg"></span></sc-if>
+<sc-if value="{{d.isDesk}}"><span class="fh-dial"></span><span class="fh-needle"></span><span class="fh-hub"></span></sc-if>
+<sc-if value="{{d.isThemes}}"><span class="fh-discs"><sc-for list="{{thm}}" as="m" hint-placeholder-count="4"><span class="fh-disc" style="--bgc: {{m.bg}}; --kwc: {{m.kw}}; --dl: {{m.dl}}"></span></sc-for></span></sc-if>
+</span></span>
+<div class="fh-pc">
+<div class="fh-ptop"><span class="fh-pdot"></span>{{d.name}}<span class="fh-pkind">{{d.kind}}</span></div>
+<p class="fh-usp">{{d.usp}} <em>{{d.uspEm}}</em></p>
+<div class="fh-pf"><sc-for list="{{d.facts}}" as="f" hint-placeholder-count="3"><span>{{f.t}}</span></sc-for></div>
+</div>
+<span class="fh-pgo">Explore <span aria-hidden="true">→</span></span>
+</a>
+</sc-for>
+</div></div>
+<div class="fh-idx" role="tablist" aria-label="Products in the stack"><sc-for list="{{deck}}" as="d" hint-placeholder-count="4"><button class="fh-ix" role="tab" aria-selected="{{d.front}}" onClick="{{d.go}}" onPointerDown="{{press}}" style="--pc: {{d.pc}}"><span class="fh-fx" aria-hidden="true"></span><span class="fh-ixn">{{d.n}}</span>{{d.short}}<span class="fh-ixbar" aria-hidden="true"><span style="animation: {{d.run}}" onAnimationEnd="{{next}}"></span></span></button></sc-for></div>
+</div>
 </section>
 
 <!-- CATALOGUE -->
-<section id="products" class="fh-sec" style="padding-top: 120px">
-<div class="fh-head"><h2 class="fh-h2">Four tools for where you work</h2></div>
-<p class="psql-prompt" style="margin-top: 28px"><span>nexql=#</span> <span class="k">SELECT</span> <b>name, kind, version, licence</b> <span class="k">FROM</span> <b>nexql.tools;</b></p>
-<div class="fh-list">
+<section id="products" class="fh-sec" style="padding-top: 140px">
+<div class="fh-head sr"><span class="fh-eye">The catalogue</span><h2 class="fh-h2">Four tools. <span class="em">Pick where you work.</span></h2></div>
+<div class="fh-list sr">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
-<a class="fh-item" href="{{p.href}}"><span class="fh-in">{{p.n}}</span><span class="fh-iname">{{p.name}}<span class="fh-ikind">{{p.tag}}</span></span><span class="fh-iline">{{p.line}}</span><span class="fh-go" aria-hidden="true">→</span></a>
+<a class="fh-item" href="{{p.href}}" onPointerDown="{{press}}" style="--pc: {{p.pc}}"><span class="fh-fx" aria-hidden="true"></span><span class="fh-in">{{p.n}}</span><span class="fh-iname">{{p.name}}<span class="fh-ikind">{{p.tag}}</span></span><span class="fh-iline">{{p.line}}</span><span class="fh-go" aria-hidden="true">→</span></a>
 </sc-for>
 </div>
-<p class="psql-foot" style="margin: 12px 0 0">(4 rows)</p>
 </section>
 
-<!-- PROMISES: one row per promise, one column per tool. Where a tool doesn't keep one, the table says so. -->
+<!-- PROMISES -->
 <section id="principles" class="fh-sec">
-<div class="fh-head"><h2 class="fh-h2">Four promises, checked tool by tool</h2><p class="fh-sub">Each promise is a fact you can verify. Where a tool doesn’t keep one yet, the table says so.</p></div>
-<p class="psql-prompt" style="margin-top: 28px"><span>nexql=#</span> <span class="k">SELECT</span> <b>promise, vscode, mcp, desktop, themes</b> <span class="k">FROM</span> <b>nexql.promises;</b></p>
-<div class="pt-wrap">
-<table class="pt">
-<thead><tr><th scope="col">promise</th><th scope="col">vscode</th><th scope="col">mcp</th><th scope="col">desktop</th><th scope="col">themes</th></tr></thead>
-<tbody>
-<tr><th scope="row">Writes are off until you turn them on</th><td><span class="st opt">◐ opt-in</span>Read-only mode, set per connection.<span class="how">SET default_transaction_read_only = ON</span></td><td><span class="st kept">● kept</span>Every connection, superuser logins included.<span class="how">same SET on every pooled connection</span></td><td><span class="st kept">● kept</span>Every connection opens in READ.<span class="how">read-only transaction on the server</span></td><td><span class="st na">– n/a</span></td></tr>
-<tr><th scope="row">You approve the SQL before it changes data</th><td><span class="st kept">● kept</span>Risky statements get a scored review. PROD connections are tinted.<span class="how">risk score in the status bar</span></td><td><span class="st not">○ not per statement</span>Writing is one switch for the whole connection.</td><td><span class="st kept">● kept</span>Cell edits and assistant SQL show the exact statement first.<span class="how">nothing runs before Approve</span></td><td><span class="st na">– n/a</span></td></tr>
-<tr><th scope="row">Your rows stay on your machine</th><td><span class="st not">○ not by default</span>The default AI chat uses NexQL’s hosted model. Ollama or LM Studio keep it local.<span class="how">ai.chat.provider</span></td><td><span class="st kept">● kept</span>Runs on your computer. Personal-data columns reach the AI as &lt;redacted&gt;.</td><td><span class="st kept">● kept</span>Literals scrubbed, rows never sent. Audit log encrypted on disk.</td><td><span class="st na">– n/a</span></td></tr>
-<tr><th scope="row">You can read every line that touches your database</th><td><span class="st kept">● kept</span>MIT core, released weekly.</td><td><span class="st kept">● kept</span>GPL-3.0-only.</td><td><span class="st kept">● kept</span>Apache-2.0 OR GPL-3.0-only.</td><td><span class="st kept">● kept</span>MIT.</td></tr>
-</tbody>
-<tfoot><tr><td>(4 rows)</td><td>2 kept · 1 opt-in · 1 not by default</td><td>3 kept · 1 not per statement</td><td>4 kept</td><td>1 kept · 3 n/a</td></tr></tfoot>
-</table>
+<div class="fh-head sr"><span class="fh-eye">Promises</span><h2 class="fh-h2">Four promises. <span class="em">Kept the same way everywhere.</span></h2></div>
+<div class="fh-acc sr">
+<sc-for list="{{pr}}" as="x" hint-placeholder-count="4">
+<div class="fh-row" data-open="{{x.open}}">
+<button class="fh-rb" id="{{x.bid}}" aria-expanded="{{x.on}}" aria-controls="{{x.id}}" onClick="{{x.go}}" onPointerDown="{{press}}"><span class="fh-fx" aria-hidden="true"></span><span class="fh-n">{{x.n}}</span><span class="fh-rt">{{x.t}}</span><span class="fh-keep" aria-hidden="true"><sc-for list="{{x.keep}}" as="k" hint-placeholder-count="3"><span class="fh-kd" style="--pc: {{k.pc}}"></span></sc-for></span><span class="fh-plus" aria-hidden="true"></span></button>
+<div class="fh-pane" id="{{x.id}}" role="region" aria-labelledby="{{x.bid}}"><div class="fh-pin"><div class="fh-pbody">
+<p class="fh-why">{{x.why}}</p>
+<div class="fh-how"><sc-for list="{{x.how}}" as="w" hint-placeholder-count="3"><div class="fh-hw" style="--pc: {{w.pc}}"><span class="fh-kd" style="opacity: 1"></span><span><b>{{w.p}}</b> — {{w.t}}</span></div></sc-for></div>
+</div></div></div>
+<div class="fh-prog" aria-hidden="true"><span style="animation: {{x.anim}}"></span></div>
 </div>
-<p class="pt-legend">● kept · ◐ opt-in · ○ not yet, or not by default · – doesn’t apply. Grey lines show what enforces each one.</p>
+</sc-for>
+</div>
 </section>
 
-<!-- HOW THEY FIT -->
+<!-- ONE SPINE -->
 <section id="together" class="fh-sec">
-<div class="fh-head"><h2 class="fh-h2">How the tools fit together</h2></div>
-<div class="fh-spine">
-<div class="fh-rail">
-<sc-for list="{{nodes}}" as="n" hint-placeholder-count="4"><a class="fh-node" href="{{n.href}}" style="left: {{n.x}}"><span class="fh-nd"></span><span class="fh-nl">{{n.n}}</span></a></sc-for>
+<div class="fh-head sr"><span class="fh-eye">How they fit</span><h2 class="fh-h2">Separate tools. <span class="em">One spine.</span></h2></div>
+<div class="fh-spine sr">
+<div class="fh-rail"><span class="fh-clip" aria-hidden="true"><span class="fh-pulse"></span></span>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="4"><a class="fh-node" href="{{n.href}}" style="left: {{n.x}}; --pc: {{n.pc}}; --dl: {{n.dl}}"><span class="fh-nd"></span><span class="fh-nl">{{n.n}}</span></a></sc-for>
 </div>
 </div>
-<div class="fh-facts">
+<div class="fh-facts sr">
 <sc-for list="{{fit}}" as="f" hint-placeholder-count="3"><div class="fh-fact"><span class="fh-fk">{{f.k}}</span><span class="fh-ft">{{f.t}}</span><span class="fh-fd">{{f.d}}</span></div></sc-for>
 </div>
 </section>
 
 <!-- CLOSE -->
-<section class="fh-sec" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px">
-<p class="fh-h2" style="font-family: 'Newsreader', Georgia, serif; font-weight: 500">Every line is open source.</p>
-<a class="tb bs fh-cta" href="https://github.com/NexQL-OSS" target="_blank" rel="noopener">NexQL-OSS on GitHub ↗</a>
+<section class="fh-sec sr" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 26px">
+<p class="fh-h2">Open source. <span class="em">Read every line.</span></p>
+<a class="tb bs fh-cta" onPointerDown="{{press}}" href="https://github.com/NexQL-OSS" target="_blank" rel="noopener" style="padding: 13px 20px; border-radius: 12px; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>NexQL-OSS on GitHub ↗</a>
 </section>
 
-<div style="padding-top: 160px"><dc-import name="Footer" site="home" in-page="{{ true }}" hint-size="100%,330px"></dc-import></div>
+<div style="padding-top: 180px"><dc-import name="Footer" site="home" in-page="{{ true }}" hint-size="100%,330px"></dc-import></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["system","dark","light"],"default":"system","section":"Brand"},"motion":{"editor":"boolean","default":true,"section":"Brand"},"$preview":{"width":1440,"height":4200}}'>
 class Component extends DCLogic {
   brand() { return {}; }
+  constructor(p) {
+    super(p);
+    this.state = { pr: 0, auto: true, front: 0, deckAuto: true };
+    // a ripple from the pointer on every press; skipped when motion is off
+    this.press = (e) => {
+      const el = e.currentTarget, fx = el && el.querySelector('.fh-fx');
+      if (!fx || !fx.animate || this.calm) return;
+      const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
+      s.className = 'fh-rip';
+      s.style.cssText = 'left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px;width:' + d + 'px;height:' + d + 'px';
+      fx.appendChild(s);
+      s.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => s.remove();
+    };
+    // the stack turns a few degrees toward the pointer
+    this.tilt = (e) => {
+      const el = e.currentTarget, t = el.querySelector('.fh-tilt'), r = el.getBoundingClientRect();
+      if (!t || this.calm) return;
+      t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 7 + 'deg');
+      t.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 5 + 'deg');
+    };
+    this.untilt = (e) => { const t = e.currentTarget.querySelector('.fh-tilt'); if (t) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); } };
+    // the front index bar filling up moves the stack on; it pauses while the pointer rests on the stack
+    this.next = () => { if (this.state.deckAuto) this.setState({ front: (this.state.front + 1) % 4 }); };
+  }
+  componentDidMount() {
+    this.iv = setInterval(() => { if (this.state.auto && !document.hidden) this.setState({ pr: (this.state.pr + 1) % 4 }); }, 7000);
+    let calm = this.props.motion === false;
+    try { calm = calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { /* no media queries */ }
+    this.calm = calm;
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
   renderVals() {
-    const B = this.brand();
-    // key, name, catalogue line, kind · version · licence, page
+    const B = this.brand(), s = this.state;
+    const PC = { vsc: '#c2569a', mcp: '#5b78e6', desk: '#1f9bb3', themes: '#b84a2a' };
+    // key, name, short name, kind, USP (plain, accent), facts, catalogue line, kind · version · licence, page
     const P = [
-      ['vsc', 'NexQL for VS Code', 'Postgres in the editor you already use, with a second look before risky SQL runs.', 'VS Code extension · v2.6.0 · MIT core', 'Main.dc.html'],
-      ['mcp', 'NexQL MCP', 'Your AI apps can read your database. Writes stay off until you turn them on.', 'MCP server · v0.6.0 · GPL-3.0-only', 'McpHome.dc.html'],
-      ['desk', 'NexQL Desktop', 'A fast, native Postgres workbench that opens every connection in READ.', 'Native app · public beta · v0.1', 'DeskHome.dc.html'],
-      ['themes', 'NexQL Themes', 'Colour themes made for reading SQL, in matched day and night pairs.', 'VS Code themes · 39 themes · MIT', 'ThemesHome.dc.html']];
-    return { ...B,
-      products: P.map((p, i) => ({ n: '0' + (i + 1), name: p[1], line: p[2], tag: p[3], href: p[4] })),
-      nodes: [['VS Code', 'Main.dc.html'], ['MCP', 'McpHome.dc.html'], ['Desktop', 'DeskHome.dc.html'], ['Themes', 'ThemesHome.dc.html']].map((n, i) => ({ n: n[0], href: n[1], x: (i * 100 / 3).toFixed(3) + '%' })),
+      ['vsc', 'NexQL for VS Code', 'VS Code', 'VS Code extension', 'Postgres in your editor, with', 'a second look before risky SQL.', ['PROD connections tinted', 'NexQL MCP bundled', 'PostgreSQL 12–17'], 'Postgres in the editor you already use, with a second look before risky SQL runs.', 'VS Code extension · v2.4.0 · MIT core', 'Main.dc.html'],
+      ['mcp', 'NexQL MCP', 'MCP', 'MCP server', 'Your AI can read your database.', 'Writing is a switch you turn on.', ['Runs on your machine', 'Personal data masked', 'Claude, Cursor, VS Code'], 'Your AI apps can read your database. Writes stay off until you turn them on.', 'MCP server · v0.6.0 · GPL-3.0-only', 'McpHome.dc.html'],
+      ['desk', 'NexQL Desktop', 'Desktop', 'Native app · beta', 'A native workbench, drawn on the GPU,', 'that opens in READ.', ['Written in Rust', 'Visual EXPLAIN', 'A ceiling per profile'], 'A fast, native Postgres workbench that opens every connection in READ.', 'Native app · public beta · v0.1', 'DeskHome.dc.html'],
+      ['themes', 'NexQL Themes', 'Themes', 'VS Code themes', 'Thirty-nine themes,', 'tuned for reading SQL.', ['25 dark · 14 light', 'Day and night pairs', 'Contrast checked every build'], 'Colour themes made for reading SQL, in matched day and night pairs.', 'VS Code themes · 39 themes · MIT', 'ThemesHome.dc.html']];
+    const PR = [
+      ['Writing is a deliberate step', 'Reading a database should never be the risky part. Where a NexQL tool can change data, it makes that a choice you make on purpose.',
+        [['vsc', 'NexQL for VS Code', 'Read-only mode blocks writes on any connection, and the bundled MCP server is read-only until you say otherwise.'], ['mcp', 'NexQL MCP', 'Every connection runs read-only; changing data is a switch you turn on, and superuser logins stay read-only.'], ['desk', 'NexQL Desktop', 'Every connection opens in READ — checked in the app and by a read-only transaction on the server. A profile’s ceiling can keep it there.']]],
+      ['Your data stays put', 'The tools run where you are. What leaves your machine is the question, not the rows.',
+        [['mcp', 'NexQL MCP', 'Runs on your computer and connects straight to your database; columns that look like personal data reach the AI as <redacted>.'], ['desk', 'NexQL Desktop', 'Prompts pass a privacy boundary (literals scrubbed, rows never sent); history and the audit log are encrypted on disk.']]],
+      ['See it before it runs', 'You should never have to guess what a tool is about to do to your data.',
+        [['vsc', 'NexQL for VS Code', 'Production connections get tinted chrome, and risky statements get a scored second look before they run.'], ['desk', 'NexQL Desktop', 'Cell edits and guided dialogs show the exact SQL first; SQL the assistant proposes runs only after you approve it.'], ['mcp', 'NexQL MCP', 'New databases are added read-only, and you type the password on your own machine — never in the chat.']]],
+      ['Open by default', 'You can read every line that touches your database, and keep using it.',
+        [['vsc', 'NexQL for VS Code', 'MIT-licensed core, released weekly.'], ['mcp', 'NexQL MCP', 'GPL-3.0-only, on GitHub.'], ['desk', 'NexQL Desktop', 'Apache-2.0 OR GPL-3.0-only.'], ['themes', 'NexQL Themes', 'MIT.']]]];
+    // four real NexQL themes (themes/*.json): name, background, foreground, keyword, function, number, comment
+    const TH = [['Mute Dark', '#0B0E14', '#E6EDF3', '#7688B8', '#C4A4B8', '#7EE8A8', '#586674'], ['Postgres Homage Dark', '#121C28', '#EDE8DF', '#8CB4D9', '#6BB3E8', '#D9A032', '#5A6F82'],
+      ['Paper White', '#FFFFFF', '#111111', '#0033CC', '#990066', '#006600', '#777777'], ['Sage Day', '#F0F3EC', '#262A26', '#5E6B58', '#0F766E', '#A16207', '#9AA293']];
+    const pick = (i) => (e) => { if (e && e.preventDefault && i !== s.front) e.preventDefault(); if (i !== s.front) this.setState({ front: i, deckAuto: false }); };
+    return { ...B, press: this.press, tilt: this.tilt, untilt: this.untilt, next: this.next,
+      deck: P.map((p, i) => { const k = (i - s.front + 4) % 4, front = k === 0; return { pc: PC[p[0]], name: p[1], short: p[2], kind: p[3], usp: p[4], uspEm: p[5], facts: p[6].map(t => ({ t })), href: p[9], n: '0' + (i + 1),
+        run: front && s.deckAuto ? (s.front % 2 ? 'fhrun2' : 'fhrun') + ' 6.5s linear both' : 'none',
+        isVsc: p[0] === 'vsc', isMcp: p[0] === 'mcp', isDesk: p[0] === 'desk', isThemes: p[0] === 'themes',
+        k, z: 10 - k, front, fronts: front ? 'true' : 'false', behind: front ? 'false' : 'true', tab: front ? '0' : '-1', click: pick(i), go: () => this.setState({ front: i, deckAuto: false }) }; }),
+      products: P.map((p, i) => ({ pc: PC[p[0]], n: '0' + (i + 1), name: p[1], line: p[7], tag: p[8], href: p[9] })),
+      thm: TH.map((t, i) => ({ bg: t[1], kw: t[3], dl: (i * -1.5) + 's' })),
+      pr: PR.map((x, i) => { const on = i === s.pr; return { n: '0' + (i + 1), t: x[0], why: x[1], on, open: on ? 'true' : 'false', id: 'fh-pr-' + i, bid: 'fh-prb-' + i,
+        go: () => this.setState({ pr: i, auto: false }), keep: x[2].map(h => ({ pc: PC[h[0]] })), how: x[2].map(h => ({ pc: PC[h[0]], p: h[1], t: h[2] })),
+        anim: on && s.auto ? (s.pr % 2 ? 'fhfill2' : 'fhfill') + ' 7s linear both' : 'none' }; }),
+      nodes: [['vsc', 'VS Code', 'Main.dc.html'], ['mcp', 'MCP', 'McpHome.dc.html'], ['desk', 'Desktop', 'DeskHome.dc.html'], ['themes', 'Themes', 'ThemesHome.dc.html']].map((n, i) => ({ pc: PC[n[0]], n: n[1], href: n[2], x: (i * 100 / 3).toFixed(3) + '%', dl: (i * 2) + 's' })),
       fit: [['nexql-conn · nexql-policy · nexql-index', 'One Rust core', 'NexQL Desktop is built on the crates that power NexQL MCP: connections, the read-only policy, the schema index and the tools.'],
         ['~/.config/nexql/config.toml', 'One connection file', 'Desktop shares its connection profiles with nexql-mcp, and the VS Code extension can start nexql-mcp with its saved connections.'],
         ['nexql-desktop attach', 'AI apps, invited in', 'AI tools reach Desktop’s open connections read-only, and each new program waits until you approve it.']].map(f => ({ k: f[0], t: f[1], d: f[2] }))
