@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .stage{position:relative;box-sizing:border-box;width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border-radius:18px}
@@ -29,13 +29,13 @@ body{margin:0}
 
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
 <div role="tablist" aria-label="Setup path" style="display: flex; padding: 4px; gap: 4px; border-radius: 999px; border: 1px solid var(--bub-line); background: color-mix(in srgb, var(--fg) 4%, transparent)">
-<sc-for list="{{paths}}" as="p" hint-placeholder-count="2"><button role="tab" aria-selected="{{p.on}}" onClick="{{p.pick}}" class="tb" style="padding: 8px 16px; border-radius: 999px; border: 0; background: {{p.bg}}; color: {{p.c}}; font: 500 13.5px 'Space Grotesk', sans-serif; box-shadow: {{p.sh}}">{{p.t}} <span class="mono" style="font-size: 11px; opacity: .7">{{p.len}}</span></button></sc-for>
+<sc-for list="{{paths}}" as="p" hint-placeholder-count="2"><button role="tab" aria-selected="{{p.on}}" onClick="{{p.pick}}" class="tb" style="padding: 8px 16px; border-radius: 999px; border: 0; background: {{p.bg}}; color: {{p.c}}; font: 500 13.5px 'Atkinson Hyperlegible Next', sans-serif; box-shadow: {{p.sh}}">{{p.t}} <span class="mono" style="font-size: 11px; opacity: .7">{{p.len}}</span></button></sc-for>
 </div>
 <span class="mono" style="font-size: 12px; color: var(--faint)">sample data · nothing here touches a real database</span>
 </div>
 
 <!-- THE STAGE -->
-<div class="stage" style="border: 1px solid var(--bub-line); background: radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%), var(--bg-deep); box-shadow: var(--shadow-3)">
+<div class="stage" style="border: 1px solid var(--bub-line); background: var(--bg-deep); box-shadow: var(--shadow-3)">
 <div class="stage-in">
 
 <sc-if value="{{sc.pick}}" hint-placeholder-val="{{ true }}">
@@ -83,7 +83,7 @@ body{margin:0}
 <div style="flex: 1; display: flex; min-height: 0">
 <div style="width: 11em; flex-shrink: 0; padding: 1em .9em; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: .35em"><sc-for list="{{wsteps}}" as="w" hint-placeholder-count="6"><span style="display: flex; gap: .5em; align-items: center; padding: .35em .5em; border-radius: .5em; font-size: .76em; background: {{w.bg}}; color: {{w.c}}"><span class="mono" style="font-size: .9em">{{w.mark}}</span>{{w.t}}</span></sc-for></div>
 <div style="flex: 1; min-width: 0; padding: 1.1em 1.4em; display: flex; flex-direction: column; gap: .55em; position: relative">
-<span class="mono" style="font-size: .68em; color: var(--accent); letter-spacing: .08em; text-transform: uppercase">{{wHead}}</span>
+<span class="mono" style="font-size: .68em; color: var(--accent); ">{{wHead}}</span>
 <span style="font-size: 1.15em; font-weight: 500; color: var(--fg)">{{wTitle}}</span>
 <sc-if value="{{w1}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5em .8em"><sc-for list="{{wfields}}" as="f" hint-placeholder-count="7"><span style="display: flex; flex-direction: column; gap: .2em"><span style="font-size: .66em; color: var(--faint)">{{f.l}}</span><span class="mono" style="padding: .45em .6em; border-radius: .45em; border: 1px solid {{f.line}}; background: var(--well); font-size: .72em; color: var(--prose); min-height: 1.1em">{{f.v}}</span></span></sc-for></div></sc-if>
 <sc-if value="{{w2}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: .5em; font-size: .82em; color: var(--muted)"><span>nexql-mcp logs in the way your app will, runs <span class="mono" style="color: var(--prose)">SELECT version()</span>, and checks whether the user is a superuser.</span><span class="mono msg" style="padding: .7em .9em; border-radius: .6em; background: {{testBg}}; color: {{testC}}">{{testText}}</span></div></sc-if>
@@ -127,7 +127,7 @@ body{margin:0}
 
 <!-- poster / end card -->
 <sc-if value="{{poster}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{play}}" aria-label="Play the walkthrough" style="position: absolute; inset: 0; z-index: 30; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; background: radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), color-mix(in srgb, var(--bg-deep) 70%, transparent); backdrop-filter: blur(3px); color: var(--fg)">
+<button onClick="{{play}}" aria-label="Play the walkthrough" style="position: absolute; inset: 0; z-index: 30; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; background: color-mix(in srgb, var(--bg-deep) 70%, transparent); backdrop-filter: blur(3px); color: var(--fg)">
 <span style="width: 5.5em; height: 5.5em; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-ink); font-size: 1em; box-shadow: 0 0 0 .6em color-mix(in srgb, var(--accent) 22%, transparent), 0 1em 2.4em -0.6em rgba(0,0,0,.6); animation: ring 2.2s ease-out infinite"><svg width="38%" height="38%" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l8 4.5-8 4.5z" style="fill: currentColor"></path></svg></span>
 <span style="font-size: 2em; font-weight: 400; letter-spacing: -0.02em">Set up NexQL MCP <span class="em">{{posterLen}}</span></span>
 <span class="mono" style="font-size: .85em; color: var(--muted)">{{posterSub}}</span>
@@ -136,7 +136,7 @@ body{margin:0}
 <sc-if value="{{ended}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1em; background: color-mix(in srgb, var(--bg-deep) 82%, transparent); backdrop-filter: blur(6px); animation: pop .5s var(--spring) both">
 <span style="font-size: 2.2em; letter-spacing: -0.02em; color: var(--fg)">You’re set. <span class="em">Now just ask.</span></span>
-<span style="display: flex; gap: .8em"><button class="tb bs" onClick="{{replay}}" style="padding: .8em 1.3em; border-radius: 1.4em; font: 500 1em 'Space Grotesk', sans-serif">↻ Replay</button><button class="tb bp" onClick="{{toChat}}" style="padding: .8em 1.3em; border-radius: 1.4em; font: 600 1em 'Space Grotesk', sans-serif">Set up with the chat →</button></span>
+<span style="display: flex; gap: .8em"><button class="tb bs" onClick="{{replay}}" style="padding: .8em 1.3em; border-radius: 1.4em; font: 500 1em 'Atkinson Hyperlegible Next', sans-serif">↻ Replay</button><button class="tb bp" onClick="{{toChat}}" style="padding: .8em 1.3em; border-radius: 1.4em; font: 600 1em 'Atkinson Hyperlegible Next', sans-serif">Set up with the chat →</button></span>
 </div>
 </sc-if>
 </div>
@@ -150,8 +150,8 @@ body{margin:0}
 <span aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--fg) 10%, transparent); overflow: hidden"><span style="display: block; height: 100%; width: {{pct}}%; background: var(--accent)"></span></span>
 <sc-for list="{{ticks}}" as="k" hint-placeholder-count="5"><span aria-hidden="true" style="position: absolute; left: {{k.x}}%; width: 3px; height: 10px; margin-left: -1px; border-radius: 2px; background: var(--bg); z-index: 1"></span></sc-for>
 <input class="rng" type="range" min="0" max="{{dur}}" step="0.1" value="{{t}}" onInput="{{seek}}" onChange="{{seek}}"></label>
-<button class="tb bs" onClick="{{cycleSpeed}}" aria-label="Playback speed" style="height: 36px; padding: 0 12px; border-radius: 999px; font: 500 12px 'JetBrains Mono', monospace">{{speed}}×</button>
-<button class="tb bs" onClick="{{toggleCc}}" aria-pressed="{{ccOn}}" aria-label="Captions" style="height: 36px; padding: 0 12px; border-radius: 999px; font: 600 12px 'JetBrains Mono', monospace; color: {{ccC}}">CC</button>
+<button class="tb bs" onClick="{{cycleSpeed}}" aria-label="Playback speed" style="height: 36px; padding: 0 12px; border-radius: 999px; font: 500 12px 'Atkinson Hyperlegible Mono', monospace">{{speed}}×</button>
+<button class="tb bs" onClick="{{toggleCc}}" aria-pressed="{{ccOn}}" aria-label="Captions" style="height: 36px; padding: 0 12px; border-radius: 999px; font: 600 12px 'Atkinson Hyperlegible Mono', monospace; color: {{ccC}}">CC</button>
 </div>
 
 <!-- CHAPTERS -->

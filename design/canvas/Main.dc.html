@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 </style>
@@ -21,27 +21,24 @@ body{margin:0}
 <!-- HERO -->
 <section style="position: relative; isolation: isolate; min-height: 760px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 32px 72px">
 <div aria-hidden="true" style="position: absolute; inset: -10% -5% auto; height: 900px; z-index: -1; pointer-events: none">
-<div style="position: absolute; left: 4%; top: -6%; width: 760px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, rgba(224,56,143,0.16), transparent); animation: drift 22s ease-in-out infinite"></div>
-<div style="position: absolute; right: 2%; top: -4%; width: 720px; height: 500px; border-radius: 50%; background: radial-gradient(closest-side, rgba(80,112,214,0.18), transparent); animation: drift 26s ease-in-out infinite reverse"></div>
-<div style="position: absolute; inset: 0; background-image: radial-gradient(rgba(214,206,230,0.18) 0.65px, transparent 0.75px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 42%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 55% 60% at 50% 42%, #000 20%, transparent 75%)"></div>
 </div>
-<a href="OpenCore.dc.html" class="rv tb" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; font: 500 12.5px 'JetBrains Mono', monospace; color: var(--muted); background: var(--glass); backdrop-filter: blur(14px); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.09)">
+<a href="OpenCore.dc.html" class="rv tb" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; font: 500 12.5px 'Atkinson Hyperlegible Mono', monospace; color: var(--muted); background: var(--glass); backdrop-filter: blur(14px); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.09)">
 <span style="position: relative; width: 7px; height: 7px"><span style="position: absolute; inset: -3px; border-radius: 50%; background: var(--hot); animation: breathe 3.2s ease-in-out infinite"></span><span style="position: absolute; inset: 0; border-radius: 50%; background: var(--hot)"></span></span>
 <span style="color: var(--fg)">v2.4.0</span>NexQL Bot and smarter MCP setup <span style="color: var(--accent)">→</span></a>
-<h1 class="rv" style="margin: 40px 0 0; font-weight: 500; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.035em; max-width: 980px; animation-delay: .08s">Postgres never leaves<br><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; background: var(--ribbon); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding: 0 8px 6px 0">your editor.</span></h1>
+<h1 class="rv" style="margin: 40px 0 0; font-weight: 500; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.035em; max-width: 980px; animation-delay: .08s">Postgres without leaving your editor</h1>
 <svg class="rv" aria-hidden="true" width="300" height="20" viewBox="0 0 300 20" style="margin-top: 8px; animation-delay: .2s"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#3d6fe0"></stop><stop offset=".5" stop-color="#a23bc9"></stop><stop offset=".8" stop-color="#e0388f"></stop><stop offset="1" stop-color="#f5b23a"></stop></linearGradient></defs><path d="M4 13 C 70 3, 150 19, 296 7" stroke="url(#rb)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" style="animation: draw 1.6s .7s cubic-bezier(.2,.8,.2,1) forwards"></path></svg>
 <p class="rv" style="margin: 26px 0 0; font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 580px; font-weight: 300; animation-delay: .16s">Browse, query, ask and watch your database — in the VS Code window you already have open.</p>
 <div class="rv" style="margin-top: 44px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; animation-delay: .24s">
 <a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 12px; font-weight: 600; font-size: 16px">Install — free</a>
 <a class="tb bs" href="Playground.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 12px; font-weight: 500; font-size: 16px">Try it in the browser <span style="color: var(--accent)">→</span></a>
 </div>
-<button class="rv tb" onClick="{{copy}}" aria-label="Copy install command" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--well); box-shadow: inset 1px 1px 3px rgba(0,0,0,0.55), inset -1px -1px 0 rgba(255,255,255,0.04); color: var(--prose); font: 400 13.5px 'JetBrains Mono', monospace; animation-delay: .3s">
-<kbd>⌘P</kbd><span>ext install ric-v.postgres-explorer</span><span style="font: 500 12px 'JetBrains Mono', monospace; padding: 4px 9px; border-radius: 7px; color: {{copyFg}}; border: 1px solid {{copyLine}}; transition: color .2s, border-color .2s">{{copyLabel}}</span>
+<button class="rv tb" onClick="{{copy}}" aria-label="Copy install command" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--well); box-shadow: inset 1px 1px 3px rgba(0,0,0,0.55), inset -1px -1px 0 rgba(255,255,255,0.04); color: var(--prose); font: 400 13.5px 'Atkinson Hyperlegible Mono', monospace; animation-delay: .3s">
+<kbd>⌘P</kbd><span>ext install ric-v.postgres-explorer</span><span style="font: 500 12px 'Atkinson Hyperlegible Mono', monospace; padding: 4px 9px; border-radius: 7px; color: {{copyFg}}; border: 1px solid {{copyLine}}; transition: color .2s, border-color .2s">{{copyLabel}}</span>
 </button>
-<div class="rv" style="margin-top: 40px; display: flex; gap: 10px 22px; flex-wrap: wrap; justify-content: center; font: 400 13px 'JetBrains Mono', monospace; color: var(--faint); animation-delay: .36s">
+<div class="rv" style="margin-top: 40px; display: flex; gap: 10px 22px; flex-wrap: wrap; justify-content: center; font: 400 13px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint); animation-delay: .36s">
 <span>✓ Free tier, forever</span><span>✓ MIT core</span><span>✓ AI without an API key</span><span>✓ PostgreSQL 12–17</span>
 </div>
-<a href="#see" aria-label="See it work" style="margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint)"><span>See it work</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="animation: nudge 2.4s ease-in-out infinite"><path d="M4 6l4 4 4-4" style="stroke: var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a href="#see" aria-label="See it work" style="margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)"><span>See it work</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="animation: nudge 2.4s ease-in-out infinite"><path d="M4 6l4 4 4-4" style="stroke: var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </section>
 
 <!-- 01 SEE IT WORK -->
@@ -49,12 +46,12 @@ body{margin:0}
 <div class="sr" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px">
 <div>
 <div><span class="lbl"><b>01 /</b> See it work</span></div>
-<h2 style="margin: 16px 0 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">Twenty seconds. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent)">One window.</span></h2>
+<h2 style="margin: 16px 0 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">Your first query in twenty seconds, in one window</h2>
 </div>
 <div role="tablist" aria-label="Preview" style="position: relative; display: flex; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--fg) 4%, transparent); border: 1px solid var(--line); box-shadow: inset 1px 1px 3px rgba(0,0,0,0.55), inset -1px -1px 0 rgba(255,255,255,0.04)">
 <span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: 120px; height: 44px; border-radius: 9px; background: var(--control-bg); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.14), inset -1px -1px 0 rgba(0,0,0,0.45), 0 2px 0 rgba(2,4,10,0.85); transform: translateX({{indX}}px); transition: transform .55s cubic-bezier(.34,1.45,.64,1)"></span>
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
-<button role="tab" aria-selected="{{t.on}}" class="tb" onClick="{{t.go}}" style="position: relative; width: 120px; height: 44px; border: 0; background: transparent; color: {{t.c}}; font: 500 14px 'Space Grotesk', sans-serif; overflow: hidden; border-radius: 9px">{{t.label}}
+<button role="tab" aria-selected="{{t.on}}" class="tb" onClick="{{t.go}}" style="position: relative; width: 120px; height: 44px; border: 0; background: transparent; color: {{t.c}}; font: 500 14px 'Atkinson Hyperlegible Next', sans-serif; overflow: hidden; border-radius: 9px">{{t.label}}
 <sc-if value="{{t.prog}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 22%; right: 22%; bottom: 5px; height: 2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent); transform-origin: left; animation: fillx 6s linear both"></span></sc-if>
 <sc-if value="{{t.lamp}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 32%; right: 32%; bottom: 5px; height: 2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent)"></span></sc-if>
 </button>
@@ -63,16 +60,15 @@ body{margin:0}
 </div>
 
 <div class="sr" onMouseMove="{{track}}" onMouseLeave="{{untrack}}" style="position: relative; border-radius: 18px; padding: 1px; background: linear-gradient({{slabAngle}}deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.05) 30%, rgba(2,4,10,0.4) 70%, rgba(150,190,240,0.3) 100%); box-shadow: 0 1px 0 rgba(150,190,240,0.16), 0 2px 0 rgba(36,52,80,0.55), 0 4px 0 rgba(14,19,28,0.9), 0 5px 0 rgba(2,4,10,0.85), 0 40px 90px -20px rgba(0,0,0,0.85), 0 0 80px -30px rgba(108,76,214,0.35)">
-<span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 18px; pointer-events: none; z-index: 3; background: radial-gradient(560px circle at {{mx}}% {{my}}%, rgba(225,215,245,0.07), transparent 64%)"></span>
 <div class="ed" style="border-radius: 17px; background: var(--win); overflow: hidden">
 <div style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent)">
 <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--line-2)"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--line-2)"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--line-2)"></span>
-<span style="margin-left: 14px; font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">{{fileName}}</span>
-<span style="margin-left: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--ok); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--ok) 10%, transparent)">DEV</span>
+<span style="margin-left: 14px; font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">{{fileName}}</span>
+<span style="margin-left: auto; font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--ok); padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--ok) 10%, transparent)">DEV</span>
 </div>
 <div style="display: flex; min-height: 470px">
-<aside class="hide-sm" style="width: 230px; flex-shrink: 0; padding: 20px 16px; border-right: 1px solid var(--line); font: 400 13px/2.05 'JetBrains Mono', monospace; color: var(--muted)">
-<div style="font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px">Explorer</div>
+<aside class="hide-sm" style="width: 230px; flex-shrink: 0; padding: 20px 16px; border-right: 1px solid var(--line); font: 400 13px/2.05 'Atkinson Hyperlegible Mono', monospace; color: var(--muted)">
+<div style="font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint); margin-bottom: 6px">Explorer</div>
 <div style="color: var(--fg)">▾ shop_dev</div><div style="padding-left: 14px">▾ public</div><div style="padding-left: 28px; color: var(--accent)">▸ orders</div><div style="padding-left: 28px">▸ customers</div><div style="padding-left: 28px">▸ products</div><div style="padding-left: 14px">▸ views</div><div style="padding-left: 14px">▸ functions</div>
 </aside>
 <div style="flex: 1; min-width: 0; padding: 28px 30px">
@@ -80,8 +76,8 @@ body{margin:0}
 <sc-if value="{{isNb}}" hint-placeholder-val="{{ true }}">
 <div class="rv" style="display: flex; flex-direction: column; gap: 20px">
 <div style="border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden">
-<div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 10px 9px 18px; border-bottom: 1px solid var(--line)"><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">[1] · SQL</span><button class="tb bs" onClick="{{run}}" aria-label="Run cell" style="display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 9px; font: 600 13px 'Space Grotesk', sans-serif"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" style="fill: var(--accent)"></path></svg>{{runLabel}}</button></div>
-<pre style="margin: 0; padding: 18px 20px; font: 400 14px/1.75 'JetBrains Mono', monospace; color: var(--prose); white-space: pre-wrap"><span style="color: var(--kw)">select</span> date_trunc(<span style="color: var(--str)">'day'</span>, created_at) <span style="color: var(--kw)">as</span> day,
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 10px 9px 18px; border-bottom: 1px solid var(--line)"><span style="font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">[1] · SQL</span><button class="tb bs" onClick="{{run}}" aria-label="Run cell" style="display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 9px; font: 600 13px 'Atkinson Hyperlegible Next', sans-serif"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" style="fill: var(--accent)"></path></svg>{{runLabel}}</button></div>
+<pre style="margin: 0; padding: 18px 20px; font: 400 14px/1.75 'Atkinson Hyperlegible Mono', monospace; color: var(--prose); white-space: pre-wrap"><span style="color: var(--kw)">select</span> date_trunc(<span style="color: var(--str)">'day'</span>, created_at) <span style="color: var(--kw)">as</span> day,
        sum(total) <span style="color: var(--kw)">as</span> revenue
 <span style="color: var(--kw)">from</span> orders <span style="color: var(--kw)">group by</span> 1 <span style="color: var(--kw)">order by</span> 1 <span style="color: var(--kw)">desc</span>;</pre>
 </div>
@@ -90,7 +86,7 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{ran}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-end">
-<div style="flex: 1 1 320px; min-width: 0; font: 400 13px 'JetBrains Mono', monospace">
+<div style="flex: 1 1 320px; min-width: 0; font: 400 13px 'Atkinson Hyperlegible Mono', monospace">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 4px 10px; color: var(--faint); font-size: 12px; border-bottom: 1px solid var(--line)"><span>day</span><span style="text-align: right">revenue</span></div>
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><div class="rv" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px 4px; border-bottom: 1px solid var(--panel-2); color: var(--prose); animation-delay: {{r.delay}}"><span>{{r.day}}</span><span style="text-align: right; color: var(--fg)">{{r.rev}}</span></div></sc-for>
 <div style="padding-top: 10px; font-size: 12px; color: var(--faint)">5 rows · 38 ms · auto-LIMIT 1000</div>
@@ -108,7 +104,7 @@ body{margin:0}
 <img src="/_blob/ea78b32f37f9a97e883a6efc8dcb7b3a" alt="" width="28" height="28" style="width: 28px; height: 28px; flex-shrink: 0">
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1">
 <span style="font-size: 15px; color: var(--prose); line-height: 1.6">I read your schema and wrote this into cell [2]. <span style="color: var(--fg)">Nothing runs until you press play.</span></span>
-<pre style="margin: 0; padding: 14px 16px; min-height: 92px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font: 400 13px/1.7 'JetBrains Mono', monospace; color: var(--prose); white-space: pre-wrap">{{typed}}<span style="display: inline-block; width: 7px; height: 15px; background: var(--accent); vertical-align: -3px; animation: blink 1.1s steps(1) infinite"></span></pre>
+<pre style="margin: 0; padding: 14px 16px; min-height: 92px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font: 400 13px/1.7 'Atkinson Hyperlegible Mono', monospace; color: var(--prose); white-space: pre-wrap">{{typed}}<span style="display: inline-block; width: 7px; height: 15px; background: var(--accent); vertical-align: -3px; animation: blink 1.1s steps(1) infinite"></span></pre>
 <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted)"><span style="display: inline-flex; width: 30px; height: 30px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); align-items: center; justify-content: center; animation: ring 2s ease-out infinite"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" style="fill: var(--accent)"></path></svg></span>Waiting for you</span>
 </div>
 </div>
@@ -119,7 +115,7 @@ body{margin:0}
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
 <div class="rv" style="padding: 20px 22px; border-radius: 12px; background: var(--surface); border: 1px solid {{t.line}}; box-shadow: 1px 2px 4px rgba(0,0,0,0.5), inset 1px 1px 0 rgba(255,255,255,0.08); animation-delay: {{t.delay}}">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--faint)">{{t.label}}</span><svg width="70" height="20" viewBox="0 0 70 20" aria-hidden="true"><polyline points="{{t.spark}}" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke: {{t.c}}; transition: all .6s var(--ease)"></polyline></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">{{t.label}}</span><svg width="70" height="20" viewBox="0 0 70 20" aria-hidden="true"><polyline points="{{t.spark}}" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="stroke: {{t.c}}; transition: all .6s var(--ease)"></polyline></svg></div>
 <div style="margin-top: 12px; font-size: 32px; font-weight: 400; letter-spacing: -0.03em; color: {{t.vc}}">{{t.value}}</div>
 <div style="margin-top: 4px; font-size: 13px; color: var(--muted)">{{t.note}}</div>
 </div>
@@ -129,12 +125,12 @@ body{margin:0}
 
 </div>
 </div>
-<div style="height: 30px; display: flex; align-items: center; gap: 18px; padding: 0 18px; border-top: 1px solid var(--line); font: 400 11px 'JetBrains Mono', monospace; color: var(--faint)"><span>● shop_dev</span><span>PostgreSQL 16</span><span style="margin-left: auto">sample data</span></div>
+<div style="height: 30px; display: flex; align-items: center; gap: 18px; padding: 0 18px; border-top: 1px solid var(--line); font: 400 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)"><span>● shop_dev</span><span>PostgreSQL 16</span><span style="margin-left: auto">sample data</span></div>
 </div>
 </div>
 <div class="sr" style="margin-top: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
 <span style="font-size: 14px; color: var(--faint)">{{caption}}</span>
-<span style="display: flex; gap: 16px; align-items: center"><sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><button class="tb" onClick="{{replay}}" style="border: 0; background: transparent; color: var(--muted); font: 500 13px 'JetBrains Mono', monospace; padding: 8px 0">↻ Replay</button></sc-if><a href="Playground.dc.html" style="font-size: 15px">Open the full playground →</a></span>
+<span style="display: flex; gap: 16px; align-items: center"><sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><button class="tb" onClick="{{replay}}" style="border: 0; background: transparent; color: var(--muted); font: 500 13px 'Atkinson Hyperlegible Mono', monospace; padding: 8px 0">↻ Replay</button></sc-if><a href="Playground.dc.html" style="font-size: 15px">Open the full playground →</a></span>
 </div>
 </section>
 
@@ -142,17 +138,17 @@ body{margin:0}
 <section style="max-width: 1180px; margin: 0 auto; padding: 200px 28px 0; display: flex; gap: 72px; flex-wrap: wrap; align-items: center">
 <div class="sr" style="flex: 1 1 380px">
 <div><span class="lbl"><b>02 /</b> Why</span></div>
-<h2 style="margin: 16px 0 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">Stop alt-tabbing <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent)">through your database.</span></h2>
+<h2 style="margin: 16px 0 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">Your database, inside the editor</h2>
 <p style="margin: 26px 0 0; font-size: 18px; line-height: 1.7; color: var(--muted); font-weight: 300; max-width: 460px">A SQL client, a terminal, a monitoring tab and an AI chat — each with its own login and its own idea of which database you’re on. NexQL folds them into the editor where your code already is.</p>
 </div>
-<div class="sr" aria-hidden="true" style="flex: 1 1 460px; position: relative; height: 380px; border-radius: 16px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 50%, rgba(108,76,214,0.12), transparent 60%), color-mix(in srgb, var(--fg) 2%, transparent)">
+<div class="sr" aria-hidden="true" style="flex: 1 1 460px; position: relative; height: 380px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel)">
 <span style="--dx: 150px; --dy: 120px; position: absolute; left: 28px; top: 34px; padding: 12px 16px; border-radius: 10px; border: 1px dashed var(--line-2); color: var(--muted); font-size: 14px; animation: merge 9s cubic-bezier(.6,0,.2,1) infinite">SQL client</span>
-<span style="--dx: -150px; --dy: 120px; position: absolute; right: 28px; top: 34px; padding: 12px 16px; border-radius: 10px; border: 1px dashed var(--line-2); color: var(--muted); font: 400 13px 'JetBrains Mono', monospace; animation: merge 9s .15s cubic-bezier(.6,0,.2,1) infinite">psql</span>
+<span style="--dx: -150px; --dy: 120px; position: absolute; right: 28px; top: 34px; padding: 12px 16px; border-radius: 10px; border: 1px dashed var(--line-2); color: var(--muted); font: 400 13px 'Atkinson Hyperlegible Mono', monospace; animation: merge 9s .15s cubic-bezier(.6,0,.2,1) infinite">psql</span>
 <span style="--dx: 150px; --dy: -120px; position: absolute; left: 28px; bottom: 34px; padding: 12px 16px; border-radius: 10px; border: 1px dashed var(--line-2); color: var(--muted); font-size: 14px; animation: merge 9s .3s cubic-bezier(.6,0,.2,1) infinite">Monitoring tab</span>
 <span style="--dx: -150px; --dy: -120px; position: absolute; right: 28px; bottom: 34px; padding: 12px 16px; border-radius: 10px; border: 1px dashed var(--line-2); color: var(--muted); font-size: 14px; animation: merge 9s .45s cubic-bezier(.6,0,.2,1) infinite">AI chat tab</span>
 <div style="position: absolute; left: 50%; top: 50%; margin: -54px 0 0 -130px; width: 260px; height: 108px; box-sizing: border-box; border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; background: var(--surface-hi); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 0 60px -10px rgba(224,56,143,0.35), 0 0 40px -12px rgba(80,112,214,0.3), inset 1px 1px 0 rgba(255,255,255,0.13); animation: one 9s cubic-bezier(.2,.8,.2,1) infinite">
 <img src="/_blob/ea78b32f37f9a97e883a6efc8dcb7b3a" alt="" width="40" height="40" style="width: 40px; height: 40px">
-<span style="display: flex; flex-direction: column; gap: 4px; text-align: left"><span style="font-size: 17px; font-weight: 500">VS Code + NexQL</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--muted)">one window</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px; text-align: left"><span style="font-size: 17px; font-weight: 500">VS Code + NexQL</span><span style="font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--muted)">one window</span></span>
 </div>
 </div>
 </section>
@@ -161,22 +157,22 @@ body{margin:0}
 <section style="max-width: 1180px; margin: 0 auto; padding: 200px 28px 0">
 <div class="sr" style="max-width: 640px">
 <div><span class="lbl"><b>03 /</b> Safe by default</span></div>
-<h2 style="margin: 16px 0 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">Powerful, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent)">never reckless.</span></h2>
+<h2 style="margin: 16px 0 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">Risky statements get a review before they run</h2>
 </div>
 <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
 <div class="lit sr" onMouseMove="{{lit}}" style="padding: 32px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2)">
 <div aria-hidden="true" style="height: 132px; border-radius: 10px; background: var(--well); border: 1px solid var(--line); padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
-<span style="font: 400 12.5px/1.6 'JetBrains Mono', monospace; color: var(--prose)"><span style="color: var(--kw)">delete from</span> sessions<br><span style="color: var(--kw)">where</span> expires_at &lt; now();</span>
-<span style="display: flex; align-items: center; gap: 10px; font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)"><span style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); align-items: center; justify-content: center; animation: ring 2.2s ease-out infinite"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" style="fill: var(--accent)"></path></svg></span>written by NexQL Bot · not run</span>
+<span style="font: 400 12.5px/1.6 'Atkinson Hyperlegible Mono', monospace; color: var(--prose)"><span style="color: var(--kw)">delete from</span> sessions<br><span style="color: var(--kw)">where</span> expires_at &lt; now();</span>
+<span style="display: flex; align-items: center; gap: 10px; font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)"><span style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); align-items: center; justify-content: center; animation: ring 2.2s ease-out infinite"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" style="fill: var(--accent)"></path></svg></span>written by NexQL Bot · not run</span>
 </div>
 <h3 style="margin: 28px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Nothing runs without you.</h3>
 <p style="margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: var(--muted); font-weight: 300">The assistant writes SQL into a notebook cell and stops. You read it, then you press play.</p>
 </div>
 <div class="lit sr" onMouseMove="{{lit}}" style="padding: 32px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2)">
 <div aria-hidden="true" style="height: 132px; border-radius: 10px; background: color-mix(in srgb, var(--warn) 4%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); overflow: hidden; display: flex; flex-direction: column">
-<div style="height: 28px; display: flex; align-items: center; padding: 0 12px; background: color-mix(in srgb, var(--warn) 10%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--warn)">PROD · shop_prod</div>
+<div style="height: 28px; display: flex; align-items: center; padding: 0 12px; background: color-mix(in srgb, var(--warn) 10%, transparent); font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--warn)">PROD · shop_prod</div>
 <div style="flex: 1; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 10px">
-<span style="display: flex; justify-content: space-between; font: 400 12px 'JetBrains Mono', monospace; color: var(--prose)"><span>update orders …</span><span style="color: var(--warn)">risk 9/10</span></span>
+<span style="display: flex; justify-content: space-between; font: 400 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--prose)"><span>update orders …</span><span style="color: var(--warn)">risk 9/10</span></span>
 <span style="height: 6px; border-radius: 6px; background: rgba(255,255,255,0.06); overflow: hidden"><span style="display: block; height: 100%; background: var(--warn); transform-origin: left; animation: meter 4s cubic-bezier(.2,.8,.2,1) infinite"></span></span>
 </div>
 </div>
@@ -187,7 +183,7 @@ body{margin:0}
 <div aria-hidden="true" style="height: 132px; border-radius: 10px; background: var(--well); border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; position: relative">
 <svg style="position: absolute; left: 60px; right: 60px; top: 50%; width: calc(100% - 120px); height: 2px; overflow: visible"><line x1="0" y1="1" x2="100%" y2="1" stroke="rgba(224,164,204,0.45)" stroke-width="1.5" stroke-dasharray="4 8" style="animation: dash 1.2s linear infinite"></line></svg>
 <span style="position: relative; padding: 8px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line-2); font-size: 12px">Agent</span>
-<span style="position: relative; padding: 8px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--ok)">read-only</span>
+<span style="position: relative; padding: 8px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); font: 500 11px 'Atkinson Hyperlegible Mono', monospace; color: var(--ok)">read-only</span>
 <span style="position: relative; padding: 8px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line-2); font-size: 12px">Postgres</span>
 </div>
 <h3 style="margin: 28px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Agents read. They don’t write.</h3>
@@ -201,22 +197,22 @@ body{margin:0}
 <section style="max-width: 1180px; margin: 0 auto; padding: 200px 28px 0">
 <div class="sr" style="text-align: center; max-width: 920px; margin: 0 auto">
 <div><span class="lbl"><b>04 /</b> Start</span></div>
-<h2 style="margin: 16px 0 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">No account. No API key. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent)">No card.</span></h2>
+<h2 style="margin: 16px 0 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">No account, API key or card to start</h2>
 </div>
 <div style="margin-top: 64px; position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-<div aria-hidden="true" class="hide-sm" style="position: absolute; left: 16%; right: 16%; top: 27px; height: 2px; background: var(--ribbon); opacity: .45; border-radius: 2px"></div>
+<div aria-hidden="true" class="hide-sm" style="position: absolute; left: 16%; right: 16%; top: 27px; height: 2px; background: var(--line); border-radius: 0"></div>
 <div class="sr" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 0 12px">
-<span style="width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 500 16px 'JetBrains Mono', monospace; background: var(--control-bg); border: 1px solid; border-color: var(--bevel); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.14), 0 3px 0 rgba(2,4,10,0.85)">1</span>
+<span style="width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 500 16px 'Atkinson Hyperlegible Mono', monospace; background: var(--control-bg); border: 1px solid; border-color: var(--bevel); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.14), 0 3px 0 rgba(2,4,10,0.85)">1</span>
 <span style="font-size: 20px; font-weight: 500">Paste one command</span>
-<span style="display: inline-flex; gap: 8px; align-items: center; font: 400 13px 'JetBrains Mono', monospace; color: var(--muted)"><kbd>⌘P</kbd> ext install ric-v.postgres-explorer</span>
+<span style="display: inline-flex; gap: 8px; align-items: center; font: 400 13px 'Atkinson Hyperlegible Mono', monospace; color: var(--muted)"><kbd>⌘P</kbd> ext install ric-v.postgres-explorer</span>
 </div>
 <div class="sr" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 0 12px">
-<span style="width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 500 16px 'JetBrains Mono', monospace; background: var(--control-bg); border: 1px solid; border-color: var(--bevel); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.14), 0 3px 0 rgba(2,4,10,0.85)">2</span>
+<span style="width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 500 16px 'Atkinson Hyperlegible Mono', monospace; background: var(--control-bg); border: 1px solid; border-color: var(--bevel); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.14), 0 3px 0 rgba(2,4,10,0.85)">2</span>
 <span style="font-size: 20px; font-weight: 500">Add a connection</span>
 <span style="font-size: 15px; color: var(--muted); font-weight: 300; max-width: 260px; line-height: 1.6">Tag it DEV, STAGE or PROD. Passwords go to VS Code secret storage.</span>
 </div>
 <div class="sr" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 0 12px">
-<span style="width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 500 16px 'JetBrains Mono', monospace; background: var(--sheen), var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.5), 1px 2px 3px rgba(0,0,0,0.55), 0 3px 0 rgba(80,20,60,0.6), 0 0 30px -6px color-mix(in srgb, var(--accent) 55%, transparent)">3</span>
+<span style="width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 500 16px 'Atkinson Hyperlegible Mono', monospace; background: var(--sheen), var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.5), 1px 2px 3px rgba(0,0,0,0.55), 0 3px 0 rgba(80,20,60,0.6), 0 0 30px -6px color-mix(in srgb, var(--accent) 55%, transparent)">3</span>
 <span style="font-size: 20px; font-weight: 500">Ask your first question</span>
 <span style="font-size: 15px; color: var(--muted); font-weight: 300; max-width: 260px; line-height: 1.6">The free default model needs no key. It reads your schema and writes SQL you can check.</span>
 </div>
@@ -229,7 +225,7 @@ body{margin:0}
 
 <!-- WORKS WITH: marquee -->
 <section class="mq" style="padding: 180px 0 0">
-<div class="sr" style="text-align: center; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint)">PostgreSQL 12–17, wherever it lives</div>
+<div class="sr" style="text-align: center; font: 500 12px 'Atkinson Hyperlegible Mono', monospace; color: var(--faint)">PostgreSQL 12–17, wherever it lives</div>
 <div style="margin-top: 32px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent)">
 <div class="mqt" style="display: flex; gap: 14px; width: max-content; animation: marq 46s linear infinite">
 <sc-for list="{{plats}}" as="p" hint-placeholder-count="18"><span style="padding: 14px 22px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--fg) 2%, transparent); font-size: 17px; color: var(--prose); white-space: nowrap">{{p}}</span></sc-for>
@@ -242,13 +238,13 @@ body{margin:0}
 <section style="max-width: 1180px; margin: 0 auto; padding: 180px 28px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
 <a class="lit sr" onMouseMove="{{lit}}" href="Mcp.dc.html" style="display: flex; flex-direction: column; gap: 16px; padding: 40px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); color: var(--fg); min-height: 280px; text-decoration: none">
 <span class="lbl">For your agents</span>
-<span style="font-size: 72px; font-weight: 400; letter-spacing: -0.035em; line-height: 1">55 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 44px; color: var(--accent)">tools</span></span>
+<span style="font-size: 72px; font-weight: 400; letter-spacing: -0.035em; line-height: 1">55 <span style="font-size: 44px; color: var(--muted)">tools</span></span>
 <span style="font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 400px; font-weight: 300">Schema search, plans, locks, index advice, safe migrations — over stdio, bundled with the extension.</span>
 <span style="margin-top: auto; font-size: 15px; color: var(--accent)">Explore the MCP server →</span>
 </a>
 <a class="lit sr" onMouseMove="{{lit}}" href="Playground.dc.html" style="display: flex; flex-direction: column; gap: 16px; padding: 40px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); color: var(--fg); min-height: 280px; text-decoration: none">
 <span class="lbl">For your eyes</span>
-<span style="font-size: 72px; font-weight: 400; letter-spacing: -0.035em; line-height: 1">39 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 44px; color: var(--accent)">themes</span></span>
+<span style="font-size: 72px; font-weight: 400; letter-spacing: -0.035em; line-height: 1">39 <span style="font-size: 44px; color: var(--muted)">themes</span></span>
 <span style="font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 400px; font-weight: 300">Try every one on sample data in the playground before you install anything.</span>
 <span style="margin-top: auto; font-size: 15px; color: var(--accent)">Open the playground →</span>
 </a>
@@ -256,8 +252,7 @@ body{margin:0}
 
 <!-- FINAL -->
 <section style="position: relative; isolation: isolate; max-width: 1180px; margin: 0 auto; padding: 220px 28px 180px; display: flex; flex-direction: column; align-items: center; text-align: center">
-<div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 760px; height: 420px; margin-left: -380px; margin-top: -210px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(162,59,201,0.16), transparent); animation: drift 20s ease-in-out infinite"></div>
-<h2 class="sr" style="margin: 0; font-weight: 500; font-size: clamp(44px, 6vw, 80px); letter-spacing: -0.035em; line-height: 1.02">Free, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--accent)">for real.</span></h2>
+<h2 class="sr" style="margin: 0; font-weight: 500; font-size: clamp(44px, 6vw, 80px); letter-spacing: -0.035em; line-height: 1.02">The core is free and open source</h2>
 <p class="sr" style="margin: 24px 0 0; font-size: 19px; color: var(--muted); max-width: 540px; line-height: 1.6; font-weight: 300">Explorer, notebooks, live dashboard, MCP and an unlimited assistant cost nothing. Sponsor from $2 when it earns it.</p>
 <div class="sr" style="margin-top: 44px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
 <a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer" style="padding: 16px 26px; border-radius: 12px; font-weight: 600; font-size: 16px">Install — free</a>

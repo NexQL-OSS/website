@@ -9,54 +9,44 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-/* NexQL Desktop — Instrument: graphite, cyan phosphor, keycaps with lamps, hairline rulers. Amber stays reserved for WRITE / PROD. */
-.th.site-desk { --bg: #0a0d12; --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; --lit: rgba(127,214,232,.07);
-  --glow-a: rgba(64,170,200,.15); --glow-b: rgba(80,112,214,.12); --glow-c: rgba(127,214,232,.08);
-  --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(64,170,200,.15), transparent 62%), radial-gradient(700px 420px at 0% 30%, rgba(80,112,214,.08), transparent 60%), #0a0d12;
-  --tick: rgba(127,214,232,.16); }
-.th.light.site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
-  --accent: #0b6c80; --accent-hi: #0d7d94; --accent-ink: #f5fbfc; --lit: rgba(11,108,128,.06); --tick: rgba(11,108,128,.18);
-  --glow-a: rgba(11,108,128,.10); --glow-b: rgba(80,112,214,.07); --glow-c: rgba(11,108,128,.06);
-  --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(11,108,128,.10), transparent 62%), #f2f4f6; }
-.th.site-desk .ed, .th.light.site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; }
-.site-desk h1, .site-desk h2 { font-weight: 500 !important; letter-spacing: -0.035em !important; }
-.site-desk .em { font-family: 'Space Grotesk', sans-serif; font-style: normal; font-weight: 500; color: var(--accent); }
+/* NexQL Desktop: shares the Proof sheet palette; keeps its rulers and keys. */
+.th.site-desk { --tick: color-mix(in srgb, var(--fg) 16%, transparent); }
 
 /* ruler: hairline ticks every 8px, a taller one every 64px */
 .site-desk .ruler { height: 14px; background: repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, transparent) 0 1px, transparent 1px 64px);
   background-size: 100% 6px, 100% 14px; background-repeat: repeat-x; background-position: 0 100%, 0 100%; opacity: .8; }
 
 /* keycap — ric-v/design-tokens physics: bevel, 4px ledge, spring press, glowing segment lamp */
-.site-desk .key { position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 16px 14px; min-width: 0; border-radius: 14px; text-align: left;
-  background: var(--control-bg); border: 1px solid; border-color: var(--bevel); color: var(--fg); font: 500 14px 'Space Grotesk', sans-serif;
+.site-desk .key { position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 16px 14px; min-width: 0; border-radius: 6px; text-align: left;
+  background: var(--control-bg); border: 1px solid; border-color: var(--bevel); color: var(--fg); font: 500 14px 'Atkinson Hyperlegible Next', sans-serif;
   box-shadow: var(--control-shadow), 0 4px 0 var(--ledge); transition: transform .14s var(--quick), box-shadow .2s var(--quick), background .2s; }
 .site-desk .key:hover { background: var(--control-bg-hover); box-shadow: var(--control-shadow-hover), 0 4px 0 var(--ledge); }
-.site-desk .key:active { transform: translateY(4px); box-shadow: var(--control-shadow-active), 0 0 0 var(--ledge); }
+.site-desk .key:active { box-shadow: var(--control-shadow-active), 0 0 0 var(--ledge); }
 .site-desk .key .lamp { position: absolute; top: 9px; right: 12px; width: 18px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 12%, transparent); transition: background .3s, box-shadow .3s; }
 .site-desk .key[aria-pressed="true"] { transform: translateY(2px); box-shadow: var(--control-shadow), 0 2px 0 var(--ledge); }
 .site-desk .key[aria-pressed="true"] .lamp { background: var(--accent); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--accent) 70%, transparent); }
 .site-desk .key .kl { font-size: 13px; color: var(--muted); }
-.site-desk .cap { font: 500 12px 'JetBrains Mono', monospace; min-width: 22px; text-align: center; padding: 5px 8px; border-radius: 7px; color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); border: 1px solid var(--line-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 var(--ledge); }
+.site-desk .cap { font: 500 12px 'Atkinson Hyperlegible Mono', monospace; min-width: 22px; text-align: center; padding: 5px 8px; border-radius: 7px; color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); border: 1px solid var(--line-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 var(--ledge); }
 
 /* section label = the keys that do it */
-.site-desk .klbl { display: inline-flex; align-items: center; gap: 6px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .04em; color: var(--faint); }
+.site-desk .klbl { display: inline-flex; align-items: center; gap: 6px; font: 500 12px 'Atkinson Hyperlegible Mono', monospace; letter-spacing: .04em; color: var(--faint); }
 .site-desk .klbl kbd { color: var(--accent); }
 
 /* native window (always dark, sized in em so it scales with its column) */
 .site-desk .wwrap { container-type: inline-size; }
 .site-desk .win { font-size: calc(100cqw / 73.75); border-radius: .8em; overflow: hidden; background: #0c1016; border: 1px solid #232b37; color: #c9d1d9;
   box-shadow: 0 2px 6px rgba(0,0,0,.5), 0 40px 90px -30px rgba(0,0,0,.9), 0 0 60px -10px rgba(64,170,200,.25), inset 0 1px 0 rgba(255,255,255,.08); }
-.site-desk .win .mono { font-family: 'JetBrains Mono', monospace; }
+.site-desk .win .mono { font-family: 'Atkinson Hyperlegible Mono', monospace; }
 @keyframes rowin { from { opacity: 0; transform: translateX(-.6em); } to { opacity: 1; transform: none; } }
 @keyframes barin { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes palin { from { opacity: 0; transform: translate(-50%, -.6em) scale(.98); } to { opacity: 1; transform: translate(-50%, 0); } }
 .site-desk .row-in { animation: rowin .38s var(--ease) both; }
 .site-desk .bar-in { transform-origin: left; animation: barin .7s var(--ease) both; }
 .site-desk .seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--well); box-shadow: var(--well-shadow); border: 1px solid var(--line); }
-.site-desk .seg button { cursor: pointer; border: 0; padding: 8px 14px; border-radius: 9px; background: transparent; color: var(--muted); font: 500 13px 'JetBrains Mono', monospace; transition: background .2s, color .2s, box-shadow .2s; }
+.site-desk .seg button { cursor: pointer; border: 0; padding: 8px 14px; border-radius: 9px; background: transparent; color: var(--muted); font: 500 13px 'Atkinson Hyperlegible Mono', monospace; transition: background .2s, color .2s, box-shadow .2s; }
 .site-desk .seg button[aria-pressed="true"] { background: var(--control-bg); color: var(--fg); box-shadow: var(--control-shadow); }
 .site-desk .tile { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-1); }
 
@@ -70,7 +60,7 @@ body{margin:0}
 <section style="position: relative; isolation: isolate; max-width: 1236px; margin: 0 auto; padding: 84px 28px 0">
 <div class="enter" style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 860px">
 <span class="mono" style="display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 12px; color: var(--muted)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok)"></span>Public beta · v0.1 · Linux, macOS, Windows</span>
-<h1 style="margin: 0; font-size: clamp(44px, 7vw, 88px); line-height: .98">Postgres at the speed of <span class="em">your keyboard.</span></h1>
+<h1 style="margin: 0; font-size: clamp(44px, 7vw, 88px); line-height: .98">A keyboard-first Postgres workbench</h1>
 <p style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.6; color: var(--muted)">A native PostgreSQL workbench, written in Rust and drawn on the GPU. It opens every connection in READ mode, keeps your history encrypted, and shares one config with NexQL for VS Code and NexQL MCP.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="DeskGet.dc.html" style="padding: 14px 22px; border-radius: 12px; font-weight: 600; font-size: 15px">Download the beta</a><a class="tb bs" href="#keys" style="padding: 14px 20px; border-radius: 12px; font-size: 15px">Press a key ↓</a></div>
 </div>
@@ -153,7 +143,7 @@ body{margin:0}
 <div class="sr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <span class="klbl"><kbd>READ</kbd> by default</span>
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">Edit a cell. <span class="em">See the SQL first.</span></h2>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">Edit a cell and read the SQL before it runs</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted)">Every connection opens in READ mode — checked by NexQL’s shared policy and by a read-only transaction on the server. A profile can carry a ceiling, so a production replica never goes past READ. When you do write, you see the exact statement before it commits, and it lands in an encrypted audit log.</p>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--prose)">
 <span>· <b style="font-weight: 500; color: var(--fg)">Two locks, not one:</b> the shared policy in the app, and a read-only transaction on the server.</span>
@@ -171,7 +161,7 @@ body{margin:0}
 <sc-if value="{{staged}}" hint-placeholder-val="{{ false }}"><div class="msg" style="display: flex; flex-direction: column; gap: 12px">
 <pre class="mono" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--well); border: 1px solid var(--line); font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--prose)"><span style="color: var(--kw)">UPDATE</span> public.orders <span style="color: var(--kw)">SET</span> status = <span style="color: var(--str)">'refunded'</span>
 <span style="color: var(--kw)">WHERE</span> id = 1042;</pre>
-<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><button class="tb {{commitCls}}" onClick="{{commit}}" style="padding: 10px 18px; border-radius: 10px; font: 600 14px 'Space Grotesk', sans-serif">Commit</button><span style="font-size: 14px; color: {{noteC}}">{{commitNote}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><button class="tb {{commitCls}}" onClick="{{commit}}" style="padding: 10px 18px; border-radius: 10px; font: 600 14px 'Atkinson Hyperlegible Next', sans-serif">Commit</button><span style="font-size: 14px; color: {{noteC}}">{{commitNote}}</span></div>
 </div></sc-if>
 <sc-if value="{{notStaged}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: var(--faint)">Click the dashed cell to change it.</span></sc-if>
 </div>
@@ -182,7 +172,7 @@ body{margin:0}
 <section id="explain" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
 <div class="sr" style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
 <span class="klbl"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Enter</kbd> Explain</span>
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">See why it’s slow. <span class="em">Try the fix without writing it.</span></h2>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">See why a query is slow and test a fix without writing</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted)">Visual EXPLAIN draws the plan as a tree and marks the bottleneck. Pin a baseline, test an index with hypopg — a hypothetical index, nothing is created — and compare the two plans side by side.</p>
 </div>
 <div class="sr card" style="margin-top: 36px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px">
@@ -192,12 +182,12 @@ body{margin:0}
 <span class="mono" style="margin-top: 6px; font-size: 11.5px; color: var(--faint)">sample plan · 1.2M orders</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="tb {{pinCls}}" onClick="{{pin}}" style="padding: 10px 16px; border-radius: 10px; font: 500 14px 'Space Grotesk', sans-serif">{{pinLabel}}</button><button class="tb bs" onClick="{{hypo}}" style="padding: 10px 16px; border-radius: 10px; font: 500 14px 'Space Grotesk', sans-serif">Test an index with hypopg</button></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="tb {{pinCls}}" onClick="{{pin}}" style="padding: 10px 16px; border-radius: 10px; font: 500 14px 'Atkinson Hyperlegible Next', sans-serif">{{pinLabel}}</button><button class="tb bs" onClick="{{hypo}}" style="padding: 10px 16px; border-radius: 10px; font: 500 14px 'Atkinson Hyperlegible Next', sans-serif">Test an index with hypopg</button></div>
 <sc-if value="{{hypoAsk}}" hint-placeholder-val="{{ false }}"><div class="msg well" style="padding: 16px; border-radius: 14px; display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 14px; color: var(--fg)">Approve a what-if check?</span>
 <span class="mono" style="font-size: 12.5px; color: var(--prose); overflow-wrap: anywhere">hypopg_create_index('CREATE INDEX ON orders (placed_at)')</span>
 <span style="font-size: 13.5px; color: var(--muted)">Hypothetical — it lives in this session only and is never built on disk.</span>
-<div style="display: flex; gap: 8px"><button class="tb bp" onClick="{{approve}}" style="padding: 9px 16px; border-radius: 10px; font: 600 13.5px 'Space Grotesk', sans-serif">Approve</button><button class="tb bs" onClick="{{reject}}" style="padding: 9px 14px; border-radius: 10px; font: 500 13.5px 'Space Grotesk', sans-serif">Not now</button></div>
+<div style="display: flex; gap: 8px"><button class="tb bp" onClick="{{approve}}" style="padding: 9px 16px; border-radius: 10px; font: 600 13.5px 'Atkinson Hyperlegible Next', sans-serif">Approve</button><button class="tb bs" onClick="{{reject}}" style="padding: 9px 14px; border-radius: 10px; font: 500 13.5px 'Atkinson Hyperlegible Next', sans-serif">Not now</button></div>
 </div></sc-if>
 <sc-if value="{{hypoDone}}" hint-placeholder-val="{{ false }}"><div class="msg" style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 44px; font-weight: 500; letter-spacing: -0.03em; color: var(--ok)">−91% <span style="font-size: 16px; color: var(--muted); letter-spacing: 0">estimated cost</span></span>
@@ -213,7 +203,7 @@ body{margin:0}
 <div class="sr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <span class="klbl"><kbd>hipaa_strict</kbd> privacy mode</span>
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">Ask the assistant. <span class="em">Keep the data.</span></h2>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">Ask the assistant without sending your rows</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted)">Before a prompt leaves the app it passes a privacy boundary: SQL literals are scrubbed, emails, phone and SSN-like numbers are redacted, and result rows are never sent. In the default privacy mode, cloud models are blocked until you allow them — or use Ollama or the built-in offline advisor.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
 <sc-for list="{{priv}}" as="p" hint-placeholder-count="4"><div class="tile" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14.5px; color: var(--fg)">{{p.t}}</span><span style="font-size: 13px; line-height: 1.5; color: var(--muted)">{{p.d}}</span></div></sc-for>
@@ -225,8 +215,8 @@ body{margin:0}
 <span class="mono" style="font-size: 12px; color: var(--faint)">what leaves your machine</span>
 <div class="well mono" style="padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; color: var(--prose)">Why is <span style="color: var(--kw)">SELECT</span> * <span style="color: var(--kw)">FROM</span> visits <span style="color: var(--kw)">WHERE</span> email = <span style="color: var(--accent)">$1</span> <span style="color: var(--kw)">AND</span> mrn = <span style="color: var(--accent)">$2</span> slow?</div>
 <span class="mono" style="margin-top: 4px; font-size: 12px; color: var(--faint)">model</span>
-<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{provs}}" as="p" hint-placeholder-count="6"><button class="tb" onClick="{{p.go}}" aria-pressed="{{p.on}}" style="padding: 7px 12px; border-radius: 999px; border: 1px solid {{p.line}}; background: {{p.bg}}; color: {{p.c}}; font: 500 13px 'Space Grotesk', sans-serif">{{p.t}}</button></sc-for></div>
-<button class="tb" role="switch" aria-checked="{{cloudOk}}" onClick="{{toggleCloud}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 10px 2px 0; border: 0; background: transparent; font: 400 14px 'Space Grotesk', sans-serif; color: var(--fg); text-align: left">Cloud under HIPAA: Allowed<span style="width: 40px; height: 22px; flex-shrink: 0; border-radius: 11px; padding: 3px; box-sizing: border-box; background: {{swBg}}; transition: background .3s"><span style="display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; transform: translateX({{swX}}); transition: transform .35s var(--spring)"></span></span></button>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{provs}}" as="p" hint-placeholder-count="6"><button class="tb" onClick="{{p.go}}" aria-pressed="{{p.on}}" style="padding: 7px 12px; border-radius: 999px; border: 1px solid {{p.line}}; background: {{p.bg}}; color: {{p.c}}; font: 500 13px 'Atkinson Hyperlegible Next', sans-serif">{{p.t}}</button></sc-for></div>
+<button class="tb" role="switch" aria-checked="{{cloudOk}}" onClick="{{toggleCloud}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 10px 2px 0; border: 0; background: transparent; font: 400 14px 'Atkinson Hyperlegible Next', sans-serif; color: var(--fg); text-align: left">Cloud under HIPAA: Allowed<span style="width: 40px; height: 22px; flex-shrink: 0; border-radius: 11px; padding: 3px; box-sizing: border-box; background: {{swBg}}; transition: background .3s"><span style="display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; transform: translateX({{swX}}); transition: transform .35s var(--spring)"></span></span></button>
 <div class="msg" style="padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.55; background: {{verdictBg}}; color: {{verdictC}}">{{verdict}}</div>
 </div>
 </div>
@@ -236,7 +226,7 @@ body{margin:0}
 <section id="family" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
 <div class="sr" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <span class="klbl"><kbd>~/.config/nexql/config.toml</kbd></span>
-<h2 style="margin: 0; max-width: 820px; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">One config. <span class="em">Three ways in.</span></h2>
+<h2 style="margin: 0; max-width: 820px; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">One config file shared by all three tools</h2>
 <p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.65; color: var(--muted)">Add a connection once and the VS Code extension, the MCP server and the desktop app all see it. Passwords stay in your OS keyring, never in the file.</p>
 </div>
 <div class="sr" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
@@ -251,9 +241,9 @@ body{margin:0}
 <div class="sr card" style="padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <span class="klbl"><kbd>Import</kbd> coming from another tool</span>
-<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.06">Bring your connections. <span class="em">Leave the passwords.</span></h2>
+<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.06">Bring your connections, not your passwords</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted)">Import from the tool you use today. Profiles land in config.toml; plaintext passwords are never copied into it.</p>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{imps}}" as="i" hint-placeholder-count="5"><button class="tb" onClick="{{i.go}}" aria-pressed="{{i.on}}" style="padding: 8px 14px; border-radius: 999px; border: 1px solid {{i.line}}; background: {{i.bg}}; color: {{i.c}}; font: 500 13.5px 'Space Grotesk', sans-serif">{{i.t}}</button></sc-for></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{imps}}" as="i" hint-placeholder-count="5"><button class="tb" onClick="{{i.go}}" aria-pressed="{{i.on}}" style="padding: 8px 14px; border-radius: 999px; border: 1px solid {{i.line}}; background: {{i.bg}}; color: {{i.c}}; font: 500 13.5px 'Atkinson Hyperlegible Next', sans-serif">{{i.t}}</button></sc-for></div>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{impSteps}}" as="s" hint-placeholder-count="3"><li class="msg" style="display: flex; gap: 14px; align-items: flex-start"><span class="cap" style="flex-shrink: 0">{{s.n}}</span><span style="font-size: 15px; line-height: 1.6; color: var(--prose); overflow-wrap: anywhere">{{s.t}}</span></li></sc-for>
@@ -265,7 +255,7 @@ body{margin:0}
 <section id="more" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
 <div class="sr" style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
 <span class="klbl"><kbd>Ctrl</kbd><kbd>K</kbd> everything else</span>
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">The rest of the workbench, <span class="em">one palette away.</span></h2>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">Everything else is in the command palette</h2>
 </div>
 <div class="sr" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px">
 <sc-for list="{{feats}}" as="f" hint-placeholder-count="9"><div class="tile lit" onMouseMove="{{lit}}" style="display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 11.5px; color: var(--accent)">{{f.k}}</span><span style="font-size: 17px; font-weight: 500; color: var(--fg)">{{f.t}}</span><span style="font-size: 14px; line-height: 1.55; color: var(--muted)">{{f.d}}</span></div></sc-for>
@@ -276,7 +266,7 @@ body{margin:0}
 <section id="plans" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
 <div class="sr" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
 <span class="klbl"><kbd>Free</kbd> to use</span>
-<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05">The workbench is free. <span class="em">Sync is how you support it.</span></h2>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05">The workbench is free, and paid sync supports it</h2>
 <p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.6; color: var(--muted)">Plans are being finalised during the beta. What each one unlocks:</p>
 </div>
 <div class="sr" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">

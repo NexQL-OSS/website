@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .ct{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid var(--hair);border-radius:18px;font-size:14px}
@@ -25,12 +25,12 @@ body{margin:0}
 <dc-import name="Header" active="Pricing.dc.html" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
 
 <section class="enter" style="max-width: 1180px; margin: 0 auto; padding: 112px 28px 0; display: flex; flex-direction: column; align-items: center; text-align: center">
-<h1 class="rv" style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 76px); letter-spacing: -0.03em; line-height: 1.04">Free does the work. <span style="font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent-hi)">Paid says thanks.</span></h1>
+<h1 class="rv" style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 76px); letter-spacing: -0.03em; line-height: 1.04">Free does the work, and paid plans support it</h1>
 <p class="rv" style="margin: 24px 0 0; font-size: 18px; color: var(--muted); font-weight: 300; max-width: 520px; line-height: 1.6; animation-delay: .08s">Every tier gets the explorer, notebooks, dashboard, MCP server and an unlimited assistant.</p>
 <div class="rv" style="margin-top: 40px; position: relative; display: flex; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--fg) 4%, transparent); border: 1px solid var(--line); box-shadow: inset 1px 1px 3px rgba(0,0,0,0.55), inset -1px -1px 0 rgba(255,255,255,0.04); animation-delay: .14s">
 <span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: 120px; height: 40px; border-radius: 10px; background: var(--control-bg); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.14), inset -1px -1px 0 rgba(0,0,0,0.45), 0 2px 0 rgba(2,4,10,0.85); transform: translateX({{indX}}px); transition: transform .55s cubic-bezier(.34,1.45,.64,1)"><span style="position: absolute; left: 32%; right: 32%; bottom: 4px; height: 2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent)"></span></span>
-<button class="tb" onClick="{{toM}}" style="position: relative; width: 120px; height: 40px; border: 0; background: transparent; color: {{mC}}; font: 500 13px 'Space Grotesk', sans-serif">Monthly</button>
-<button class="tb" onClick="{{toA}}" style="position: relative; width: 120px; height: 40px; border: 0; background: transparent; color: {{aC}}; font: 500 13px 'Space Grotesk', sans-serif">Annual <span style="color: var(--ok); font-weight: 400">−17%</span></button>
+<button class="tb" onClick="{{toM}}" style="position: relative; width: 120px; height: 40px; border: 0; background: transparent; color: {{mC}}; font: 500 13px 'Atkinson Hyperlegible Next', sans-serif">Monthly</button>
+<button class="tb" onClick="{{toA}}" style="position: relative; width: 120px; height: 40px; border: 0; background: transparent; color: {{aC}}; font: 500 13px 'Atkinson Hyperlegible Next', sans-serif">Annual <span style="color: var(--ok); font-weight: 400">−17%</span></button>
 </div>
 </section>
 
@@ -55,7 +55,7 @@ body{margin:0}
 </sc-for>
 </sc-if>
 </div>
-<button class="tb" onClick="{{t.toggle}}" style="margin-top: 16px; align-self: flex-start; padding: 6px 0; border: 0; background: transparent; color: var(--muted); font: 400 13px 'Space Grotesk', sans-serif">{{t.toggleLabel}}</button>
+<button class="tb" onClick="{{t.toggle}}" style="margin-top: 16px; align-self: flex-start; padding: 6px 0; border: 0; background: transparent; color: var(--muted); font: 400 13px 'Atkinson Hyperlegible Next', sans-serif">{{t.toggleLabel}}</button>
 <a class="tb {{t.btnCls}}" href="{{t.href}}" style="margin-top: 22px; text-align: center; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 600">{{t.cta}}</a>
 </div>
 </sc-for>
@@ -91,7 +91,7 @@ body{margin:0}
 <h2 class="sr" style="margin: 0 0 24px; font-weight: 400; font-size: 36px; letter-spacing: -0.03em">Questions, answered once</h2>
 <sc-for list="{{faq}}" as="f" hint-placeholder-count="6">
 <div style="border-bottom: 1px solid var(--hair)">
-<button class="fq" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0; border: 0; background: transparent; color: var(--fg); font: 400 19px 'Space Grotesk', sans-serif; text-align: left; letter-spacing: -0.01em">{{f.q}}<span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; transform: rotate({{f.rot}}deg); transition: transform .5s cubic-bezier(.34,1.45,.64,1); color: var(--muted); font-size: 16px">+</span></button>
+<button class="fq" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 0; border: 0; background: transparent; color: var(--fg); font: 400 19px 'Atkinson Hyperlegible Next', sans-serif; text-align: left; letter-spacing: -0.01em">{{f.q}}<span aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; transform: rotate({{f.rot}}deg); transition: transform .5s cubic-bezier(.34,1.45,.64,1); color: var(--muted); font-size: 16px">+</span></button>
 <sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; padding: 0 48px 28px 0; font-size: 16px; line-height: 1.7; color: var(--muted); font-weight: 300; animation: open .5s cubic-bezier(.2,.8,.2,1) both">{{f.a}}</p>
 </sc-if>
