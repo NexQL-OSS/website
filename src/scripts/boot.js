@@ -1,8 +1,8 @@
-// NexQL landing intro: the page arrives the way a query result does. It starts as an empty result
-// grid (the same 24px cells the pointer uses); rows then stream in top to bottom, each one sweeping
-// left to right with a little jitter, and every cell glows faintly as it resolves into the page
-// underneath. A small query line in the corner completes to "rows · ms" as it finishes.
-// About 1.5 s, on every load (and on a back/forward restore); any click, key, wheel or touch skips
+// NexQL landing intro: one cell is selected in the middle of an empty result grid (the same 24px
+// cells the pointer uses), it blinks once like a caret, and the page opens outward from it: as the
+// wave passes, each grid cell shrinks into a rounded point and the page shows through, with a faint
+// outline riding the wavefront. A small query line in the corner completes to "rows · ms".
+// About 1.7 s, on every load (and on a back/forward restore); any click, key, wheel or touch skips
 // it. Off for prefers-reduced-motion. If this script never runs, CSS removes the cover anyway.
 (() => {
   const mq = (q) => { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
@@ -34,11 +34,21 @@
     const bg = rgbOf(bgc);
 
     const cols = Math.ceil(W / CELL), rows = Math.ceil(H / CELL);
-    // when each cell resolves: row by row, sweeping across, with jitter so the edge is never a ruler line
-    const ROW = Math.min(30, 900 / rows), SWEEP = 260, JIT = 140, LIFE = 300, START = 160;
+    // the seed: the cell nearest the middle of the screen
+    const sc = Math.floor(cols / 2), sr = Math.floor(rows * 0.46), sx = sc * CELL + CELL / 2, sy = sr * CELL + CELL / 2;
+    const far = Math.hypot(Math.max(sx, W - sx), Math.max(sy, H - sy));
+    // when each cell starts to shrink: by distance from the seed, with a little noise so the front breathes
+    const SEED = 420, SPREAD = 820, NOISE = 110, LIFE = 440;
     const at = new Float32Array(cols * rows);
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) at[r * cols + c] = START + r * ROW + (c / cols) * SWEEP + Math.random() * JIT;
-    const total = START + rows * ROW + SWEEP + JIT + LIFE;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const d = Math.hypot(c * CELL + CELL / 2 - sx, r * CELL + CELL / 2 - sy) / far;
+      at[r * cols + c] = SEED + Math.pow(d, 0.85) * SPREAD + Math.random() * NOISE;
+    }
+    const total = SEED + SPREAD + NOISE + LIFE;
+    const inout = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    const square = (x, y, size, rad) => {
+      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, size, size, rad); ctx.fill(); } else ctx.fillRect(x, y, size, size);
+    };
 
     // the empty grid: page colour with faint cell lines
     const cover = () => {
@@ -75,19 +85,26 @@
       ctx.clearRect(0, 0, W, H);
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         const i = r * cols + c, p = (t - at[i]) / LIFE, x = c * CELL, y = r * CELL;
-        if (p >= 1) continue;                                   // resolved: the page shows through
-        if (p < 0) {                                            // still waiting: empty grid cell
+        if (p >= 1) continue;                                   // open: the page shows through
+        if (p <= 0) {                                           // not reached yet: an empty grid cell
           ctx.fillStyle = rgba(bg, 1); ctx.fillRect(x, y, CELL, CELL);
           ctx.fillStyle = rgba(faint, 0.07); ctx.fillRect(x, y, CELL, 1); ctx.fillRect(x, y, 1, CELL);
           continue;
         }
-        const e = ease(p);
-        ctx.fillStyle = rgba(bg, 1 - e); ctx.fillRect(x, y, CELL, CELL);
-        if (p < 0.55) {                                         // a faint glow as the cell resolves
-          const g = 1 - p / 0.55;
-          ctx.fillStyle = rgba(ac, 0.12 * g); ctx.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
-          ctx.fillStyle = rgba(ac, 0.28 * g); ctx.fillRect(x + 1, y + CELL - 2, CELL - 2, 1);
+        // the cell shrinks into a rounded point around its centre
+        const k = 1 - inout(p), size = CELL * k, o = (CELL - size) / 2;
+        ctx.fillStyle = rgba(bg, 1); square(x + o, y + o, size, size * 0.18 + (1 - k) * 3);
+        if (p < 0.4) {                                          // a faint outline rides the wavefront
+          ctx.strokeStyle = rgba(ac, 0.32 * (1 - p / 0.4)); ctx.lineWidth = 1;
+          ctx.strokeRect(x + 1.5, y + 1.5, CELL - 3, CELL - 3);
         }
+      }
+      // the seed cell: drawn, blinks once like a caret, then lets go
+      if (t < SEED + 260) {
+        const a = t < 120 ? t / 120 : t < SEED ? (Math.floor((t - 120) / 150) % 2 ? 0.35 : 1) : 1 - (t - SEED) / 260;
+        ctx.strokeStyle = rgba(ac, 0.9 * a); ctx.lineWidth = 2;
+        ctx.strokeRect(sc * CELL + 2, sr * CELL + 2, CELL - 4, CELL - 4);
+        ctx.fillStyle = rgba(ac, 0.14 * a); ctx.fillRect(sc * CELL + 2, sr * CELL + 2, CELL - 4, CELL - 4);
       }
       if (!labelDone && t > total - LIFE * 1.2) {
         labelDone = true;

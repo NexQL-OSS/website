@@ -1,9 +1,10 @@
 // NexQL pointer: a result-grid cell that follows the mouse.
 //
 // Everywhere: a cell selector snaps to a 24px grid behind the pointer, with faint row and column
-// guides, like the selected cell in a query result. Over anything clickable the selection stretches
+// guides, like the selected cell in a query result, and a faint halo on the neighbouring cells. Over anything clickable the selection stretches
 // to frame it, like selecting a range; over text fields and code it steps aside. The system cursor
-// stays as it is.
+// stays as it is. Over a card, panel, button or text the effect stays out of the way: no fills, halo
+// or readout on top of content, so what is underneath stays easy to read.
 //
 // Landing pages (<html data-pointer="intense">): the result grid shows around the pointer, cells the
 // pointer crosses light up, outline and fade like scanned rows, ruler ticks run along the row and
@@ -28,6 +29,23 @@
   transition: transform .11s cubic-bezier(.22,1,.36,1), width .3s cubic-bezier(.22,1,.36,1), height .3s cubic-bezier(.22,1,.36,1),
     margin .3s cubic-bezier(.22,1,.36,1), background-color .25s, border-radius .3s, opacity .25s; opacity: 0; }
 .nxp-cell.hot { margin: 0; background: color-mix(in srgb, var(--nxp-c) 10%, transparent); transition-duration: .32s; }
+.nxp-halo { width: calc(var(--nxp-h) * ${CELL}px); height: calc(var(--nxp-h) * ${CELL}px); opacity: 0;
+  transition: transform .16s cubic-bezier(.22,1,.36,1), opacity .3s;
+  background: color-mix(in srgb, var(--nxp-c) var(--nxp-ha), transparent);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 18%, rgba(0,0,0,.45) 55%, transparent 100%),
+    linear-gradient(90deg, transparent 2px, #000 2px, #000 ${CELL - 2}px, transparent ${CELL - 2}px),
+    linear-gradient(180deg, transparent 2px, #000 2px, #000 ${CELL - 2}px, transparent ${CELL - 2}px);
+  -webkit-mask-size: 100% 100%, ${CELL}px ${CELL}px, ${CELL}px ${CELL}px; -webkit-mask-composite: source-in, source-in;
+  mask-image: radial-gradient(circle closest-side, #000 18%, rgba(0,0,0,.45) 55%, transparent 100%),
+    linear-gradient(90deg, transparent 2px, #000 2px, #000 ${CELL - 2}px, transparent ${CELL - 2}px),
+    linear-gradient(180deg, transparent 2px, #000 2px, #000 ${CELL - 2}px, transparent ${CELL - 2}px);
+  mask-size: 100% 100%, ${CELL}px ${CELL}px, ${CELL}px ${CELL}px; mask-composite: intersect; }
+.nxp-on .nxp-halo { opacity: 1; }
+.nxp-on.nxp-busy .nxp-halo, .nxp-on.nxp-text .nxp-halo, .nxp-on.nxp-surface .nxp-halo { opacity: 0; }
+.nxp-on.nxp-surface .nxp-tag { opacity: 0; }
+.nxp-on.nxp-surface .nxp-grid, .nxp-on.nxp-busy .nxp-grid { opacity: .35; }
+.nxp-on.nxp-surface .nxp-cell { background: transparent; }
+.nxp-on.nxp-surface .nxp-row, .nxp-on.nxp-surface .nxp-col { opacity: calc(var(--nxp-g) * .5); }
 .nxp-row, .nxp-col { opacity: 0; transition: opacity .3s; }
 .nxp-row { width: 100vw; height: 1px; background: linear-gradient(90deg, transparent calc(var(--nxp-x) - var(--nxp-r)), var(--nxp-c) var(--nxp-x), transparent calc(var(--nxp-x) + var(--nxp-r))); }
 .nxp-col { width: 1px; height: 100vh; background: linear-gradient(180deg, transparent calc(var(--nxp-y) - var(--nxp-r)), var(--nxp-c) var(--nxp-y), transparent calc(var(--nxp-y) + var(--nxp-r))); }
@@ -59,7 +77,7 @@
   root.setAttribute("aria-hidden", "true");
   const mk = (cls, tag = "div") => { const el = document.createElement(tag); el.className = "nxp " + cls; root.appendChild(el); return el; };
   let grid = null, trail = null, tag = null;
-  const row = mk("nxp-row"), col = mk("nxp-col");
+  const halo = mk("nxp-halo"), row = mk("nxp-row"), col = mk("nxp-col");
   const cell = mk("nxp-cell");
 
   const setup = () => {
@@ -72,6 +90,9 @@
     }
     root.style.setProperty("--nxp-g", intense() ? ".34" : ".16");
     root.style.setProperty("--nxp-r", intense() ? "320px" : "200px");
+    // the neighbouring cells: a 5×5 halo (7×7 on landing pages)
+    root.style.setProperty("--nxp-h", intense() ? "7" : "5");
+    root.style.setProperty("--nxp-ha", intense() ? "16%" : "11%");
     document.body.appendChild(root);
     readColour();
   };
@@ -105,6 +126,18 @@
   const CLICK = "a[href],button,select,summary,label,[role=button],[role=tab],[role=switch],[role=radio],[role=option],[role=menuitem],[onclick],.tb";
   const TEXT = "input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea,[contenteditable=true],pre,code";
   let mode = "", over = null, target = null;
+  // is the pointer over content with its own background (a card, a panel, a code block…)?
+  const clear = (c) => !c || c === "transparent" || /rgba\([^)]*,\s*0(\.0+)?\)$/.test(c);
+  const READ = "h1,h2,h3,h4,h5,h6,p,li,dt,dd,td,th,blockquote,figcaption,label,small";
+  const onSurface = (el) => {
+    if (el.closest(READ)) return true;                                  // reading text: keep it clear too
+    for (let e = el; e && e !== document.body && e !== doc; e = e.parentElement) {
+      if (e.classList && e.classList.contains("th")) return false;   // reached the page itself
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage !== "none" || !clear(cs.backgroundColor)) return true;
+    }
+    return false;
+  };
 
   // landing: cells the pointer has crossed, fading out
   const lit = new Map();
@@ -126,7 +159,7 @@
     ctx.clearRect(0, 0, trail.width, trail.height);
     const idle = Math.max(0, Math.min(1, 1 - (now - lastMove - 500) / 900));
     const pcx = Math.floor(x / CELL), pcy = Math.floor(y / CELL);
-    if (idle > 0 && mode !== "text") {
+    if (idle > 0 && mode === "") {
       // ruler ticks along the row and column guides
       ctx.fillStyle = rgba(rgb, 0.4 * idle);
       for (let i = -10; i <= 10; i++) {
@@ -179,6 +212,8 @@
       if (cell.style.width) { cell.style.width = ""; cell.style.height = ""; cell.style.borderRadius = ""; }
       cell.style.transform = `translate3d(${sx}px, ${sy}px, 0)`;
     }
+    const hn = intense() ? 3 : 2;
+    halo.style.transform = `translate3d(${sx - hn * CELL}px, ${sy - hn * CELL}px, 0)`;
     row.style.transform = `translate3d(0, ${sy + CELL / 2}px, 0)`;
     col.style.transform = `translate3d(${sx + CELL / 2}px, 0, 0)`;
     root.style.setProperty("--nxp-x", x + "px");
@@ -189,7 +224,7 @@
     }
     if (trail) {
       lastMove = performance.now();
-      if (mode !== "text") lit.set(cx + "," + cy, lastMove);
+      if (mode === "") lit.set(cx + "," + cy, lastMove);
       kick();
     }
     if (performance.now() - lastRead > 1500) readColour();
@@ -203,12 +238,13 @@
       over = t;
       const el = t && t.closest ? t : null;
       const click = el && el.closest(CLICK);
-      const next = el && el.closest(TEXT) ? "text" : click ? "busy" : "";
+      const next = el && el.closest(TEXT) ? "text" : click ? "busy" : el && onSurface(el) ? "surface" : "";
       target = click || null;
       if (next !== mode) {
         mode = next;
         root.classList.toggle("nxp-busy", mode === "busy");
         root.classList.toggle("nxp-text", mode === "text");
+        root.classList.toggle("nxp-surface", mode === "surface");
         cell.classList.toggle("hot", mode === "busy");
       }
     }
