@@ -49,12 +49,47 @@ body{margin:0}
 .fh-plate[data-front="false"] { cursor: pointer; }
 .fh-plate[data-front="false"]:hover::before { opacity: calc(var(--k) * .12); }
 .fh-deck .fh-plate:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 22px; }
-.fh-ph { flex: none; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 500; }
-.fh-pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 70%, transparent); }
-.fh-pfile { margin-left: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
-.fh-pb { position: relative; flex: 1; min-height: 0; padding: 18px; }
-.fh-pgo { position: absolute; right: 16px; bottom: 14px; z-index: 3; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1), color .3s; }
+/* plate face: abstract art in the product's colour, a USP line and three facts */
+.fh-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.fh-art::before, .fh-art::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); }
+.fh-art::before { width: 70%; aspect-ratio: 1; right: -18%; top: -34%; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 34%, transparent), transparent); animation: fhdrift 18s ease-in-out infinite alternate; }
+.fh-art::after { width: 46%; aspect-ratio: 1; left: -12%; bottom: -30%; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 16%, transparent), transparent); animation: fhdrift 22s ease-in-out infinite alternate-reverse; }
+@keyframes fhdrift { to { transform: translate(-8%, 10%) scale(1.12); } }
+.fh-motif { position: absolute; right: 30px; top: 30px; width: 132px; height: 132px; }
+.fh-pc { position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 26px 28px 26px; display: flex; flex-direction: column; }
+.fh-ptop { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+.fh-pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 70%, transparent); }
+.fh-pkind { font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
+.fh-usp { margin: auto 0 0; max-width: 88%; font-size: clamp(24px, 2.5vw, 31px); line-height: 1.14; font-weight: 500; letter-spacing: -0.025em; color: var(--fg); }
+.fh-usp em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--pc); }
+.fh-pf { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 500 11.5px 'JetBrains Mono', monospace; color: var(--muted); }
+.fh-pf > span { display: flex; align-items: center; gap: 8px; }
+.fh-pf > span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--pc); opacity: .8; }
+.fh-pgo { position: absolute; right: 22px; top: 22px; z-index: 3; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1), color .3s; }
 .fh-plate[data-front="true"]:hover .fh-pgo, .fh-plate[data-front="true"]:focus-visible .fh-pgo { opacity: 1; transform: none; color: var(--fg); }
+.fh-plate[data-front="true"]:hover .fh-motif, .fh-plate[data-front="true"]:focus-visible .fh-motif { opacity: 0; }
+.fh-motif { transition: opacity .5s; }
+
+/* motifs — VS Code: nested frames turning slowly */
+.fh-fr { position: absolute; inset: var(--i); border-radius: 22%; border: 1px solid color-mix(in srgb, var(--pc) var(--a), transparent); animation: fhturn var(--d) linear infinite; }
+@keyframes fhturn { to { transform: rotate(1turn); } }
+/* MCP: you and your database, a message travelling between them */
+.fh-br { position: absolute; left: 10px; right: 10px; top: 50%; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 55%, transparent), color-mix(in srgb, var(--pc) 15%, transparent)); }
+.fh-nodeA, .fh-nodeB { position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--pc) 70%, transparent); }
+.fh-nodeA { left: 0; background: color-mix(in srgb, var(--pc) 25%, transparent); } .fh-nodeB { right: 0; border-radius: 6px; }
+.fh-msg { position: absolute; top: 50%; left: 16px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 12px var(--pc); animation: fhmsg 4.8s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes fhmsg { 0%, 8% { left: 16px; opacity: 0; } 14% { opacity: 1; } 46% { left: calc(100% - 23px); opacity: 1; } 54%, 100% { left: calc(100% - 23px); opacity: 0; } }
+.fh-ring2 { position: absolute; inset: 22px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--pc) 28%, transparent); animation: fhturn 60s linear infinite; }
+/* Desktop: an instrument dial, the needle resting in READ */
+.fh-dial { position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--pc) 30%, transparent); }
+.fh-dial::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--pc); border-left-color: color-mix(in srgb, var(--pc) 40%, transparent); transform: rotate(-45deg); }
+.fh-needle { position: absolute; left: 50%; top: 50%; width: 2px; height: 46px; margin-left: -1px; border-radius: 1px; background: var(--fg); opacity: .8; transform-origin: 50% 0; animation: fhneedle 7s ease-in-out infinite alternate; }
+@keyframes fhneedle { from { transform: rotate(150deg); } to { transform: rotate(205deg); } }
+.fh-hub { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--pc); }
+/* Themes: four real theme backgrounds, each ringed in its keyword colour, floating */
+.fh-discs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.fh-disc { width: 46px; height: 46px; margin-left: -12px; border-radius: 50%; background: var(--bgc); box-shadow: inset 0 0 0 3px var(--kwc), 0 8px 18px -8px rgba(0,0,0,.5); animation: fhfloat 6s ease-in-out infinite alternate; animation-delay: var(--dl); }
+@keyframes fhfloat { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
 
 /* the stack's index: four names; the front one is underlined */
 .fh-idx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -62,64 +97,12 @@ body{margin:0}
 .fh-ix:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 4%, transparent); }
 .fh-ix[aria-selected="true"] { color: var(--fg); }
 .fh-ixn { font: 500 10.5px 'JetBrains Mono', monospace; color: var(--faint); }
-.fh-ix::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; border-radius: 1px; background: var(--pc); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.22,1,.36,1); }
-.fh-ix[aria-selected="true"]::after { transform: scaleX(1); }
-
-/* product scenes: real SQL typed out, then what the product does with it (playScene drives them) */
-.fh-scene { height: 100%; transition: opacity .5s ease; }
-.fh-scene.out { opacity: 0; }
-.fh-code { font: 500 12px/1.8 'JetBrains Mono', monospace; }
-.fh-tl { display: inline-block; vertical-align: top; white-space: pre; overflow: hidden; border-right: 2px solid transparent; }
-.fh-scene.run .fh-tl { max-width: calc(var(--n, 0) * 1ch); }
-.fh-tl.fh-cur { border-right-color: var(--pc); animation: fhcar 1s steps(1) infinite; }
-@keyframes fhcar { 50% { border-right-color: transparent; } }
-.fh-scene [data-show], .fh-scene [data-only] { transition: opacity .6s ease, transform .8s cubic-bezier(.22,1,.36,1); }
-.fh-scene.run [data-show]:not(.on), .fh-scene.run [data-only]:not(.on) { opacity: 0; transform: translateY(8px); }
-.fh-scene:not(.run) [data-only]:not([data-only="0"]) { opacity: 0; }
-.fh-sk { color: var(--kw); } .fh-ss { color: var(--str); } .fh-sf { color: var(--ok); }
-.fh-chip { font: 600 10px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 5px; color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); display: inline-flex; align-items: center; gap: 5px; }
-.fh-live { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); animation: fhping 2.4s ease infinite; }
-@keyframes fhping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pc) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
-.fh-src { color: var(--prose); }
-.fh-stripe { border-left: 3px solid var(--pc); margin-left: -18px; padding-left: 15px; }
-.fh-cl { display: flex; }
-.fh-gn { flex: none; width: 26px; padding-right: 10px; box-sizing: border-box; text-align: right; color: var(--faint); user-select: none; }
-
-/* VS Code: a risky DELETE on PROD gets a second look */
-.fh-look { margin-top: 16px; padding: 11px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: var(--fg); }
-.fh-lt { display: flex; align-items: center; gap: 8px; font-weight: 500; }
-.fh-btns { display: flex; align-items: center; gap: 6px; }
-.fh-btn { font: 500 11.5px 'Space Grotesk', sans-serif; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background .4s, color .4s, border-color .4s, transform .3s cubic-bezier(.22,1,.36,1); }
-.fh-scene[data-p="2"] .fh-cancel { background: var(--pc); border-color: var(--pc); color: #fff; transform: scale(.95); }
-.fh-done { margin-right: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--ok); }
-
-/* MCP: a question, a read-only query, a masked row, an answer */
-.fh-chat { display: flex; flex-direction: column; gap: 9px; }
-.fh-bub { max-width: 84%; padding: 8px 13px; border-radius: 15px; font-size: 13px; line-height: 1.4; }
-.fh-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--pc); color: #fff; }
-.fh-ai { align-self: flex-start; border-bottom-left-radius: 4px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); box-shadow: var(--shadow-1); }
-.fh-call { display: flex; flex-direction: column; gap: 6px; }
-.fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
-.fh-well { padding: 7px 12px; border-radius: 11px; background: var(--well); border: 1px solid var(--line); color: var(--prose); }
-.fh-res { align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; padding: 4px 9px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--fg) 22%, transparent); color: var(--muted); }
-.fh-res b { font-weight: 500; color: var(--pc); }
-
-/* Desktop: the UPDATE is previewed, then refused because the tab is in READ */
-.fh-prev { margin-top: 14px; padding: 7px 11px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 5%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); }
-.fh-prev b { font-weight: 500; color: var(--fg); }
-.fh-deny { margin-top: 8px; padding: 8px 11px; border-radius: 10px; display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 500; color: var(--fg); background: color-mix(in srgb, var(--pc) 11%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 38%, transparent); }
-
-/* Themes: one query, shown in four real NexQL themes in turn; the plate body takes the theme's colours */
-.fh-pb-th { padding: 0; }
-.fh-stack { display: grid; height: 100%; }
-.fh-stack > * { grid-area: 1 / 1; }
-.fh-tc { position: relative; padding: 46px 20px 18px; }
-.fh-scene.run .fh-tc:not(.on) { transform: none; }
-.fh-tname { position: absolute; top: 16px; left: 20px; font: 500 11px 'JetBrains Mono', monospace; opacity: .7; }
-.fh-tk { color: var(--tk); } .fh-tf { color: var(--tf); } .fh-tnum { color: var(--tn); } .fh-tcm { color: var(--tc); font-style: italic; }
-.fh-tdots { position: absolute; right: 18px; bottom: 16px; z-index: 2; display: flex; gap: 6px; }
-.fh-tdots > span { width: 6px; height: 6px; border-radius: 3px; background: rgba(127,127,127,.45); transition: width .6s cubic-bezier(.22,1,.36,1), background .5s; }
-.fh-scene:not(.run) .fh-tdots > span:nth-child(1), .fh-scene[data-p="0"] .fh-tdots > span:nth-child(1), .fh-scene[data-p="1"] .fh-tdots > span:nth-child(2), .fh-scene[data-p="2"] .fh-tdots > span:nth-child(3), .fh-scene[data-p="3"] .fh-tdots > span:nth-child(4) { width: 18px; background: var(--pc); }
+.fh-ixbar { position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--fg) 8%, transparent); overflow: hidden; opacity: 0; transition: opacity .5s; }
+.fh-ix[aria-selected="true"] .fh-ixbar { opacity: 1; }
+.fh-ixbar > span { display: block; height: 100%; background: var(--pc); transform-origin: left; transform: scaleX(1); }
+.fh-show:hover .fh-ixbar > span { animation-play-state: paused !important; }
+@keyframes fhrun { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fhrun2 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* CATALOGUE: an index, one hairline row per product */
 .fh-list { margin-top: 56px; border-top: 1px solid var(--line); }
@@ -195,7 +178,11 @@ body{margin:0}
   .fh-deck { height: 352px; }
   .fh-plate { height: 300px; transform: translate3d(0, calc(var(--k) * -18px), calc(var(--k) * -50px)) scale(calc(1 - var(--k) * .04)); }
   .fh-ix { padding: 8px 4px 12px; font-size: 12.5px; }
-  .fh-ix::after { left: 4px; right: 4px; }
+  .fh-ixbar { left: 4px; right: 4px; }
+  .fh-motif { width: 96px; height: 96px; right: 18px; top: 58px; opacity: .75; }
+  .fh-pkind { display: none; }
+  .fh-pc { padding: 22px 22px; }
+  .fh-usp { max-width: 100%; }
   .fh-item { grid-template-columns: 36px minmax(0, 1fr) 44px; grid-template-areas: "n name go" ". line go"; row-gap: 8px; padding: 26px 4px; }
   .fh-item .fh-in { grid-area: n; } .fh-item .fh-iname { grid-area: name; } .fh-item .fh-iline { grid-area: line; } .fh-item .fh-go { grid-area: go; }
   .fh-pbody { padding-left: 8px; }
@@ -206,7 +193,7 @@ body{margin:0}
 
 <dc-import name="Header" site="home" active="" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
 
-<!-- HERO: the product stack. The front plate plays its scene; when it ends, the stack moves on. -->
+<!-- HERO: the product stack. Each plate says what its product is for; the stack moves on as the index bar fills. -->
 <section class="fh-hero" onMouseMove="{{tilt}}" onMouseLeave="{{untilt}}">
 <div class="fh-hcopy enter">
 <span class="fh-eye">NexQL · open-source PostgreSQL tools</span>
@@ -214,21 +201,28 @@ body{margin:0}
 <p class="fh-lede">Four tools, one set of promises — for the editor, your AI apps, the desktop, and the colours you read SQL in.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="tb bp mag fh-cta" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" onPointerDown="{{press}}" href="#products" style="padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>Browse the catalogue</a><a class="tb bs fh-cta" onPointerDown="{{press}}" href="#principles" style="padding: 14px 22px; border-radius: 12px; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>Our promises</a></div>
 </div>
-<div class="fh-show enter" onMouseEnter="{{hold}}" onMouseLeave="{{unhold}}">
+<div class="fh-show enter">
 <sc-for list="{{deck}}" as="d" hint-placeholder-count="4"><span class="fh-glow" aria-hidden="true" data-on="{{d.fronts}}" style="--pc: {{d.pc}}"></span></sc-for>
 <div class="fh-deck"><div class="fh-tilt">
 <sc-for list="{{deck}}" as="d" hint-placeholder-count="4">
 <a class="fh-plate" href="{{d.href}}" data-front="{{d.fronts}}" aria-hidden="{{d.behind}}" tabindex="{{d.tab}}" onClick="{{d.click}}" onMouseMove="{{lit}}" onPointerDown="{{press}}" style="--pc: {{d.pc}}; --k: {{d.k}}; z-index: {{d.z}}">
 <span class="fh-fx" aria-hidden="true"></span>
-<div class="fh-ph"><span class="fh-pdot"></span>{{d.name}}<span class="fh-pfile">{{d.file}}</span><sc-if value="{{d.chip}}"><span class="fh-chip"><span class="fh-live"></span>{{d.chip}}</span></sc-if></div>
-<sc-if value="{{d.isVsc}}"><div class="fh-pb"><div class="fh-scene" data-i="0" data-seq="w700 t0 t1 t2 w600 p1 w1500 p2 w2600 r"><div class="fh-code fh-src fh-stripe"><div class="fh-cl"><span class="fh-gn">1</span><span class="fh-tl"><span class="fh-sk">DELETE FROM</span> orders</span></div><div class="fh-cl"><span class="fh-gn">2</span><span class="fh-tl"><span class="fh-sk">WHERE</span> placed_at &lt; <span class="fh-sf">now</span>()</span></div><div class="fh-cl"><span class="fh-gn">3</span><span class="fh-tl">  - <span class="fh-sk">interval</span> <span class="fh-ss">'2 years'</span>;</span></div></div><div class="fh-look" data-show="1"><span class="fh-lt"><span style="color: var(--warn)">⚠</span>Second look: this deletes rows on PROD</span><span class="fh-btns"><span class="fh-done" data-show="2">✓ nothing ran</span><span class="fh-btn fh-cancel">Cancel</span><span class="fh-btn">Run anyway</span></span></div></div><span class="fh-pgo">Explore <span aria-hidden="true">→</span></span></div></sc-if>
-<sc-if value="{{d.isMcp}}"><div class="fh-pb"><div class="fh-scene fh-chat" data-i="1" data-seq="w400 p1 w900 p2 t0 t1 w600 p3 w1000 p4 w3000 r"><span class="fh-bub fh-me" data-show="1">Which orders shipped late?</span><div class="fh-call" data-show="2"><span class="fh-tool"><span class="fh-live"></span>run_select · read-only</span><div class="fh-code fh-well"><div><span class="fh-tl"><span class="fh-sk">SELECT</span> id, email <span class="fh-sk">FROM</span> orders</span></div><div><span class="fh-tl"><span class="fh-sk">WHERE</span> shipped_at &gt; due_at;</span></div></div></div><span class="fh-res" data-show="3">1042 · <b>&lt;redacted&gt;</b> · +2 days</span><span class="fh-bub fh-ai" data-show="4">12 orders shipped late. Emails stayed masked.</span></div><span class="fh-pgo">Explore <span aria-hidden="true">→</span></span></div></sc-if>
-<sc-if value="{{d.isDesk}}"><div class="fh-pb"><div class="fh-scene" data-i="2" data-seq="w700 t0 t1 t2 w600 p1 w1500 p2 w2800 r"><div class="fh-code fh-src"><div class="fh-cl"><span class="fh-gn">1</span><span class="fh-tl"><span class="fh-sk">UPDATE</span> orders</span></div><div class="fh-cl"><span class="fh-gn">2</span><span class="fh-tl"><span class="fh-sk">SET</span> status = <span class="fh-ss">'refunded'</span></span></div><div class="fh-cl"><span class="fh-gn">3</span><span class="fh-tl"><span class="fh-sk">WHERE</span> id = <span class="fh-sf">1042</span>;</span></div></div><div class="fh-prev" data-show="1">Preview · <b>1 row</b> · shipped → refunded</div><div class="fh-deny" data-show="2"><span class="fh-chip">READ</span>Not run: this tab is read-only</div></div><span class="fh-pgo">Explore <span aria-hidden="true">→</span></span></div></sc-if>
-<sc-if value="{{d.isThemes}}"><div class="fh-pb fh-pb-th"><div class="fh-scene" data-i="3" data-seq="w600 t0 t1 t2 w1600 p1 w1900 p2 w1900 p3 w2200 r"><div class="fh-stack"><sc-for list="{{thm}}" as="m" hint-placeholder-count="4"><div class="fh-tc fh-code" data-only="{{m.i}}" style="background: {{m.bg}}; color: {{m.fg}}; --tk: {{m.kw}}; --tf: {{m.fn}}; --tn: {{m.num}}; --tc: {{m.cm}}"><span class="fh-tname">{{m.name}}</span><div><span class="{{m.tl}}"><span class="fh-tcm">-- big orders</span></span></div><div><span class="{{m.tl}}"><span class="fh-tk">SELECT</span> id, <span class="fh-tf">count</span>(*)</span></div><div><span class="{{m.tl}}"><span class="fh-tk">FROM</span> orders <span class="fh-tk">WHERE</span> total &gt; <span class="fh-tnum">100</span>;</span></div></div></sc-for></div><div class="fh-tdots" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></div></sc-if>
+<span class="fh-art" aria-hidden="true"><span class="fh-motif">
+<sc-if value="{{d.isVsc}}"><span class="fh-fr" style="--i: 0; --a: 45%; --d: 40s"></span><span class="fh-fr" style="--i: 18px; --a: 30%; --d: 28s; animation-direction: reverse"></span><span class="fh-fr" style="--i: 36px; --a: 60%; --d: 20s"></span><span class="fh-hub" style="width: 8px; height: 8px; margin: -4px 0 0 -4px"></span></sc-if>
+<sc-if value="{{d.isMcp}}"><span class="fh-ring2"></span><span class="fh-br"></span><span class="fh-nodeA"></span><span class="fh-nodeB"></span><span class="fh-msg"></span></sc-if>
+<sc-if value="{{d.isDesk}}"><span class="fh-dial"></span><span class="fh-needle"></span><span class="fh-hub"></span></sc-if>
+<sc-if value="{{d.isThemes}}"><span class="fh-discs"><sc-for list="{{thm}}" as="m" hint-placeholder-count="4"><span class="fh-disc" style="--bgc: {{m.bg}}; --kwc: {{m.kw}}; --dl: {{m.dl}}"></span></sc-for></span></sc-if>
+</span></span>
+<div class="fh-pc">
+<div class="fh-ptop"><span class="fh-pdot"></span>{{d.name}}<span class="fh-pkind">{{d.kind}}</span></div>
+<p class="fh-usp">{{d.usp}} <em>{{d.uspEm}}</em></p>
+<div class="fh-pf"><sc-for list="{{d.facts}}" as="f" hint-placeholder-count="3"><span>{{f.t}}</span></sc-for></div>
+</div>
+<span class="fh-pgo">Explore <span aria-hidden="true">→</span></span>
 </a>
 </sc-for>
 </div></div>
-<div class="fh-idx" role="tablist" aria-label="Products in the stack"><sc-for list="{{deck}}" as="d" hint-placeholder-count="4"><button class="fh-ix" role="tab" aria-selected="{{d.front}}" onClick="{{d.go}}" onPointerDown="{{press}}" style="--pc: {{d.pc}}"><span class="fh-fx" aria-hidden="true"></span><span class="fh-ixn">{{d.n}}</span>{{d.short}}</button></sc-for></div>
+<div class="fh-idx" role="tablist" aria-label="Products in the stack"><sc-for list="{{deck}}" as="d" hint-placeholder-count="4"><button class="fh-ix" role="tab" aria-selected="{{d.front}}" onClick="{{d.go}}" onPointerDown="{{press}}" style="--pc: {{d.pc}}"><span class="fh-fx" aria-hidden="true"></span><span class="fh-ixn">{{d.n}}</span>{{d.short}}<span class="fh-ixbar" aria-hidden="true"><span style="animation: {{d.run}}" onAnimationEnd="{{next}}"></span></span></button></sc-for></div>
 </div>
 </section>
 
@@ -282,36 +276,6 @@ body{margin:0}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["system","dark","light"],"default":"system","section":"Brand"},"motion":{"editor":"boolean","default":true,"section":"Brand"},"$preview":{"width":1440,"height":4200}}'>
-// Plays a product scene: "t<i>" types line i, "w<ms>" waits, "p<n>" shows phase n, "r" ends the cycle.
-// At the end of a cycle onEnd() may move the stack on; otherwise the scene fades and plays again.
-// stop() leaves the finished frame (the same one shown with reduced motion or with no script at all).
-function playScene(el, onEnd) {
-  const seq = (el.getAttribute('data-seq') || '').trim().split(/\s+/);
-  const lines = Array.from(el.querySelectorAll('.fh-tl')), lens = lines.map(l => l.textContent.length);
-  const parts = Array.from(el.querySelectorAll('[data-show],[data-only]'));
-  let i = 0, wait = 0, li = -1, ch = 0, again = false, timer = 0, seen = !('IntersectionObserver' in window);
-  const io = seen ? null : new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; });
-  if (io) io.observe(el);
-  const phase = (n) => { el.setAttribute('data-p', n); parts.forEach(x => { const sh = x.getAttribute('data-show'); x.classList.toggle('on', sh != null ? +sh <= n : +x.getAttribute('data-only') === n); }); };
-  const reset = () => { lines.forEach(l => { l.style.setProperty('--n', '0'); l.classList.remove('fh-cur'); }); phase(0); el.classList.remove('out'); i = 0; li = -1; wait = 0; again = false; };
-  const tick = () => {
-    if (!seen || document.hidden) return;
-    if (li >= 0) { ch = Math.min(lens[li], ch + 1); lines[li].style.setProperty('--n', String(ch)); if (ch >= lens[li]) { lines[li].classList.remove('fh-cur'); li = -1; } return; }
-    if (wait > 0) { wait -= 45; return; }
-    if (again) { reset(); return; }
-    const op = seq[i++] || 'r', v = +op.slice(1);
-    if (op[0] === 't' && lines[v]) { li = v; ch = 0; lines[v].classList.add('fh-cur'); }
-    else if (op[0] === 'w') wait = v;
-    else if (op[0] === 'p') phase(v);
-    else if (!(onEnd && onEnd())) { el.classList.add('out'); wait = 550; again = true; }
-  };
-  return {
-    start() { clearInterval(timer); el.classList.add('run'); reset(); timer = setInterval(tick, 45); },
-    stop() { clearInterval(timer); timer = 0; el.classList.remove('run', 'out'); el.removeAttribute('data-p'); parts.forEach(x => x.classList.remove('on')); lines.forEach(l => l.classList.remove('fh-cur')); },
-    end() { this.stop(); if (io) io.disconnect(); }
-  };
-}
-
 class Component extends DCLogic {
   brand() { return {}; }
   constructor(p) {
@@ -335,38 +299,25 @@ class Component extends DCLogic {
       t.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 5 + 'deg');
     };
     this.untilt = (e) => { const t = e.currentTarget.querySelector('.fh-tilt'); if (t) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); } };
-    // while the pointer rests on the stack, the front plate keeps playing instead of moving on
-    this.hold = () => { this.held = true; };
-    this.unhold = () => { this.held = false; };
+    // the front index bar filling up moves the stack on; it pauses while the pointer rests on the stack
+    this.next = () => { if (this.state.deckAuto) this.setState({ front: (this.state.front + 1) % 4 }); };
   }
   componentDidMount() {
     this.iv = setInterval(() => { if (this.state.auto && !document.hidden) this.setState({ pr: (this.state.pr + 1) % 4 }); }, 7000);
     let calm = this.props.motion === false;
     try { calm = calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { /* no media queries */ }
     this.calm = calm;
-    if (calm || !this.base) return;
-    this.players = [];
-    this.base.querySelectorAll('.fh-scene').forEach(el => {
-      this.players[+el.getAttribute('data-i')] = playScene(el, () => {
-        if (this.held || !this.state.deckAuto) return false;
-        this.setState({ front: (this.state.front + 1) % 4 });
-        return true;
-      });
-    });
-    this.playFront();
   }
-  componentDidUpdate(pp, ps) { if (ps && ps.front !== this.state.front) this.playFront(); }
-  playFront() { (this.players || []).forEach((pl, i) => { if (!pl) return; if (i === this.state.front) pl.start(); else pl.stop(); }); }
-  componentWillUnmount() { clearInterval(this.iv); (this.players || []).forEach(pl => pl && pl.end()); }
+  componentWillUnmount() { clearInterval(this.iv); }
   renderVals() {
     const B = this.brand(), s = this.state;
     const PC = { vsc: '#c2569a', mcp: '#5b78e6', desk: '#1f9bb3', themes: '#b84a2a' };
-    // key, name, short name, file/where, chip, one-line, kind · version · licence, page
+    // key, name, short name, kind, USP (plain, accent), facts, catalogue line, kind · version · licence, page
     const P = [
-      ['vsc', 'NexQL for VS Code', 'VS Code', 'cleanup.sql', 'PROD', 'Postgres in the editor you already use, with a second look before risky SQL runs.', 'VS Code extension · v2.4.0 · MIT core', 'Main.dc.html'],
-      ['mcp', 'NexQL MCP', 'MCP', 'Claude → nexql-mcp', '', 'Your AI apps can read your database. Writes stay off until you turn them on.', 'MCP server · v0.6.0 · GPL-3.0-only', 'McpHome.dc.html'],
-      ['desk', 'NexQL Desktop', 'Desktop', 'prod-replica', 'READ', 'A fast, native Postgres workbench that opens every connection in READ.', 'Native app · public beta · v0.1', 'DeskHome.dc.html'],
-      ['themes', 'NexQL Themes', 'Themes', '39 themes', '', 'Colour themes made for reading SQL, in matched day and night pairs.', 'VS Code themes · 39 themes · MIT', 'ThemesHome.dc.html']];
+      ['vsc', 'NexQL for VS Code', 'VS Code', 'VS Code extension', 'Postgres in your editor, with', 'a second look before risky SQL.', ['PROD connections tinted', 'NexQL MCP bundled', 'PostgreSQL 12–17'], 'Postgres in the editor you already use, with a second look before risky SQL runs.', 'VS Code extension · v2.4.0 · MIT core', 'Main.dc.html'],
+      ['mcp', 'NexQL MCP', 'MCP', 'MCP server', 'Your AI can read your database.', 'Writing is a switch you turn on.', ['Runs on your machine', 'Personal data masked', 'Claude, Cursor, VS Code'], 'Your AI apps can read your database. Writes stay off until you turn them on.', 'MCP server · v0.6.0 · GPL-3.0-only', 'McpHome.dc.html'],
+      ['desk', 'NexQL Desktop', 'Desktop', 'Native app · beta', 'A native workbench, drawn on the GPU,', 'that opens in READ.', ['Written in Rust', 'Visual EXPLAIN', 'A ceiling per profile'], 'A fast, native Postgres workbench that opens every connection in READ.', 'Native app · public beta · v0.1', 'DeskHome.dc.html'],
+      ['themes', 'NexQL Themes', 'Themes', 'VS Code themes', 'Thirty-nine themes,', 'tuned for reading SQL.', ['25 dark · 14 light', 'Day and night pairs', 'Contrast checked every build'], 'Colour themes made for reading SQL, in matched day and night pairs.', 'VS Code themes · 39 themes · MIT', 'ThemesHome.dc.html']];
     const PR = [
       ['Writing is a deliberate step', 'Reading a database should never be the risky part. Where a NexQL tool can change data, it makes that a choice you make on purpose.',
         [['vsc', 'NexQL for VS Code', 'Read-only mode blocks writes on any connection, and the bundled MCP server is read-only until you say otherwise.'], ['mcp', 'NexQL MCP', 'Every connection runs read-only; changing data is a switch you turn on, and superuser logins stay read-only.'], ['desk', 'NexQL Desktop', 'Every connection opens in READ — checked in the app and by a read-only transaction on the server. A profile’s ceiling can keep it there.']]],
@@ -376,16 +327,17 @@ class Component extends DCLogic {
         [['vsc', 'NexQL for VS Code', 'Production connections get tinted chrome, and risky statements get a scored second look before they run.'], ['desk', 'NexQL Desktop', 'Cell edits and guided dialogs show the exact SQL first; SQL the assistant proposes runs only after you approve it.'], ['mcp', 'NexQL MCP', 'New databases are added read-only, and you type the password on your own machine — never in the chat.']]],
       ['Open by default', 'You can read every line that touches your database, and keep using it.',
         [['vsc', 'NexQL for VS Code', 'MIT-licensed core, released weekly.'], ['mcp', 'NexQL MCP', 'GPL-3.0-only, on GitHub.'], ['desk', 'NexQL Desktop', 'Apache-2.0 OR GPL-3.0-only.'], ['themes', 'NexQL Themes', 'MIT.']]]];
-    // real token colours from four NexQL themes (themes/*.json): name, background, foreground, keyword, function, number, comment
+    // four real NexQL themes (themes/*.json): name, background, foreground, keyword, function, number, comment
     const TH = [['Mute Dark', '#0B0E14', '#E6EDF3', '#7688B8', '#C4A4B8', '#7EE8A8', '#586674'], ['Postgres Homage Dark', '#121C28', '#EDE8DF', '#8CB4D9', '#6BB3E8', '#D9A032', '#5A6F82'],
       ['Paper White', '#FFFFFF', '#111111', '#0033CC', '#990066', '#006600', '#777777'], ['Sage Day', '#F0F3EC', '#262A26', '#5E6B58', '#0F766E', '#A16207', '#9AA293']];
     const pick = (i) => (e) => { if (e && e.preventDefault && i !== s.front) e.preventDefault(); if (i !== s.front) this.setState({ front: i, deckAuto: false }); };
-    return { ...B, press: this.press, tilt: this.tilt, untilt: this.untilt, hold: this.hold, unhold: this.unhold,
-      deck: P.map((p, i) => { const k = (i - s.front + 4) % 4, front = k === 0; return { pc: PC[p[0]], name: p[1], short: p[2], file: p[3], chip: p[4], href: p[7], n: '0' + (i + 1),
+    return { ...B, press: this.press, tilt: this.tilt, untilt: this.untilt, next: this.next,
+      deck: P.map((p, i) => { const k = (i - s.front + 4) % 4, front = k === 0; return { pc: PC[p[0]], name: p[1], short: p[2], kind: p[3], usp: p[4], uspEm: p[5], facts: p[6].map(t => ({ t })), href: p[9], n: '0' + (i + 1),
+        run: front && s.deckAuto ? (s.front % 2 ? 'fhrun2' : 'fhrun') + ' 6.5s linear both' : 'none',
         isVsc: p[0] === 'vsc', isMcp: p[0] === 'mcp', isDesk: p[0] === 'desk', isThemes: p[0] === 'themes',
         k, z: 10 - k, front, fronts: front ? 'true' : 'false', behind: front ? 'false' : 'true', tab: front ? '0' : '-1', click: pick(i), go: () => this.setState({ front: i, deckAuto: false }) }; }),
-      products: P.map((p, i) => ({ pc: PC[p[0]], n: '0' + (i + 1), name: p[1], line: p[5], tag: p[6], href: p[7] })),
-      thm: TH.map((t, i) => ({ i, name: 'NexQL ' + t[0], bg: t[1], fg: t[2], kw: t[3], fn: t[4], num: t[5], cm: t[6], tl: i === 0 ? 'fh-tl' : '' })),
+      products: P.map((p, i) => ({ pc: PC[p[0]], n: '0' + (i + 1), name: p[1], line: p[7], tag: p[8], href: p[9] })),
+      thm: TH.map((t, i) => ({ bg: t[1], kw: t[3], dl: (i * -1.5) + 's' })),
       pr: PR.map((x, i) => { const on = i === s.pr; return { n: '0' + (i + 1), t: x[0], why: x[1], on, open: on ? 'true' : 'false', id: 'fh-pr-' + i, bid: 'fh-prb-' + i,
         go: () => this.setState({ pr: i, auto: false }), keep: x[2].map(h => ({ pc: PC[h[0]] })), how: x[2].map(h => ({ pc: PC[h[0]], p: h[1], t: h[2] })),
         anim: on && s.auto ? (s.pr % 2 ? 'fhfill2' : 'fhfill') + ' 7s linear both' : 'none' }; }),

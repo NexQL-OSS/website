@@ -44,12 +44,47 @@
 :where(.th) .fh-plate[data-front="false"] { cursor: pointer; }
 :where(.th) .fh-plate[data-front="false"]:hover::before { opacity: calc(var(--k) * .12); }
 :where(.th) .fh-deck .fh-plate:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 22px; }
-:where(.th) .fh-ph { flex: none; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 500; }
-:where(.th) .fh-pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 70%, transparent); }
-:where(.th) .fh-pfile { margin-left: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
-:where(.th) .fh-pb { position: relative; flex: 1; min-height: 0; padding: 18px; }
-:where(.th) .fh-pgo { position: absolute; right: 16px; bottom: 14px; z-index: 3; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1), color .3s; }
+/* plate face: abstract art in the product's colour, a USP line and three facts */
+:where(.th) .fh-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+:where(.th) .fh-art::before, :where(.th) .fh-art::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); }
+:where(.th) .fh-art::before { width: 70%; aspect-ratio: 1; right: -18%; top: -34%; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 34%, transparent), transparent); animation: fhdrift 18s ease-in-out infinite alternate; }
+:where(.th) .fh-art::after { width: 46%; aspect-ratio: 1; left: -12%; bottom: -30%; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 16%, transparent), transparent); animation: fhdrift 22s ease-in-out infinite alternate-reverse; }
+@keyframes fhdrift { to { transform: translate(-8%, 10%) scale(1.12); } }
+:where(.th) .fh-motif { position: absolute; right: 30px; top: 30px; width: 132px; height: 132px; }
+:where(.th) .fh-pc { position: relative; z-index: 1; height: 100%; box-sizing: border-box; padding: 26px 28px 26px; display: flex; flex-direction: column; }
+:where(.th) .fh-ptop { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+:where(.th) .fh-pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 12px color-mix(in srgb, var(--pc) 70%, transparent); }
+:where(.th) .fh-pkind { font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
+:where(.th) .fh-usp { margin: auto 0 0; max-width: 88%; font-size: clamp(24px, 2.5vw, 31px); line-height: 1.14; font-weight: 500; letter-spacing: -0.025em; color: var(--fg); }
+:where(.th) .fh-usp em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--pc); }
+:where(.th) .fh-pf { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 16px; font: 500 11.5px 'JetBrains Mono', monospace; color: var(--muted); }
+:where(.th) .fh-pf > span { display: flex; align-items: center; gap: 8px; }
+:where(.th) .fh-pf > span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--pc); opacity: .8; }
+:where(.th) .fh-pgo { position: absolute; right: 22px; top: 22px; z-index: 3; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1), color .3s; }
 :where(.th) .fh-plate[data-front="true"]:hover .fh-pgo, :where(.th) .fh-plate[data-front="true"]:focus-visible .fh-pgo { opacity: 1; transform: none; color: var(--fg); }
+:where(.th) .fh-plate[data-front="true"]:hover .fh-motif, :where(.th) .fh-plate[data-front="true"]:focus-visible .fh-motif { opacity: 0; }
+:where(.th) .fh-motif { transition: opacity .5s; }
+
+/* motifs — VS Code: nested frames turning slowly */
+:where(.th) .fh-fr { position: absolute; inset: var(--i); border-radius: 22%; border: 1px solid color-mix(in srgb, var(--pc) var(--a), transparent); animation: fhturn var(--d) linear infinite; }
+@keyframes fhturn { to { transform: rotate(1turn); } }
+/* MCP: you and your database, a message travelling between them */
+:where(.th) .fh-br { position: absolute; left: 10px; right: 10px; top: 50%; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 55%, transparent), color-mix(in srgb, var(--pc) 15%, transparent)); }
+:where(.th) .fh-nodeA, :where(.th) .fh-nodeB { position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--pc) 70%, transparent); }
+:where(.th) .fh-nodeA { left: 0; background: color-mix(in srgb, var(--pc) 25%, transparent); } :where(.th) .fh-nodeB { right: 0; border-radius: 6px; }
+:where(.th) .fh-msg { position: absolute; top: 50%; left: 16px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 12px var(--pc); animation: fhmsg 4.8s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes fhmsg { 0%, 8% { left: 16px; opacity: 0; } 14% { opacity: 1; } 46% { left: calc(100% - 23px); opacity: 1; } 54%, 100% { left: calc(100% - 23px); opacity: 0; } }
+:where(.th) .fh-ring2 { position: absolute; inset: 22px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--pc) 28%, transparent); animation: fhturn 60s linear infinite; }
+/* Desktop: an instrument dial, the needle resting in READ */
+:where(.th) .fh-dial { position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--pc) 30%, transparent); }
+:where(.th) .fh-dial::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--pc); border-left-color: color-mix(in srgb, var(--pc) 40%, transparent); transform: rotate(-45deg); }
+:where(.th) .fh-needle { position: absolute; left: 50%; top: 50%; width: 2px; height: 46px; margin-left: -1px; border-radius: 1px; background: var(--fg); opacity: .8; transform-origin: 50% 0; animation: fhneedle 7s ease-in-out infinite alternate; }
+@keyframes fhneedle { from { transform: rotate(150deg); } to { transform: rotate(205deg); } }
+:where(.th) .fh-hub { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--pc); }
+/* Themes: four real theme backgrounds, each ringed in its keyword colour, floating */
+:where(.th) .fh-discs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+:where(.th) .fh-disc { width: 46px; height: 46px; margin-left: -12px; border-radius: 50%; background: var(--bgc); box-shadow: inset 0 0 0 3px var(--kwc), 0 8px 18px -8px rgba(0,0,0,.5); animation: fhfloat 6s ease-in-out infinite alternate; animation-delay: var(--dl); }
+@keyframes fhfloat { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
 
 /* the stack's index: four names; the front one is underlined */
 :where(.th) .fh-idx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -57,64 +92,12 @@
 :where(.th) .fh-ix:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 4%, transparent); }
 :where(.th) .fh-ix[aria-selected="true"] { color: var(--fg); }
 :where(.th) .fh-ixn { font: 500 10.5px 'JetBrains Mono', monospace; color: var(--faint); }
-:where(.th) .fh-ix::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; border-radius: 1px; background: var(--pc); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.22,1,.36,1); }
-:where(.th) .fh-ix[aria-selected="true"]::after { transform: scaleX(1); }
-
-/* product scenes: real SQL typed out, then what the product does with it (playScene drives them) */
-:where(.th) .fh-scene { height: 100%; transition: opacity .5s ease; }
-:where(.th) .fh-scene.out { opacity: 0; }
-:where(.th) .fh-code { font: 500 12px/1.8 'JetBrains Mono', monospace; }
-:where(.th) .fh-tl { display: inline-block; vertical-align: top; white-space: pre; overflow: hidden; border-right: 2px solid transparent; }
-:where(.th) .fh-scene.run .fh-tl { max-width: calc(var(--n, 0) * 1ch); }
-:where(.th) .fh-tl.fh-cur { border-right-color: var(--pc); animation: fhcar 1s steps(1) infinite; }
-@keyframes fhcar { 50% { border-right-color: transparent; } }
-:where(.th) .fh-scene [data-show], :where(.th) .fh-scene [data-only] { transition: opacity .6s ease, transform .8s cubic-bezier(.22,1,.36,1); }
-:where(.th) .fh-scene.run [data-show]:not(.on), :where(.th) .fh-scene.run [data-only]:not(.on) { opacity: 0; transform: translateY(8px); }
-:where(.th) .fh-scene:not(.run) [data-only]:not([data-only="0"]) { opacity: 0; }
-:where(.th) .fh-sk { color: var(--kw); } :where(.th) .fh-ss { color: var(--str); } :where(.th) .fh-sf { color: var(--ok); }
-:where(.th) .fh-chip { font: 600 10px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 5px; color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); display: inline-flex; align-items: center; gap: 5px; }
-:where(.th) .fh-live { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); animation: fhping 2.4s ease infinite; }
-@keyframes fhping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pc) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
-:where(.th) .fh-src { color: var(--prose); }
-:where(.th) .fh-stripe { border-left: 3px solid var(--pc); margin-left: -18px; padding-left: 15px; }
-:where(.th) .fh-cl { display: flex; }
-:where(.th) .fh-gn { flex: none; width: 26px; padding-right: 10px; box-sizing: border-box; text-align: right; color: var(--faint); user-select: none; }
-
-/* VS Code: a risky DELETE on PROD gets a second look */
-:where(.th) .fh-look { margin-top: 16px; padding: 11px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: var(--fg); }
-:where(.th) .fh-lt { display: flex; align-items: center; gap: 8px; font-weight: 500; }
-:where(.th) .fh-btns { display: flex; align-items: center; gap: 6px; }
-:where(.th) .fh-btn { font: 500 11.5px 'Space Grotesk', sans-serif; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background .4s, color .4s, border-color .4s, transform .3s cubic-bezier(.22,1,.36,1); }
-:where(.th) .fh-scene[data-p="2"] .fh-cancel { background: var(--pc); border-color: var(--pc); color: #fff; transform: scale(.95); }
-:where(.th) .fh-done { margin-right: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--ok); }
-
-/* MCP: a question, a read-only query, a masked row, an answer */
-:where(.th) .fh-chat { display: flex; flex-direction: column; gap: 9px; }
-:where(.th) .fh-bub { max-width: 84%; padding: 8px 13px; border-radius: 15px; font-size: 13px; line-height: 1.4; }
-:where(.th) .fh-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--pc); color: #fff; }
-:where(.th) .fh-ai { align-self: flex-start; border-bottom-left-radius: 4px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); box-shadow: var(--shadow-1); }
-:where(.th) .fh-call { display: flex; flex-direction: column; gap: 6px; }
-:where(.th) .fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
-:where(.th) .fh-well { padding: 7px 12px; border-radius: 11px; background: var(--well); border: 1px solid var(--line); color: var(--prose); }
-:where(.th) .fh-res { align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; padding: 4px 9px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--fg) 22%, transparent); color: var(--muted); }
-:where(.th) .fh-res b { font-weight: 500; color: var(--pc); }
-
-/* Desktop: the UPDATE is previewed, then refused because the tab is in READ */
-:where(.th) .fh-prev { margin-top: 14px; padding: 7px 11px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 5%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); }
-:where(.th) .fh-prev b { font-weight: 500; color: var(--fg); }
-:where(.th) .fh-deny { margin-top: 8px; padding: 8px 11px; border-radius: 10px; display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 500; color: var(--fg); background: color-mix(in srgb, var(--pc) 11%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 38%, transparent); }
-
-/* Themes: one query, shown in four real NexQL themes in turn; the plate body takes the theme's colours */
-:where(.th) .fh-pb-th { padding: 0; }
-:where(.th) .fh-stack { display: grid; height: 100%; }
-:where(.th) .fh-stack > * { grid-area: 1 / 1; }
-:where(.th) .fh-tc { position: relative; padding: 46px 20px 18px; }
-:where(.th) .fh-scene.run .fh-tc:not(.on) { transform: none; }
-:where(.th) .fh-tname { position: absolute; top: 16px; left: 20px; font: 500 11px 'JetBrains Mono', monospace; opacity: .7; }
-:where(.th) .fh-tk { color: var(--tk); } :where(.th) .fh-tf { color: var(--tf); } :where(.th) .fh-tnum { color: var(--tn); } :where(.th) .fh-tcm { color: var(--tc); font-style: italic; }
-:where(.th) .fh-tdots { position: absolute; right: 18px; bottom: 16px; z-index: 2; display: flex; gap: 6px; }
-:where(.th) .fh-tdots > span { width: 6px; height: 6px; border-radius: 3px; background: rgba(127,127,127,.45); transition: width .6s cubic-bezier(.22,1,.36,1), background .5s; }
-:where(.th) .fh-scene:not(.run) .fh-tdots > span:nth-child(1), :where(.th) .fh-scene[data-p="0"] .fh-tdots > span:nth-child(1), :where(.th) .fh-scene[data-p="1"] .fh-tdots > span:nth-child(2), :where(.th) .fh-scene[data-p="2"] .fh-tdots > span:nth-child(3), :where(.th) .fh-scene[data-p="3"] .fh-tdots > span:nth-child(4) { width: 18px; background: var(--pc); }
+:where(.th) .fh-ixbar { position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--fg) 8%, transparent); overflow: hidden; opacity: 0; transition: opacity .5s; }
+:where(.th) .fh-ix[aria-selected="true"] .fh-ixbar { opacity: 1; }
+:where(.th) .fh-ixbar > span { display: block; height: 100%; background: var(--pc); transform-origin: left; transform: scaleX(1); }
+:where(.th) .fh-show:hover .fh-ixbar > span { animation-play-state: paused !important; }
+@keyframes fhrun { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fhrun2 { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* CATALOGUE: an index, one hairline row per product */
 :where(.th) .fh-list { margin-top: 56px; border-top: 1px solid var(--line); }
@@ -190,7 +173,11 @@
   :where(.th) .fh-deck { height: 352px; }
   :where(.th) .fh-plate { height: 300px; transform: translate3d(0, calc(var(--k) * -18px), calc(var(--k) * -50px)) scale(calc(1 - var(--k) * .04)); }
   :where(.th) .fh-ix { padding: 8px 4px 12px; font-size: 12.5px; }
-  :where(.th) .fh-ix::after { left: 4px; right: 4px; }
+  :where(.th) .fh-ixbar { left: 4px; right: 4px; }
+  :where(.th) .fh-motif { width: 96px; height: 96px; right: 18px; top: 58px; opacity: .75; }
+  :where(.th) .fh-pkind { display: none; }
+  :where(.th) .fh-pc { padding: 22px 22px; }
+  :where(.th) .fh-usp { max-width: 100%; }
   :where(.th) .fh-item { grid-template-columns: 36px minmax(0, 1fr) 44px; grid-template-areas: "n name go" ". line go"; row-gap: 8px; padding: 26px 4px; }
   :where(.th) .fh-item .fh-in { grid-area: n; } :where(.th) .fh-item .fh-iname { grid-area: name; } :where(.th) .fh-item .fh-iline { grid-area: line; } :where(.th) .fh-item .fh-go { grid-area: go; }
   :where(.th) .fh-pbody { padding-left: 8px; }
