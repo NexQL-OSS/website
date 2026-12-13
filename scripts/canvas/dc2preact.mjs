@@ -105,9 +105,13 @@ function node(n, scope) {
 const roots = doc.children.filter(n => !(n.type === 'text' && !n.data.trim()));
 const rootExpr = roots.length === 1 ? node(roots[0], new Set()) : `h(Fragment, null, ${kids(roots, new Set()).join(', ')})`;
 
+// import only what this component uses
+const uses = (re, text) => re.test(text);
+const preactNames = ['h', ...(uses(/\bFragment\b/, rootExpr) ? ['Fragment'] : [])];
+const rtNames = ['DCLogic', ...(uses(/\bR\(/, rootExpr) ? ['R'] : []), ...(uses(/\bbrandOf\b/, code) ? ['brandOf'] : [])];
 const out = `// Generated from the NexQL design canvas (${name}.dc.html) by dc2preact. Edit the canvas or this file, not both.
-import { h, Fragment } from 'preact';
-import { DCLogic, R, brandOf } from './runtime.js';
+import { ${preactNames.join(', ')} } from 'preact';
+import { ${rtNames.join(', ')} } from './runtime.js';
 ${[...imports].map(c => `import ${c} from './${c}.js';`).join('\n')}
 
 ${code.trim()}
