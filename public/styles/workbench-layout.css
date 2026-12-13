@@ -990,7 +990,7 @@ div.tree-row {
   flex-direction: column;
   flex-shrink: 0;
   font-size: 11px;
-  opacity: 0.55;
+  opacity: 0.85;
   padding: 10px 6px 10px 8px;
   text-align: right;
   user-select: none;
@@ -1026,7 +1026,7 @@ div.tree-row {
 
 /* ── Activity bar notification badge ────────────────────── */
 .activity-badge {
-  background: var(--vsc-orange); border-radius: 999px; color: #fff;
+  background: var(--vsc-orange); border-radius: 999px; color: var(--vsc-bg, #0b0e14);
   font-size: 8px; font-weight: 700; min-width: 13px; padding: 2px 3px;
   position: absolute; right: 0; text-align: center; top: 0;
 }

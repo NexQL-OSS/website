@@ -2,7 +2,7 @@ import { parseThemeSummary } from "./vendor/parse-theme-summary.mjs";
 
 const THEME_KEY = "nexql-docs-theme";
 const DEFAULT_THEME_ID = "mute-dark";
-const THEMES_CDN_BASE = "https://nexql-themes.astrx.dev/themes";
+const THEMES_CDN_BASE = "/themes"; // served by this site (public/themes, refreshed by npm run sync:themes)
 
 /** @type {Array<Record<string, unknown>>} */
 let themes = [];

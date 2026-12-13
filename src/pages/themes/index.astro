@@ -1,0 +1,15 @@
+---
+// Built from the NexQL design canvas (ThemesHome.dc.html) — see src/canvas/README.md.
+// Theme colours come from the generated theme data, not the canvas copy.
+import CanvasLayout from "../../sites/themes/layouts/CanvasLayout.astro";
+import Page from "../../canvas/ThemesHome.js";
+import { CANVAS_THEMES, CANVAS_FAMILIES } from "../../sites/themes/data/canvas-themes";
+---
+
+<CanvasLayout
+  pointer="intense"
+  title="NexQL Themes — 39 VS Code themes that make SQL readable"
+  description="Thirty-nine VS Code colour themes tuned for SQL: matched day and night families, eight distinct syntax colours, contrast checked on every build."
+>
+  <Page client:load themes={CANVAS_THEMES} />
+</CanvasLayout>

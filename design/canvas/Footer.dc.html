@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexQL — Footer component</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/1388fa4dc3b55cee78d18e33deeab668">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer class="{{rootCls}}" style="border-top: 1px solid var(--line); background: transparent">
+<div style="max-width: 1180px; margin: 0 auto; padding: 56px 28px 64px; display: flex; gap: 48px; flex-wrap: wrap; font-size: 14px">
+<div style="flex: 2 1 260px; color: var(--faint); line-height: 1.7; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 600"><img src="/_blob/ea78b32f37f9a97e883a6efc8dcb7b3a" alt="" width="22" height="22" style="width: 22px; height: 22px">{{name}}</span>
+<span style="max-width: 300px">{{blurb}}</span>
+<span class="mono" style="font-size: 13px">astrx:~$ <a href="https://astrx.dev">ls products</a></span>
+</div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="3">
+<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px"><span style="color: var(--fg)">{{c.h}}</span><sc-for list="{{c.links}}" as="l" hint-placeholder-count="4"><a class="nl" style="padding: 0" href="{{l.href}}">{{l.t}}</a></sc-for></div>
+</sc-for>
+</div>
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 28px 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--faint)"><span>{{legal}}</span><span style="display: flex; gap: 18px"><a class="nl" style="padding: 0" href="/terms">Terms</a><a class="nl" style="padding: 0" href="/privacy">Privacy</a></span></div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"site":{"editor":"enum","options":["home","vsc","mcp","themes","desk"],"default":"vsc"},"inPage":{"editor":null},"$preview":{"width":1440,"height":330}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const site = this.props.site || 'vsc';
+    const fam = { h: 'NexQL family', links: [{ t: 'All products', href: '/' }, { t: 'NexQL for VS Code', href: 'Main.dc.html' }, { t: 'NexQL MCP', href: 'McpHome.dc.html' }, { t: 'NexQL Desktop', href: 'DeskHome.dc.html' }, { t: 'NexQL Themes', href: 'ThemesHome.dc.html' }, { t: 'astrx.dev ↗', href: 'https://astrx.dev' }] };
+    const S = {
+      home: { name: 'NexQL', blurb: 'Calm, open-source PostgreSQL tools for your editor, your desktop and your AI apps.', legal: '© NexQL · open source',
+        cols: [{ h: 'Principles', links: [{ t: 'Writing is deliberate', href: '#principles' }, { t: 'Your data stays put', href: '#principles' }, { t: 'See it before it runs', href: '#principles' }, { t: 'Open by default', href: '#principles' }] },
+          { h: 'Open source', links: [{ t: 'NexQL-OSS on GitHub ↗', href: 'https://github.com/NexQL-OSS' }, { t: 'NexQL for VS Code on GitHub ↗', href: 'https://github.com/dev-asterix/NexQL' }] }] },
+      vsc: { name: 'NexQL for VS Code', blurb: 'Postgres in the editor you already use. MIT-licensed core, weekly releases.', legal: '© NexQL · MIT core',
+        cols: [{ h: 'Product', links: [{ t: 'Tour', href: 'Tour.dc.html' }, { t: 'Playground', href: 'Playground.dc.html' }, { t: 'MCP server', href: 'Mcp.dc.html' }, { t: 'Pricing', href: 'Pricing.dc.html' }] },
+          { h: 'Resources', links: [{ t: 'Docs', href: '/vscode/docs' }, { t: 'Changelog ↗', href: 'https://github.com/dev-asterix/NexQL/blob/main/CHANGELOG.md' }, { t: 'Open VSX ↗', href: 'https://open-vsx.org/extension/ric-v/postgres-explorer' }, { t: 'Report a problem ↗', href: 'https://github.com/dev-asterix/NexQL/issues' }] }] },
+      mcp: { name: 'NexQL MCP', blurb: 'A Postgres MCP server that runs on your computer. GPL-3.0-only.', legal: '© NexQL · GPL-3.0-only',
+        cols: [{ h: 'Server', links: [{ t: 'Tour', href: 'McpTour.dc.html' }, { t: 'See a session', href: 'McpHome.dc.html#session' }, { t: 'Docs', href: '/mcp/docs' }, { t: 'All tools ↗', href: '/mcp/docs/tools' }] },
+          { h: 'Community', links: [{ t: 'GitHub ↗', href: 'https://github.com/NexQL-OSS/mcp' }, { t: 'MCP Registry ↗', href: 'https://registry.modelcontextprotocol.io' }, { t: 'Report a problem ↗', href: 'https://github.com/NexQL-OSS/mcp/issues' }] }] },
+      themes: { name: 'NexQL Themes', blurb: '39 colour themes for VS Code, made for SQL. MIT licensed.', legal: '© NexQL · MIT',
+        cols: [{ h: 'Themes', links: [{ t: 'Gallery', href: 'ThemesGallery.dc.html' }, { t: 'Families', href: 'ThemesHome.dc.html#families' }, { t: 'Syntax', href: 'ThemesHome.dc.html#syntax' }, { t: 'Install', href: 'ThemesHome.dc.html#install' }] },
+          { h: 'Get it', links: [{ t: 'Marketplace ↗', href: 'https://marketplace.visualstudio.com/items?itemName=ric-v.nexql-themes' }, { t: 'Open VSX ↗', href: 'https://open-vsx.org/extension/ric-v/nexql-themes' }, { t: 'GitHub ↗', href: 'https://github.com/NexQL-OSS/vsc-themes' }, { t: 'Report a problem ↗', href: 'https://github.com/NexQL-OSS/vsc-themes/issues' }] }] }
+      ,desk: { name: 'NexQL Desktop', blurb: 'A native PostgreSQL workbench in Rust. Public beta. Apache-2.0 or GPL-3.0.', legal: '© NexQL · Apache-2.0 OR GPL-3.0-only',
+        cols: [{ h: 'Desktop', links: [{ t: 'Try the keys', href: 'DeskHome.dc.html#keys' }, { t: 'Safety', href: 'DeskHome.dc.html#safe' }, { t: 'Privacy', href: 'DeskHome.dc.html#privacy' }, { t: 'Download', href: 'DeskGet.dc.html' }] },
+          { h: 'Project', links: [{ t: 'GitHub ↗', href: 'https://github.com/NexQL-OSS/desktop' }, { t: 'Releases ↗', href: 'https://github.com/NexQL-OSS/desktop/releases' }, { t: 'Report a problem ↗', href: 'https://github.com/NexQL-OSS/desktop/issues' }] }] }
+    }[site] || null;
+    const s = S || { name: 'NexQL', blurb: '', legal: '', cols: [] };
+    return { rootCls: this.props.inPage ? '' : 'th', name: s.name, blurb: s.blurb, legal: s.legal, cols: s.cols.concat([fam]) };
+  }
+}
+</script>
+</body>
+</html>

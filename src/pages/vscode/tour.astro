@@ -1,0 +1,14 @@
+---
+// Built from the NexQL design canvas (Tour.dc.html) — see src/canvas/README.md.
+import CanvasLayout from "../../layouts/CanvasLayout.astro";
+import Page from "../../canvas/Tour.js";
+import Chrome from "../../canvas/Chrome.js";
+---
+
+<CanvasLayout
+  title="Tour — NexQL for VS Code"
+  description="Five stops, about six minutes: connect, explore, query, ask the assistant and guard production."
+>
+  <Page client:load />
+  <Chrome client:visible site="vsc" part="footer" />
+</CanvasLayout>

@@ -5,7 +5,7 @@
  * words, and defines the docs navigation. The build throws if a command or
  * setting lands in no area, so a new one can't ship undocumented.
  *
- * Adding a guide: add src/pages/docs/guides/<slug>.md with GuideLayout frontmatter
+ * Adding a guide: add src/pages/vscode/docs/guides/<slug>.md with GuideLayout frontmatter
  * (see src/layouts/GuideLayout.astro). GUIDES reads the files, so nothing to register.
  * Adding an area: add it to AREAS, then add rules that route commands or settings to it.
  */
@@ -484,11 +484,11 @@ export interface Guide {
 }
 
 /**
- * Task guides, read from the frontmatter of src/pages/docs/guides/*.md, so a
+ * Task guides, read from the frontmatter of src/pages/vscode/docs/guides/*.md, so a
  * guide is added by adding its file. The build fails on a missing field, an
  * unknown area or an unknown related feature.
  */
-const guideFiles = import.meta.glob<{ frontmatter: Record<string, unknown> }>("../pages/docs/guides/*.md", { eager: true });
+const guideFiles = import.meta.glob<{ frontmatter: Record<string, unknown> }>("../pages/vscode/docs/guides/*.md", { eager: true });
 const FEATURE_SLUGS = new Set(FEATURES.map((f) => f.slug));
 export const GUIDES: Guide[] = Object.entries(guideFiles)
   .map(([file, mod]) => {
@@ -506,7 +506,7 @@ for (const g of GUIDES) {
     if (!FEATURE_SLUGS.has(r)) throw new Error(`Guide "${g.slug}" lists an unknown related feature "${r}".`);
   }
 }
-export const guideHref = (slug: string) => `/docs/guides/${slug}`;
+export const guideHref = (slug: string) => `/vscode/docs/guides/${slug}`;
 
 export interface NavLink {
   href: string;
@@ -523,27 +523,27 @@ export interface NavSection {
 }
 
 export const REFERENCE_LINKS: (NavLink & { summary: string })[] = [
-  { href: "/docs/reference/commands", label: "Commands", summary: `All ${COMMANDS.length} commands: where to find each one, and its keyboard shortcut.` },
-  { href: "/docs/reference/settings", label: "Settings", summary: `All ${SETTINGS.length} settings: type, default, allowed values and a settings.json snippet.` },
-  { href: "/docs/reference/shortcuts", label: "Keyboard shortcuts", summary: "Default keybindings for Windows, Linux and macOS." },
+  { href: "/vscode/docs/reference/commands", label: "Commands", summary: `All ${COMMANDS.length} commands: where to find each one, and its keyboard shortcut.` },
+  { href: "/vscode/docs/reference/settings", label: "Settings", summary: `All ${SETTINGS.length} settings: type, default, allowed values and a settings.json snippet.` },
+  { href: "/vscode/docs/reference/shortcuts", label: "Keyboard shortcuts", summary: "Default keybindings for Windows, Linux and macOS." },
 ];
 
 export const DOCS_NAV: NavSection[] = [
   {
     id: "start",
     label: "Start",
-    links: [{ href: "/docs/getting-started", label: "Getting started" }],
+    links: [{ href: "/vscode/docs/getting-started", label: "Getting started" }],
   },
   {
     id: "guides",
     label: "Guides",
-    overview: { href: "/docs/guides", label: "All guides" },
+    overview: { href: "/vscode/docs/guides", label: "All guides" },
     links: GUIDES.map((g) => ({ href: guideHref(g.slug), label: g.title })),
   },
   {
     id: "features",
     label: "Features",
-    overview: { href: "/features", label: "All features" },
+    overview: { href: "/vscode/features", label: "All features" },
     links: [],
     groups: GROUPS.map((g) => ({
       label: g.label,
@@ -553,7 +553,7 @@ export const DOCS_NAV: NavSection[] = [
   {
     id: "reference",
     label: "Reference",
-    overview: { href: "/docs/reference", label: "Overview" },
+    overview: { href: "/vscode/docs/reference", label: "Overview" },
     links: REFERENCE_LINKS.map(({ href, label }) => ({ href, label })),
   },
 ];

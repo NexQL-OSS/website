@@ -177,7 +177,7 @@
       if (mock) mock.setAttribute("data-visual", visual);
 
       const cta = preview.querySelector("[data-preview-cta]");
-      if (cta) cta.setAttribute("href", `/features/${slug}/`);
+      if (cta) cta.setAttribute("href", `/vscode/features/${slug}/`);
 
       preview.style.setProperty("--hub-ink", ink);
       preview.style.setProperty("--hub-tint", tint);

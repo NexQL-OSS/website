@@ -1,5 +1,5 @@
 /**
- * Copy and data for /docs/getting-started (src/pages/docs/getting-started.astro
+ * Copy and data for /vscode/docs/getting-started (src/pages/vscode/docs/getting-started.astro
  * and src/components/docs/tour/*).
  *
  * Every command title, setting key, keybinding and default here was checked
@@ -200,10 +200,10 @@ export const SNIPPET_AI = `{
 
 /** The arrived handoff. */
 export const NEXT_LINKS = [
-  { href: "/features", title: "Features", desc: "One page per workflow: notebooks, explorer, assistant, safety, dashboard.", ext: false },
-  { href: "/docs", title: "Docs", desc: "Guides for each part of NexQL.", ext: false },
-  { href: "/docs/reference/commands", title: "Command reference", desc: "Every command, its title and its shortcut.", ext: false },
-  { href: "/docs/reference/settings", title: "Settings reference", desc: "Every setting, its default and what it changes.", ext: false },
-  { href: MCP_URL, title: "NexQL MCP", desc: "Give Claude, Cursor or Copilot read access to the same live schema.", ext: true },
-  { href: THEMES_URL, title: "NexQL themes", desc: "Colour themes to match the editor around your queries.", ext: true },
+  { href: "/vscode/features", title: "Features", desc: "One page per workflow: notebooks, explorer, assistant, safety, dashboard.", ext: false },
+  { href: "/vscode/docs", title: "Docs", desc: "Guides for each part of NexQL.", ext: false },
+  { href: "/vscode/docs/reference/commands", title: "Command reference", desc: "Every command, its title and its shortcut.", ext: false },
+  { href: "/vscode/docs/reference/settings", title: "Settings reference", desc: "Every setting, its default and what it changes.", ext: false },
+  { href: MCP_URL, title: "NexQL MCP", desc: "Give Claude, Cursor or Copilot read access to the same live schema." },
+  { href: THEMES_URL, title: "NexQL themes", desc: "Colour themes to match the editor around your queries." },
 ] as const;

@@ -8,9 +8,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "sync:manifest": "node scripts/sync-manifest.mjs"
+    "sync:manifest": "node scripts/sync-manifest.mjs",
+    "sync:themes": "node scripts/sync-themes.mjs",
+    "sync:mcp-tools": "node scripts/sync-mcp-tools.mjs"
   },
   "dependencies": {
-    "astro": "^7.1.3"
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.1.3",
+    "preact": "^10.29.8"
   }
 }

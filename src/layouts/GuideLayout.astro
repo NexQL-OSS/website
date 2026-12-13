@@ -1,6 +1,6 @@
 ---
 /**
- * Layout for the Markdown task guides in src/pages/docs/guides/*.md.
+ * Layout for the Markdown task guides in src/pages/vscode/docs/guides/*.md.
  *
  * Frontmatter (all read by GUIDES in data/docs.ts; the build fails if one is missing):
  *   layout:  ../../../layouts/GuideLayout.astro
@@ -35,7 +35,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
   title={`${guide.title} | NexQL docs`}
   description={guide.summary}
   canonical={`${SITE_URL}${guideHref(guide.slug)}`}
-  crumbs={[{ label: "Docs", href: "/docs" }, { label: "Guides", href: "/docs/guides" }, { label: guide.title }]}
+  crumbs={[{ label: "Docs", href: "/vscode/docs" }, { label: "Guides", href: "/vscode/docs/guides" }, { label: guide.title }]}
   prev={prev && { href: guideHref(prev.slug), label: prev.title }}
   next={next && { href: guideHref(next.slug), label: next.title }}
 >
@@ -51,10 +51,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
     <p class="mono-label">Reference for {area.name}</p>
     <ul>
       {commandCount > 0 && (
-        <li><a href={`/docs/reference/commands#${areaAnchor(area.id)}`}>{commandCount} command{commandCount === 1 ? "" : "s"}</a></li>
+        <li><a href={`/vscode/docs/reference/commands#${areaAnchor(area.id)}`}>{commandCount} command{commandCount === 1 ? "" : "s"}</a></li>
       )}
       {settingCount > 0 && (
-        <li><a href={`/docs/reference/settings#${areaAnchor(area.id)}`}>{settingCount} setting{settingCount === 1 ? "" : "s"}</a></li>
+        <li><a href={`/vscode/docs/reference/settings#${areaAnchor(area.id)}`}>{settingCount} setting{settingCount === 1 ? "" : "s"}</a></li>
       )}
       {related.map((f) => (
         <li><a href={featureHref(f.slug)}>{f.name}</a></li>
