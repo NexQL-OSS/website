@@ -1,0 +1,26 @@
+---
+/**
+ * Landing intro for a product's (or the family's) landing page: the page resolves like a query
+ * result (see src/scripts/boot.js). Rendered first in <body> by a layout given pointer="intense".
+ */
+import bootJs from "../scripts/boot.js?raw";
+
+interface Props {
+  /** The query line shown in the corner while the page resolves, and the result it completes to. */
+  query?: string;
+  result?: string;
+}
+const { query = "SELECT * FROM nexql.products;", result = "4 rows" } = Astro.props;
+---
+
+<style is:global>
+  /* opaque until the intro script paints it; gone by itself if the script never runs */
+  #nx-boot { position: fixed; inset: 0; z-index: 2147483600; background: var(--bg, #0b0e14); pointer-events: none; animation: nx-boot-gone .01s 2.8s forwards; }
+  #nx-boot canvas { display: block; width: 100%; height: 100%; }
+  @keyframes nx-boot-gone { to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { #nx-boot { display: none; } }
+  /* hold the page's entrance animations until the intro clears */
+  html.nx-booting .enter, html.nx-booting .rv { animation-play-state: paused !important; }
+</style>
+<div id="nx-boot" aria-hidden="true" data-query={query} data-result={result}><canvas></canvas></div>
+<script is:inline set:html={bootJs}></script>
