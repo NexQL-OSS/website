@@ -12,6 +12,7 @@ const props: Props = Astro.props;
 <html lang="en">
   <head>
     <Head {...props}><slot name="head" slot="head" /></Head>
+      <script is:inline src="/js/pointer.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

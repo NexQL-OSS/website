@@ -25,6 +25,7 @@ const props: Props = Astro.props;
       body > a.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 10px 14px; border-radius: 10px; background: var(--fg); color: var(--bg); }
       body > a.skip:focus { left: 12px; }
     </style>
+      <script is:inline src="/js/pointer.js" defer></script>
   </head>
   <body class="th site-desk">
     <a class="skip" href="#main">Skip to content</a>

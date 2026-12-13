@@ -13,12 +13,14 @@ import type { Props as HeadProps } from "./Head.astro";
 type Props = HeadProps & {
   /** Site skin on the body: vsc (default), or "" for the plain NexQL brand on the family home. */
   site?: string;
+  /** Pointer effect strength: "intense" on the family home (result grid + trail), the subtle cell elsewhere. */
+  pointer?: "intense";
 };
-const { site = "vsc", ...props }: Props = Astro.props;
+const { site = "vsc", pointer, ...props }: Props = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-pointer={pointer}>
   <head>
     <Head {...props}><slot name="head" slot="head" /></Head>
     <style is:global>
@@ -27,6 +29,7 @@ const { site = "vsc", ...props }: Props = Astro.props;
       body > a.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 10px 14px; border-radius: 10px; background: var(--fg); color: var(--bg); }
       body > a.skip:focus { left: 12px; }
     </style>
+      <script is:inline src="/js/pointer.js" defer></script>
   </head>
   <body class={site ? `th site-${site}` : "th"}>
     <a class="skip" href="#main">Skip to content</a>
