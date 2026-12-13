@@ -1,0 +1,14 @@
+---
+// Built from the NexQL design canvas (ThemesGallery.dc.html) — see src/canvas/README.md.
+// Theme colours come from the generated theme data, not the canvas copy.
+import CanvasLayout from "../../sites/themes/layouts/CanvasLayout.astro";
+import Page from "../../canvas/ThemesGallery.js";
+import { CANVAS_THEMES, CANVAS_FAMILIES } from "../../sites/themes/data/canvas-themes";
+---
+
+<CanvasLayout
+  title="Gallery — all NexQL Themes"
+  description="Every NexQL theme rendered in its own colours. Filter by light or dark and by family, preview the code, copy the settings line."
+>
+  <Page client:load themes={CANVAS_THEMES} fams={CANVAS_FAMILIES} />
+</CanvasLayout>

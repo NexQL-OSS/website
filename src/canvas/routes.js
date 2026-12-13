@@ -1,15 +1,15 @@
-// Canvas artboard -> URL. Same-site pages are paths; sibling sites are absolute.
+// Canvas artboard -> URL on nexql.astrx.dev.
 export const ROUTES = {
   "Main": "/",
   "Tour": "/tour",
   "Playground": "/playground",
-  "Mcp": "/mcp",
+  "Mcp": "/mcp/vscode",
   "Pricing": "/pricing",
   "OpenCore": "/open-core",
-  "McpHome": "https://nexql-mcp.astrx.dev/",
-  "McpTour": "https://nexql-mcp.astrx.dev/start",
-  "ThemesHome": "https://nexql-themes.astrx.dev/",
-  "ThemesGallery": "https://nexql-themes.astrx.dev/gallery",
-  "DeskHome": "https://nexql-desktop.astrx.dev/",
-  "DeskGet": "https://nexql-desktop.astrx.dev/download"
+  "McpHome": "/mcp",
+  "McpTour": "/mcp/start",
+  "ThemesHome": "/themes",
+  "ThemesGallery": "/themes/gallery",
+  "DeskHome": "/desktop",
+  "DeskGet": "/desktop/download"
 };

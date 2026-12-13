@@ -1,6 +1,6 @@
 # src/canvas — generated from the design canvas
 
-The four NexQL sites (`nexql`, `nexql-mcp`, `nexql-themes`, `nexql-desktop`) share one design, kept as a
+The NexQL site (VS Code at `/`, MCP at `/mcp`, Themes at `/themes`, Desktop at `/desktop`) shares one design, kept as a
 design canvas. Its pages live in `design/canvas/*.dc.html`: plain HTML with `{{holes}}`, `<sc-for>` /
 `<sc-if>` blocks, and a small component class.
 

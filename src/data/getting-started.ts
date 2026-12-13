@@ -204,6 +204,6 @@ export const NEXT_LINKS = [
   { href: "/docs", title: "Docs", desc: "Guides for each part of NexQL.", ext: false },
   { href: "/docs/reference/commands", title: "Command reference", desc: "Every command, its title and its shortcut.", ext: false },
   { href: "/docs/reference/settings", title: "Settings reference", desc: "Every setting, its default and what it changes.", ext: false },
-  { href: MCP_URL, title: "NexQL MCP", desc: "Give Claude, Cursor or Copilot read access to the same live schema.", ext: true },
-  { href: THEMES_URL, title: "NexQL themes", desc: "Colour themes to match the editor around your queries.", ext: true },
+  { href: MCP_URL, title: "NexQL MCP", desc: "Give Claude, Cursor or Copilot read access to the same live schema." },
+  { href: THEMES_URL, title: "NexQL themes", desc: "Colour themes to match the editor around your queries." },
 ] as const;

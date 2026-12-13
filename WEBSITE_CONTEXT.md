@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-02
 Hosting: Vercel (`nexql.astrx.dev`); backend on `api.nexql.astrx.dev` via the `/api/*` rewrite
-Design reference: the NexQL MCP site (`mcp/site`, nexql-mcp.astrx.dev). Sibling sites share its brand layer: nexql-themes.astrx.dev and this one.
+One site for the whole NexQL family on nexql.astrx.dev: the VS Code extension at `/`, NexQL MCP at `/mcp`, NexQL Themes at `/themes`, NexQL Desktop at `/desktop`. The old subdomains (nexql-mcp, nexql-themes, nexql-desktop) 301 here by host (`vercel.json`). Pages from the design canvas share `src/canvas` and `src/styles/nexql-web.css`; older pages (docs, legal, per-theme pages) use `src/styles/brand.css`.
 
 ## What this website is
 
@@ -11,7 +11,7 @@ The product site for NexQL: a guided story of the extension, an interactive work
 - Show value by simulation and concrete facts, not brochure copy.
 - Keep the install CTA one click away (header button, hero, final section).
 - One fixed brand palette (Mute Dark / lilac light) with a System / Dark / Light switch, stored in `localStorage` key `nexql-theme` and applied before paint.
-- Theme switching across the 39 NexQL themes happens **only inside the workbench demo**. The page links to nexql-themes.astrx.dev for the full gallery.
+- Theme switching across the 39 NexQL themes happens **only inside the workbench demo**. The page links to /themes/gallery for the full gallery; the demo loads theme files from /themes/<file>.json on this site.
 
 ## Home page structure
 
@@ -43,7 +43,8 @@ A separate page so its legacy CSS (`public/styles/demo.css` → base-theme, work
 
 ## Maintenance rules
 
-- Don't edit `src/styles/brand.css`; refresh it with `node scripts/sync-brand.mjs` from a checkout that has `../mcp`.
+- `src/styles/brand.css` is the one brand layer for docs, legal and per-theme pages (it used to be vendored from the MCP site; it now lives here).
+- Theme data: `npm run sync:themes` (needs a `../vsc-themes` checkout). MCP tool list: `npm run sync:mcp-tools` (needs a nexql-mcp binary). Commit what they write.
 - New UI uses brand tokens and scoped styles, never `public/styles/*`.
 - Version, URLs and facts live in `src/data/site.ts`. Update `VERSION` and the hero pill copy on each release.
 - Don't commit theme JSON here; themes live in the vsc-themes repo.

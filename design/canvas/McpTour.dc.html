@@ -63,7 +63,7 @@ body{margin:0}
 </div>
 </sc-if>
 <sc-if value="{{m.isQs}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{qs}}" as="q" hint-placeholder-count="5"><button class="tb" onClick="{{q.copy}}" style="text-align: left; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--bub-line); background: color-mix(in srgb, var(--fg) 3%, transparent); color: var(--fg); font: 400 14.5px 'Space Grotesk', sans-serif; display: flex; justify-content: space-between; gap: 12px">“{{q.t}}”<span class="mono" style="font-size: 11px; color: {{q.c}}">{{q.label}}</span></button></sc-for></div></sc-if>
-<sc-if value="{{m.isDone}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="https://nexql-mcp.astrx.dev/docs" style="padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 14px">Explore the docs ↗</a><a class="tb bs" href="McpHome.dc.html#session" style="padding: 11px 16px; border-radius: 999px; font-size: 14px">See a session</a></div></sc-if>
+<sc-if value="{{m.isDone}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap"><a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="/mcp/docs" style="padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 14px">Explore the docs ↗</a><a class="tb bs" href="McpHome.dc.html#session" style="padding: 11px 16px; border-radius: 999px; font-size: 14px">See a session</a></div></sc-if>
 </div>
 <sc-if value="{{m.me}}" hint-placeholder-val="{{ false }}"><span class="ava">you</span></sc-if>
 </div>

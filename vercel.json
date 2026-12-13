@@ -13,11 +13,91 @@
     }
   ],
   "redirects": [
-    { "source": "/terms.html", "destination": "/terms", "permanent": true },
-    { "source": "/privacy.html", "destination": "/privacy", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexql-mcp.astrx.dev"
+        }
+      ],
+      "destination": "https://nexql.astrx.dev/mcp/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/gallery",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexql-themes.astrx.dev"
+        }
+      ],
+      "destination": "https://nexql.astrx.dev/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexql-themes.astrx.dev"
+        }
+      ],
+      "destination": "https://nexql.astrx.dev/themes/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexql-themes.astrx.dev"
+        }
+      ],
+      "destination": "https://nexql.astrx.dev/themes/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexql-desktop.astrx.dev"
+        }
+      ],
+      "destination": "https://nexql.astrx.dev/desktop/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    }
   ],
   "crons": [
-    { "path": "/api/cron/license-expiry", "schedule": "0 3 * * *" },
-    { "path": "/api/cron/sync-purge-inactive", "schedule": "0 4 * * *" }
+    {
+      "path": "/api/cron/license-expiry",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/sync-purge-inactive",
+      "schedule": "0 4 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/themes/(.*)\\.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
   ]
 }

@@ -25,7 +25,7 @@ body{margin:0}
 <div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px"><span style="color: var(--fg)">{{c.h}}</span><sc-for list="{{c.links}}" as="l" hint-placeholder-count="4"><a class="nl" style="padding: 0" href="{{l.href}}">{{l.t}}</a></sc-for></div>
 </sc-for>
 </div>
-<div style="max-width: 1180px; margin: 0 auto; padding: 0 28px 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--faint)"><span>{{legal}}</span><span style="display: flex; gap: 18px"><a class="nl" style="padding: 0" href="https://nexql.astrx.dev/terms">Terms</a><a class="nl" style="padding: 0" href="https://nexql.astrx.dev/privacy">Privacy</a></span></div>
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 28px 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--faint)"><span>{{legal}}</span><span style="display: flex; gap: 18px"><a class="nl" style="padding: 0" href="/terms">Terms</a><a class="nl" style="padding: 0" href="/privacy">Privacy</a></span></div>
 </footer>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"site":{"editor":"enum","options":["vsc","mcp","themes","desk"],"default":"vsc"},"inPage":{"editor":null},"$preview":{"width":1440,"height":330}}'>
@@ -36,9 +36,9 @@ class Component extends DCLogic {
     const S = {
       vsc: { name: 'NexQL for VS Code', blurb: 'Postgres in the editor you already use. MIT-licensed core, weekly releases.', legal: '© NexQL · MIT core',
         cols: [{ h: 'Product', links: [{ t: 'Tour', href: 'Tour.dc.html' }, { t: 'Playground', href: 'Playground.dc.html' }, { t: 'MCP server', href: 'Mcp.dc.html' }, { t: 'Pricing', href: 'Pricing.dc.html' }] },
-          { h: 'Resources', links: [{ t: 'Docs ↗', href: 'https://nexql.astrx.dev/docs' }, { t: 'Changelog ↗', href: 'https://github.com/dev-asterix/NexQL/blob/main/CHANGELOG.md' }, { t: 'Open VSX ↗', href: 'https://open-vsx.org/extension/ric-v/postgres-explorer' }, { t: 'Report a problem ↗', href: 'https://github.com/dev-asterix/NexQL/issues' }] }] },
+          { h: 'Resources', links: [{ t: 'Docs', href: '/docs' }, { t: 'Changelog ↗', href: 'https://github.com/dev-asterix/NexQL/blob/main/CHANGELOG.md' }, { t: 'Open VSX ↗', href: 'https://open-vsx.org/extension/ric-v/postgres-explorer' }, { t: 'Report a problem ↗', href: 'https://github.com/dev-asterix/NexQL/issues' }] }] },
       mcp: { name: 'NexQL MCP', blurb: 'A Postgres MCP server that runs on your computer. GPL-3.0-only.', legal: '© NexQL · GPL-3.0-only',
-        cols: [{ h: 'Server', links: [{ t: 'Tour', href: 'McpTour.dc.html' }, { t: 'See a session', href: 'McpHome.dc.html#session' }, { t: 'Docs ↗', href: 'https://nexql-mcp.astrx.dev/docs' }, { t: 'All tools ↗', href: 'https://nexql-mcp.astrx.dev/docs/tools' }] },
+        cols: [{ h: 'Server', links: [{ t: 'Tour', href: 'McpTour.dc.html' }, { t: 'See a session', href: 'McpHome.dc.html#session' }, { t: 'Docs', href: '/mcp/docs' }, { t: 'All tools ↗', href: '/mcp/docs/tools' }] },
           { h: 'Community', links: [{ t: 'GitHub ↗', href: 'https://github.com/NexQL-OSS/mcp' }, { t: 'MCP Registry ↗', href: 'https://registry.modelcontextprotocol.io' }, { t: 'Report a problem ↗', href: 'https://github.com/NexQL-OSS/mcp/issues' }] }] },
       themes: { name: 'NexQL Themes', blurb: '39 colour themes for VS Code, made for SQL. MIT licensed.', legal: '© NexQL · MIT',
         cols: [{ h: 'Themes', links: [{ t: 'Gallery', href: 'ThemesGallery.dc.html' }, { t: 'Families', href: 'ThemesHome.dc.html#families' }, { t: 'Syntax', href: 'ThemesHome.dc.html#syntax' }, { t: 'Install', href: 'ThemesHome.dc.html#install' }] },
