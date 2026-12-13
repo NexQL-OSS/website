@@ -24,8 +24,8 @@ const { site = "vsc", ...props }: Props = Astro.props;
     <style is:global>
       html, body { margin: 0; }
       body { min-height: 100vh; }
-      .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); }
-      .skip:focus { left: 12px; }
+      body > a.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 10px 14px; border-radius: 10px; background: var(--fg); color: var(--bg); }
+      body > a.skip:focus { left: 12px; }
     </style>
   </head>
   <body class={site ? `th site-${site}` : "th"}>

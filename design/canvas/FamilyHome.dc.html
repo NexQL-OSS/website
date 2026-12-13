@@ -115,6 +115,8 @@ body{margin:0}
 .fh-in { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); }
 .fh-iname { display: flex; flex-direction: column; gap: 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; transition: color .5s; }
 .fh-item:hover .fh-iname { color: var(--pc); }
+/* in light mode the product colours are deepened so accent text keeps its contrast on pale surfaces */
+.th.light .fh-usp em, .th.light .fh-item:hover .fh-iname, .th.light .fh-item:focus-visible .fh-iname { color: color-mix(in srgb, var(--pc) 72%, #000); }
 .fh-ikind { font: 500 11.5px 'JetBrains Mono', monospace; letter-spacing: 0; color: var(--faint); }
 .fh-iline { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
 .fh-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .45s, color .45s, border-color .45s, transform .8s cubic-bezier(.22,1,.36,1); }

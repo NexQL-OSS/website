@@ -43,7 +43,7 @@ body{margin:0}
 <section aria-label="Live theme preview" style="margin-top: 64px; background: {{t.bg}}; transition: background-color .9s ease; border-top: 1px solid {{t.line}}; border-bottom: 1px solid {{t.line}}">
 <div style="max-width: 1180px; margin: 0 auto; padding: 64px 28px; display: flex; gap: 44px; flex-wrap: wrap; align-items: center">
 <div style="flex: 1.5 1 520px; min-width: 0; display: flex">
-<div aria-hidden="true" class="code" style="padding-right: 18px; color: {{t.cm}}; opacity: .5; text-align: right; user-select: none">{{gutter}}</div>
+<div aria-hidden="true" class="code" style="padding-right: 18px; color: {{t.cm}}; opacity: .85; text-align: right; user-select: none">{{gutter}}</div>
 <div class="code" style="flex: 1; min-width: 0; overflow: hidden; font-size: 15px"><sc-for list="{{lines}}" as="ln" hint-placeholder-count="9"><div><sc-for list="{{ln.t}}" as="k" hint-placeholder-count="4"><span style="color: {{k.c}}">{{k.x}}</span></sc-for>&#8203;</div></sc-for></div>
 </div>
 <div class="chipcard" style="flex: 1 1 300px; margin: 0; max-width: 360px">
@@ -175,9 +175,18 @@ class Component extends DCLogic {
     const sel = (on) => ({ line: on ? 'color-mix(in srgb, var(--accent) 55%, transparent)' : 'var(--line)', bg: on ? 'color-mix(in srgb, var(--accent) 9%, var(--panel))' : 'var(--panel)' });
     const P = this.pool();
     const rp = s.repaint;
+    // repainting uses the theme's accent for text and buttons; nudge it toward the theme's foreground until it
+    // reads on the theme's background (4.5:1), and put black or white on it, whichever contrasts more
+    const hx = (h) => { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+    const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const hex = (c) => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+    const readable = (ac, bg, fg) => { const A = hx(ac), B = hx(bg), F = hx(fg); for (let k = 0; k <= 10; k++) { const c = A.map((v, i) => v + (F[i] - v) * k / 10); if (cr(c, B) >= 4.5) return hex(c); } return hex(F); };
+    const acT = rp ? readable(cur.ac, cur.bg, cur.fg) : '';
+    const acInk = rp ? (cr(hx(acT), [0, 0, 0]) >= cr(hx(acT), [255, 255, 255]) ? '#0b0b0b' : '#ffffff') : '';
     return { ...B,
-      rootCls: rp ? ((light ? 'light' : '') + (B.rootCls.includes('still') ? ' still' : '')) : B.rootCls,
-      repaintStyle: rp ? '--accent: ' + cur.ac + '; --accent-hi: ' + cur.ac + '; --fg: ' + cur.fg + '; --page-bg: radial-gradient(900px 520px at 75% -10%, ' + cur.ac + '33, transparent 60%), radial-gradient(700px 420px at 5% 0%, ' + cur.fn + '22, transparent 60%), ' + cur.bg + '; transition: background .8s ease, color .6s ease' : '',
+      rootCls: rp ? ((light ? 'light' : 'dark') + (B.rootCls.includes('still') ? ' still' : '')) : B.rootCls,
+      repaintStyle: rp ? '--accent: ' + acT + '; --accent-hi: ' + acT + '; --accent-ink: ' + acInk + '; --fg: ' + cur.fg + '; --page-bg: radial-gradient(900px 520px at 75% -10%, ' + cur.ac + '33, transparent 60%), radial-gradient(700px 420px at 5% 0%, ' + cur.fn + '22, transparent 60%), ' + cur.bg + '; transition: background .8s ease, color .6s ease' : '',
       sw: [['kw', cur.kw], ['fn', cur.fn], ['type', cur.ty], ['string', cur.st], ['number', cur.nu], ['prop', cur.pr], ['comment', cur.cm]].map((w, k) => ({ k: w[0], c: w[1], h: [46, 72, 58, 38, 64, 50, 30][k] + '%' })),
       t, lines: this.paint(cur, null), gutter: this.code().map((l, k) => k + 1).join('\n'),
       idxLabel: (P.indexOf(s.i) + 1) + ' of ' + P.length,

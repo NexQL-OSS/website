@@ -5,7 +5,7 @@
    Change a token here once → every page follows. Theme: .th (dark) / .th.light. Accent: .ac-peri / .ac-mint.
    .ed = an editor mock that always stays dark. .still = motion off. */
 
-.th, .th.light .ed, html[data-theme="light"] .th .ed {
+.th, .th.light .ed, html[data-theme="light"] .th:where(:not(.dark)) .ed {
   color-scheme: dark;
   --bg: #0b0e14; --bg-deep: #07080e; --panel: #11151d; --panel-2: #161b25; --raised: #1a2130; --well: #090c12; --win: #0e131c;
   --line: #222a37; --line-2: #2f3848; --hair: rgba(255,255,255,.07);
@@ -33,7 +33,7 @@
   --lit: rgba(225,215,245,.07);
   --page-bg: radial-gradient(880px 480px at 8% -10%, rgba(224,56,143,.11), transparent 60%), radial-gradient(800px 440px at 96% -8%, rgba(80,112,214,.12), transparent 58%), radial-gradient(600px 380px at 74% 40%, rgba(162,59,201,.05), transparent 62%), #0b0e14;
 }
-.th.light, html[data-theme="light"] .th {
+.th.light, html[data-theme="light"] .th:where(:not(.dark)) {
   color-scheme: light;
   --bg: #f4f2f8; --bg-deep: #e8e4f1; --panel: #fffcfe; --panel-2: #ffffff; --raised: #f6f2fa; --well: #ebe6f2; --win: #ffffff;
   --line: #e4dce8; --line-2: #d3c8da; --hair: rgba(72,36,88,.1);
@@ -62,9 +62,9 @@
   --page-bg: radial-gradient(920px 520px at 6% -8%, rgba(224,56,143,.14), transparent 62%), radial-gradient(840px 480px at 96% -6%, rgba(80,112,214,.16), transparent 60%), radial-gradient(640px 420px at 78% 36%, rgba(162,59,201,.07), transparent 62%), #f4f2f8;
 }
 .th.ac-peri { --accent: #8a9ad0; --accent-hi: #a6b3e2; }
-.th.light.ac-peri, html[data-theme="light"] .th.ac-peri { --accent: #2f3f86; --accent-hi: #3a4d9e; }
+.th.light.ac-peri, html[data-theme="light"] .th:where(:not(.dark)).ac-peri { --accent: #2f3f86; --accent-hi: #3a4d9e; }
 .th.ac-mint { --accent: #7ee8a8; --accent-hi: #9cf0bd; }
-.th.light.ac-mint, html[data-theme="light"] .th.ac-mint { --accent: #0a6234; --accent-hi: #0c7440; }
+.th.light.ac-mint, html[data-theme="light"] .th:where(:not(.dark)).ac-mint { --accent: #0a6234; --accent-hi: #0c7440; }
 .th { --ribbon: linear-gradient(105deg, #3d6fe0, #6c4cd6 30%, #a23bc9 52%, #e0388f 72%, #f26b3a 90%, #f5b23a);
   --ease: cubic-bezier(.2,.8,.2,1); --quick: cubic-bezier(.23,1,.32,1); --spring: cubic-bezier(.34,1.45,.64,1);
   background: var(--page-bg); color: var(--fg); font-family: 'Space Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: background .4s, color .4s; }
@@ -166,7 +166,7 @@
 .th.site-mcp { --accent: #9db4ff; --accent-hi: #b9c9ff; --accent-ink: #0b0e14; --glow-a: rgba(108,76,214,.17); --glow-b: rgba(80,112,214,.22); --glow-c: rgba(120,150,255,.12);
   --bub: #151b29; --bub-me: linear-gradient(150deg, #2a3452 0%, #1e2639 100%); --bub-line: rgba(157,180,255,.14); --lit: rgba(157,180,255,.08);
   --page-bg: radial-gradient(900px 520px at 50% -12%, rgba(108,76,214,.18), transparent 62%), radial-gradient(700px 420px at 92% 30%, rgba(80,112,214,.10), transparent 60%), #0b0e14; }
-.th.light.site-mcp, html[data-theme="light"] .th.site-mcp { --accent: #3a4fb0; --accent-hi: #4a60c6; --accent-ink: #f8f9fc; --bub: #ffffff; --bub-me: linear-gradient(150deg, #e8ebfb 0%, #dde2f8 100%); --bub-line: rgba(58,79,176,.14); --lit: rgba(58,79,176,.06);
+.th.light.site-mcp, html[data-theme="light"] .th:where(:not(.dark)).site-mcp { --accent: #3a4fb0; --accent-hi: #4a60c6; --accent-ink: #f8f9fc; --bub: #ffffff; --bub-me: linear-gradient(150deg, #e8ebfb 0%, #dde2f8 100%); --bub-line: rgba(58,79,176,.14); --lit: rgba(58,79,176,.06);
   --page-bg: radial-gradient(900px 520px at 50% -12%, rgba(108,76,214,.12), transparent 62%), radial-gradient(700px 420px at 92% 30%, rgba(80,112,214,.10), transparent 60%), #f3f3f9; }
 :where(.th).site-mcp .bub { background: var(--bub); border: 1px solid var(--bub-line); border-radius: 22px 22px 22px 6px; box-shadow: var(--shadow-1); }
 :where(.th).site-mcp .bub-me { background: var(--bub-me); border: 1px solid var(--bub-line); border-radius: 22px 22px 6px 22px; box-shadow: var(--shadow-1); color: var(--fg); }
@@ -182,7 +182,7 @@
 
 /* Themes — Studio: warm paper, serif display, colour fields, paint chips */
 .th.site-themes { --accent: #e2a48b; --accent-hi: #f0b9a2; --accent-ink: #141413; --lit: rgba(226,164,139,.08); }
-.th.light.site-themes, html[data-theme="light"] .th.site-themes { --bg: #f5f2ea; --bg-deep: #ebe6da; --panel: #fffdf8; --panel-2: #ffffff; --raised: #f7f2e8; --well: #efe9dd; --line: #e4dccd; --line-2: #d6ccb9; --hair: rgba(60,40,20,.09);
+.th.light.site-themes, html[data-theme="light"] .th:where(:not(.dark)).site-themes { --bg: #f5f2ea; --bg-deep: #ebe6da; --panel: #fffdf8; --panel-2: #ffffff; --raised: #f7f2e8; --well: #efe9dd; --line: #e4dccd; --line-2: #d6ccb9; --hair: rgba(60,40,20,.09);
   --fg: #1a1917; --prose: #2b2925; --muted: #55504a; --faint: #6c655d; --accent: #b84a2a; --accent-hi: #a03f22; --accent-ink: #fffdf8;
   --surface: linear-gradient(150deg, #fffdf8 0%, #fbf8f1 50%, #f4efe4 100%); --surface-hi: linear-gradient(150deg, #ffffff 0%, #fdfaf4 100%);
   --control-bg: linear-gradient(150deg, #fffdf8 0%, #f8f3ea 52%, #efe8db 100%); --control-bg-hover: linear-gradient(150deg, #ffffff 0%, #faf6ee 52%, #f2ece0 100%); --bevel: #f4eee4 #e6dccb #d8ccb7 #efe7da;
@@ -196,7 +196,7 @@
 @keyframes wash { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-color-scheme: light) {
 
-html:not([data-theme]) .th .ed {
+html:not([data-theme]) .th:where(:not(.dark)) .ed {
   color-scheme: dark;
   --bg: #0b0e14; --bg-deep: #07080e; --panel: #11151d; --panel-2: #161b25; --raised: #1a2130; --well: #090c12; --win: #0e131c;
   --line: #222a37; --line-2: #2f3848; --hair: rgba(255,255,255,.07);
@@ -224,7 +224,7 @@ html:not([data-theme]) .th .ed {
   --lit: rgba(225,215,245,.07);
   --page-bg: radial-gradient(880px 480px at 8% -10%, rgba(224,56,143,.11), transparent 60%), radial-gradient(800px 440px at 96% -8%, rgba(80,112,214,.12), transparent 58%), radial-gradient(600px 380px at 74% 40%, rgba(162,59,201,.05), transparent 62%), #0b0e14;
 }
-html:not([data-theme]) .th {
+html:not([data-theme]) .th:where(:not(.dark)) {
   color-scheme: light;
   --bg: #f4f2f8; --bg-deep: #e8e4f1; --panel: #fffcfe; --panel-2: #ffffff; --raised: #f6f2fa; --well: #ebe6f2; --win: #ffffff;
   --line: #e4dce8; --line-2: #d3c8da; --hair: rgba(72,36,88,.1);
@@ -252,11 +252,11 @@ html:not([data-theme]) .th {
   --lit: rgba(136,45,90,.06);
   --page-bg: radial-gradient(920px 520px at 6% -8%, rgba(224,56,143,.14), transparent 62%), radial-gradient(840px 480px at 96% -6%, rgba(80,112,214,.16), transparent 60%), radial-gradient(640px 420px at 78% 36%, rgba(162,59,201,.07), transparent 62%), #f4f2f8;
 }
-html:not([data-theme]) .th.ac-peri { --accent: #2f3f86; --accent-hi: #3a4d9e; }
-html:not([data-theme]) .th.ac-mint { --accent: #0a6234; --accent-hi: #0c7440; }
-html:not([data-theme]) .th.site-mcp { --accent: #3a4fb0; --accent-hi: #4a60c6; --accent-ink: #f8f9fc; --bub: #ffffff; --bub-me: linear-gradient(150deg, #e8ebfb 0%, #dde2f8 100%); --bub-line: rgba(58,79,176,.14); --lit: rgba(58,79,176,.06);
+html:not([data-theme]) .th:where(:not(.dark)).ac-peri { --accent: #2f3f86; --accent-hi: #3a4d9e; }
+html:not([data-theme]) .th:where(:not(.dark)).ac-mint { --accent: #0a6234; --accent-hi: #0c7440; }
+html:not([data-theme]) .th:where(:not(.dark)).site-mcp { --accent: #3a4fb0; --accent-hi: #4a60c6; --accent-ink: #f8f9fc; --bub: #ffffff; --bub-me: linear-gradient(150deg, #e8ebfb 0%, #dde2f8 100%); --bub-line: rgba(58,79,176,.14); --lit: rgba(58,79,176,.06);
   --page-bg: radial-gradient(900px 520px at 50% -12%, rgba(108,76,214,.12), transparent 62%), radial-gradient(700px 420px at 92% 30%, rgba(80,112,214,.10), transparent 60%), #f3f3f9; }
-html:not([data-theme]) .th.site-themes { --bg: #f5f2ea; --bg-deep: #ebe6da; --panel: #fffdf8; --panel-2: #ffffff; --raised: #f7f2e8; --well: #efe9dd; --line: #e4dccd; --line-2: #d6ccb9; --hair: rgba(60,40,20,.09);
+html:not([data-theme]) .th:where(:not(.dark)).site-themes { --bg: #f5f2ea; --bg-deep: #ebe6da; --panel: #fffdf8; --panel-2: #ffffff; --raised: #f7f2e8; --well: #efe9dd; --line: #e4dccd; --line-2: #d6ccb9; --hair: rgba(60,40,20,.09);
   --fg: #1a1917; --prose: #2b2925; --muted: #55504a; --faint: #6c655d; --accent: #b84a2a; --accent-hi: #a03f22; --accent-ink: #fffdf8;
   --surface: linear-gradient(150deg, #fffdf8 0%, #fbf8f1 50%, #f4efe4 100%); --surface-hi: linear-gradient(150deg, #ffffff 0%, #fdfaf4 100%);
   --control-bg: linear-gradient(150deg, #fffdf8 0%, #f8f3ea 52%, #efe8db 100%); --control-bg-hover: linear-gradient(150deg, #ffffff 0%, #faf6ee 52%, #f2ece0 100%); --bevel: #f4eee4 #e6dccb #d8ccb7 #efe7da;

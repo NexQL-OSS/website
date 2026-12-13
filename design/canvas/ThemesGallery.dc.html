@@ -29,7 +29,7 @@ body{margin:0}
 <label style="width: 300px; max-width: 100%; display: block"><span style="position: absolute; left: -9999px">Search themes</span><input class="fld" type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Search by name or family"></label>
 </div>
 <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3"><button class="chip" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="padding: 9px 14px; border-radius: 10px; border: 1px solid {{k.line}}; background: {{k.bg}}; color: {{k.c}}; font: 500 13.5px 'Space Grotesk', sans-serif; box-shadow: 0 2px 0 var(--ledge)">{{k.n}} <span class="mono" style="font-size: 11px; opacity: .7">{{k.count}}</span></button></sc-for>
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3"><button class="chip" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="padding: 9px 14px; border-radius: 10px; border: 1px solid {{k.line}}; background: {{k.bg}}; color: {{k.c}}; font: 500 13.5px 'Space Grotesk', sans-serif; box-shadow: 0 2px 0 var(--ledge)">{{k.n}} <span class="mono" style="font-size: 11px; opacity: .9">{{k.count}}</span></button></sc-for>
 <span style="width: 1px; height: 24px; background: var(--line); margin: 0 6px"></span>
 <sc-for list="{{fams}}" as="f" hint-placeholder-count="16"><button class="chip" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="padding: 7px 11px; border-radius: 9px; border: 1px solid {{f.line}}; background: {{f.bg}}; color: {{f.c}}; font: 500 12.5px 'Space Grotesk', sans-serif">{{f.n}}</button></sc-for>
 </div>

@@ -29,7 +29,7 @@ body{margin:0}
 
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
 <div role="tablist" aria-label="Setup path" style="display: flex; padding: 4px; gap: 4px; border-radius: 999px; border: 1px solid var(--bub-line); background: color-mix(in srgb, var(--fg) 4%, transparent)">
-<sc-for list="{{paths}}" as="p" hint-placeholder-count="2"><button role="tab" aria-selected="{{p.on}}" onClick="{{p.pick}}" class="tb" style="padding: 8px 16px; border-radius: 999px; border: 0; background: {{p.bg}}; color: {{p.c}}; font: 500 13.5px 'Space Grotesk', sans-serif; box-shadow: {{p.sh}}">{{p.t}} <span class="mono" style="font-size: 11px; opacity: .7">{{p.len}}</span></button></sc-for>
+<sc-for list="{{paths}}" as="p" hint-placeholder-count="2"><button role="tab" aria-selected="{{p.on}}" onClick="{{p.pick}}" class="tb" style="padding: 8px 16px; border-radius: 999px; border: 0; background: {{p.bg}}; color: {{p.c}}; font: 500 13.5px 'Space Grotesk', sans-serif; box-shadow: {{p.sh}}">{{p.t}} <span class="mono" style="font-size: 11px; opacity: .9">{{p.len}}</span></button></sc-for>
 </div>
 <span class="mono" style="font-size: 12px; color: var(--faint)">sample data · nothing here touches a real database</span>
 </div>

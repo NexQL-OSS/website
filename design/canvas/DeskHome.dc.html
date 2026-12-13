@@ -95,30 +95,30 @@ body{margin:0}
 </div>
 <!-- object tree -->
 <div class="mono" style="padding: .9em .7em; font-size: .74em; line-height: 2; color: #8b949e; border-right: 1px solid #1a212c; overflow: hidden; white-space: nowrap">
-<div style="font-size: .9em; letter-spacing: .08em; color: #5e6875">EXPLORER</div>
+<div style="font-size: .9em; letter-spacing: .08em; color: #8b95a3">EXPLORER</div>
 <sc-for list="{{tree}}" as="n" hint-placeholder-count="10"><div style="padding-left: {{n.ind}}; color: {{n.c}}; background: {{n.bg}}; border-radius: .3em">{{n.t}}</div></sc-for>
 </div>
 <!-- main -->
 <div style="display: flex; flex-direction: column; min-width: 0; position: relative">
 <div style="height: 2.3em; display: flex; align-items: stretch; background: #0d1117; border-bottom: 1px solid #1a212c; font-size: .8em">
 <span style="display: flex; align-items: center; gap: .5em; padding: 0 1.1em; color: #e6edf3; background: #0c1016; box-shadow: inset 0 2px 0 #7fd6e8">revenue.sql</span>
-<span style="display: flex; align-items: center; padding: 0 1.1em; color: #6e7681">churn.pgsql</span>
-<span style="display: flex; align-items: center; padding: 0 1.1em; color: #6e7681">locks.sql</span>
+<span style="display: flex; align-items: center; padding: 0 1.1em; color: #8b949e">churn.pgsql</span>
+<span style="display: flex; align-items: center; padding: 0 1.1em; color: #8b949e">locks.sql</span>
 </div>
 <!-- editor -->
 <div class="mono" style="padding: .8em 0; font-size: .86em; line-height: 1.7; height: 14em; box-sizing: border-box; overflow: hidden">
-<sc-for list="{{code}}" as="ln" hint-placeholder-count="7"><div style="display: flex; background: {{ln.bg}}"><span style="width: 3em; padding-right: 1em; text-align: right; color: #3f4855; flex-shrink: 0">{{ln.n}}</span><span style="white-space: pre"><sc-for list="{{ln.toks}}" as="tk" hint-placeholder-count="4"><span style="color: {{tk.c}}">{{tk.t}}</span></sc-for></span></div></sc-for>
+<sc-for list="{{code}}" as="ln" hint-placeholder-count="7"><div style="display: flex; background: {{ln.bg}}"><span style="width: 3em; padding-right: 1em; text-align: right; color: #7a8494; flex-shrink: 0">{{ln.n}}</span><span style="white-space: pre"><sc-for list="{{ln.toks}}" as="tk" hint-placeholder-count="4"><span style="color: {{tk.c}}">{{tk.t}}</span></sc-for></span></div></sc-for>
 </div>
 <!-- result tabs -->
 <div style="height: 2.1em; display: flex; align-items: center; gap: 1.4em; padding: 0 1em; border-top: 1px solid #1a212c; border-bottom: 1px solid #1a212c; background: #0d1117; font-size: .76em">
 <sc-for list="{{rtabs}}" as="r" hint-placeholder-count="3"><span style="color: {{r.c}}; box-shadow: {{r.sh}}; height: 100%; display: flex; align-items: center">{{r.t}}</span></sc-for>
-<span class="mono" style="margin-left: auto; color: #6e7681">{{resMeta}}</span>
+<span class="mono" style="margin-left: auto; color: #8b949e">{{resMeta}}</span>
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; position: relative">
-<sc-if value="{{isIdle}}" hint-placeholder-val="{{ false }}"><div style="height: 100%; display: flex; align-items: center; justify-content: center; gap: .6em; color: #6e7681; font-size: .85em">Press <span class="mono" style="padding: .15em .5em; border-radius: .3em; border: 1px solid #2f3848; color: #c9d1d9">Ctrl</span><span class="mono" style="padding: .15em .5em; border-radius: .3em; border: 1px solid #2f3848; color: #c9d1d9">Enter</span> to run</div></sc-if>
+<sc-if value="{{isIdle}}" hint-placeholder-val="{{ false }}"><div style="height: 100%; display: flex; align-items: center; justify-content: center; gap: .6em; color: #8b949e; font-size: .85em">Press <span class="mono" style="padding: .15em .5em; border-radius: .3em; border: 1px solid #2f3848; color: #c9d1d9">Ctrl</span><span class="mono" style="padding: .15em .5em; border-radius: .3em; border: 1px solid #2f3848; color: #c9d1d9">Enter</span> to run</div></sc-if>
 <sc-if value="{{isRun}}" hint-placeholder-val="{{ true }}"><div class="mono" style="font-size: .78em">
-<div style="display: grid; grid-template-columns: 3em minmax(0, 1fr) 9em 7em; padding: .45em 0; color: #6e7681; border-bottom: 1px solid #1a212c"><span style="text-align: right; padding-right: 1em">#</span><span>company</span><span style="text-align: right">revenue</span><span style="text-align: right; padding-right: 1em">orders</span></div>
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="7"><div class="row-in" style="animation-delay: {{r.d}}; display: grid; grid-template-columns: 3em minmax(0, 1fr) 9em 7em; padding: .36em 0; border-bottom: 1px solid #141a22; color: #c9d1d9"><span style="text-align: right; padding-right: 1em; color: #3f4855">{{r.i}}</span><span>{{r.a}}</span><span style="text-align: right; color: #ffa588">{{r.b}}</span><span style="text-align: right; padding-right: 1em; color: #8a9ad0">{{r.c}}</span></div></sc-for>
+<div style="display: grid; grid-template-columns: 3em minmax(0, 1fr) 9em 7em; padding: .45em 0; color: #8b949e; border-bottom: 1px solid #1a212c"><span style="text-align: right; padding-right: 1em">#</span><span>company</span><span style="text-align: right">revenue</span><span style="text-align: right; padding-right: 1em">orders</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7"><div class="row-in" style="animation-delay: {{r.d}}; display: grid; grid-template-columns: 3em minmax(0, 1fr) 9em 7em; padding: .36em 0; border-bottom: 1px solid #141a22; color: #c9d1d9"><span style="text-align: right; padding-right: 1em; color: #7a8494">{{r.i}}</span><span>{{r.a}}</span><span style="text-align: right; color: #ffa588">{{r.b}}</span><span style="text-align: right; padding-right: 1em; color: #8a9ad0">{{r.c}}</span></div></sc-for>
 </div></sc-if>
 <sc-if value="{{isExplain}}" hint-placeholder-val="{{ false }}"><div class="mono" style="padding: .7em 1em; font-size: .76em; display: flex; flex-direction: column; gap: .35em">
 <sc-for list="{{plan}}" as="p" hint-placeholder-count="6"><div class="row-in" style="animation-delay: {{p.d}}; display: grid; grid-template-columns: minmax(0, 1fr) 12em 4em; align-items: center; gap: 1em"><span style="padding-left: {{p.ind}}; color: {{p.c}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.t}}</span><span style="height: .55em; border-radius: .3em; background: #161c25; overflow: hidden"><span class="bar-in" style="display: block; height: 100%; width: {{p.w}}; background: {{p.bar}}; animation-delay: {{p.d}}"></span></span><span style="text-align: right; color: {{p.c}}">{{p.pct}}</span></div></sc-for>
@@ -127,8 +127,8 @@ body{margin:0}
 </div>
 <!-- palette overlay -->
 <sc-if value="{{isPal}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 50%; top: 2.6em; width: 30em; transform: translateX(-50%); animation: palin .28s var(--ease) both; border-radius: .7em; background: #121822; border: 1px solid #2f3848; box-shadow: 0 1.5em 3em -1em rgba(0,0,0,.8); overflow: hidden; z-index: 3">
-<div class="mono" style="padding: .8em 1em; border-bottom: 1px solid #1f2733; font-size: .85em; color: #e6edf3">› <span style="color: #6e7681">{{palQ}}</span><span style="display: inline-block; width: .5em; height: 1em; background: #7fd6e8; vertical-align: -.15em; animation: blink 1.1s steps(1) infinite"></span></div>
-<sc-for list="{{palRows}}" as="c" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; padding: .55em 1em; font-size: .8em; color: {{c.c}}; background: {{c.bg}}"><span>{{c.t}}</span><span class="mono" style="color: #6e7681">{{c.k}}</span></div></sc-for>
+<div class="mono" style="padding: .8em 1em; border-bottom: 1px solid #1f2733; font-size: .85em; color: #e6edf3">› <span style="color: #8b949e">{{palQ}}</span><span style="display: inline-block; width: .5em; height: 1em; background: #7fd6e8; vertical-align: -.15em; animation: blink 1.1s steps(1) infinite"></span></div>
+<sc-for list="{{palRows}}" as="c" hint-placeholder-count="6"><div style="display: flex; justify-content: space-between; padding: .55em 1em; font-size: .8em; color: {{c.c}}; background: {{c.bg}}"><span>{{c.t}}</span><span class="mono" style="color: #8b949e">{{c.k}}</span></div></sc-for>
 </div></sc-if>
 <!-- status bar -->
 <div class="mono" style="height: 1.9em; display: flex; align-items: center; gap: 1.4em; padding: 0 1em; background: #0d1117; border-top: 1px solid #1a212c; font-size: .7em; color: #7d8590">
@@ -333,10 +333,10 @@ class Component extends DCLogic {
     return { ...B,
       isIdle: m === 'idle' || m === 'palette', isRun: m === 'run', isExplain: m === 'explain', isPal: m === 'palette',
       modeName: 'READ', modeC: '#7ee8a8', modeBg: 'rgba(126,232,168,.1)',
-      acts: [['▤', 'Explorer'], ['⌕', 'Search'], ['◷', 'History'], ['◎', 'Server dashboard'], ['⚙', 'Settings']].map((a, i) => ({ g: a[0], t: a[1], c: i ? '#4b5563' : '#7fd6e8', bg: i ? 'transparent' : 'rgba(127,214,232,.1)' })),
+      acts: [['▤', 'Explorer'], ['⌕', 'Search'], ['◷', 'History'], ['◎', 'Server dashboard'], ['⚙', 'Settings']].map((a, i) => ({ g: a[0], t: a[1], c: i ? '#8b95a3' : '#7fd6e8', bg: i ? 'transparent' : 'rgba(127,214,232,.1)' })),
       tree: [['▾ shop', 0, 1], ['▾ public', 1, 0], ['▾ tables', 2, 0], ['customers', 3, 0], ['orders', 3, 2], ['order_items', 3, 0], ['products', 3, 0], ['▸ views', 2, 0], ['▸ functions', 2, 0], ['▸ billing', 1, 0]].map(n => ({ t: n[0], ind: (n[1] * 1.1) + 'em', c: n[2] === 2 ? '#e6edf3' : n[2] === 1 ? '#c9d1d9' : '#8b949e', bg: n[2] === 2 ? 'rgba(127,214,232,.1)' : 'transparent' })),
       code: SQL.map((l, i) => ({ n: i + 1, toks: this.hl(l), bg: i === 3 && m === 'explain' ? 'rgba(242,107,58,.08)' : 'transparent' })),
-      rtabs: [['Results', m === 'run'], ['Messages', false], ['Explain', m === 'explain']].map(r => ({ t: r[0], c: r[1] ? '#e6edf3' : '#6e7681', sh: r[1] ? 'inset 0 -2px 0 #7fd6e8' : 'none' })),
+      rtabs: [['Results', m === 'run'], ['Messages', false], ['Explain', m === 'explain']].map(r => ({ t: r[0], c: r[1] ? '#e6edf3' : '#8b949e', sh: r[1] ? 'inset 0 -2px 0 #7fd6e8' : 'none' })),
       resMeta: m === 'run' ? '8 rows · 24 ms · read-only' : m === 'explain' ? 'cost 48,210 · 312 ms' : '',
       rows: ROWS.map((r, i) => ({ i: i + 1, a: r[0], b: r[1], c: r[2], d: (i * 0.06) + 's' })),
       plan: PLAN.map((p, i) => ({ t: (p[1] ? '└ ' : '') + p[0], ind: (p[1] * 1.2) + 'em', w: p[2] + '%', pct: p[2] + '%', c: p[3] ? '#f5a37f' : '#c9d1d9', bar: p[3] ? '#f26b3a' : '#3d6fe0', d: (i * 0.08) + 's' })),

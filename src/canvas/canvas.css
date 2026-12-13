@@ -110,6 +110,8 @@
 :where(.th) .fh-in { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); }
 :where(.th) .fh-iname { display: flex; flex-direction: column; gap: 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; transition: color .5s; }
 :where(.th) .fh-item:hover .fh-iname { color: var(--pc); }
+/* in light mode the product colours are deepened so accent text keeps its contrast on pale surfaces */
+.th.light .fh-usp em, .th.light .fh-item:hover .fh-iname, .th.light .fh-item:focus-visible .fh-iname, html[data-theme="light"] .th:where(:not(.dark)) .fh-usp em, html[data-theme="light"] .th:where(:not(.dark)) .fh-item:hover .fh-iname, html[data-theme="light"] .th:where(:not(.dark)) .fh-item:focus-visible .fh-iname { color: color-mix(in srgb, var(--pc) 72%, #000); }
 :where(.th) .fh-ikind { font: 500 11.5px 'JetBrains Mono', monospace; letter-spacing: 0; color: var(--faint); }
 :where(.th) .fh-iline { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
 :where(.th) .fh-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .45s, color .45s, border-color .45s, transform .8s cubic-bezier(.22,1,.36,1); }
@@ -182,6 +184,8 @@
   :where(.th) .fh-item .fh-in { grid-area: n; } :where(.th) .fh-item .fh-iname { grid-area: name; } :where(.th) .fh-item .fh-iline { grid-area: line; } :where(.th) .fh-item .fh-go { grid-area: go; }
   :where(.th) .fh-pbody { padding-left: 8px; }
 }
+@media (prefers-color-scheme: light) {
+html:not([data-theme]) .th:where(:not(.dark)) .fh-usp em, html:not([data-theme]) .th:where(:not(.dark)) .fh-item:hover .fh-iname, html:not([data-theme]) .th:where(:not(.dark)) .fh-item:focus-visible .fh-iname { color: color-mix(in srgb, var(--pc) 72%, #000); } }
 
 /* Tour */
 @keyframes fade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
@@ -266,11 +270,11 @@
   --glow-a: rgba(64,170,200,.15); --glow-b: rgba(80,112,214,.12); --glow-c: rgba(127,214,232,.08);
   --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(64,170,200,.15), transparent 62%), radial-gradient(700px 420px at 0% 30%, rgba(80,112,214,.08), transparent 60%), #0a0d12;
   --tick: rgba(127,214,232,.16); }
-.th.light.site-desk, html[data-theme="light"] .th.site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
+.th.light.site-desk, html[data-theme="light"] .th:where(:not(.dark)).site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
   --accent: #0b6c80; --accent-hi: #0d7d94; --accent-ink: #f5fbfc; --lit: rgba(11,108,128,.06); --tick: rgba(11,108,128,.18);
   --glow-a: rgba(11,108,128,.10); --glow-b: rgba(80,112,214,.07); --glow-c: rgba(11,108,128,.06);
   --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(11,108,128,.10), transparent 62%), #f2f4f6; }
-.th.site-desk .ed, .th.light.site-desk .ed, html[data-theme="light"] .th.site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; }
+.th.site-desk .ed, .th.light.site-desk .ed, html[data-theme="light"] .th:where(:not(.dark)).site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; }
 :where(.th).site-desk h1, :where(.th).site-desk h2 { font-weight: 500 !important; letter-spacing: -0.035em !important; }
 :where(.th).site-desk .em { font-family: 'Space Grotesk', sans-serif; font-style: normal; font-weight: 500; color: var(--accent); }
 
@@ -309,11 +313,11 @@
 :where(.th).site-desk .seg button[aria-pressed="true"] { background: var(--control-bg); color: var(--fg); box-shadow: var(--control-shadow); }
 :where(.th).site-desk .tile { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-1); }
 @media (prefers-color-scheme: light) {
-html:not([data-theme]) .th.site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
+html:not([data-theme]) .th:where(:not(.dark)).site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
   --accent: #0b6c80; --accent-hi: #0d7d94; --accent-ink: #f5fbfc; --lit: rgba(11,108,128,.06); --tick: rgba(11,108,128,.18);
   --glow-a: rgba(11,108,128,.10); --glow-b: rgba(80,112,214,.07); --glow-c: rgba(11,108,128,.06);
   --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(11,108,128,.10), transparent 62%), #f2f4f6; }
-html:not([data-theme]) .th.site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; } }
+html:not([data-theme]) .th:where(:not(.dark)).site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; } }
 
 /* DeskGet */
 /* NexQL Desktop — Instrument: graphite, cyan phosphor, keycaps with lamps, hairline rulers. Amber stays reserved for WRITE / PROD. */
@@ -321,11 +325,11 @@ html:not([data-theme]) .th.site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6
   --glow-a: rgba(64,170,200,.15); --glow-b: rgba(80,112,214,.12); --glow-c: rgba(127,214,232,.08);
   --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(64,170,200,.15), transparent 62%), radial-gradient(700px 420px at 0% 30%, rgba(80,112,214,.08), transparent 60%), #0a0d12;
   --tick: rgba(127,214,232,.16); }
-.th.light.site-desk, html[data-theme="light"] .th.site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
+.th.light.site-desk, html[data-theme="light"] .th:where(:not(.dark)).site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
   --accent: #0b6c80; --accent-hi: #0d7d94; --accent-ink: #f5fbfc; --lit: rgba(11,108,128,.06); --tick: rgba(11,108,128,.18);
   --glow-a: rgba(11,108,128,.10); --glow-b: rgba(80,112,214,.07); --glow-c: rgba(11,108,128,.06);
   --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(11,108,128,.10), transparent 62%), #f2f4f6; }
-.th.site-desk .ed, .th.light.site-desk .ed, html[data-theme="light"] .th.site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; }
+.th.site-desk .ed, .th.light.site-desk .ed, html[data-theme="light"] .th:where(:not(.dark)).site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; }
 :where(.th).site-desk h1, :where(.th).site-desk h2 { font-weight: 500 !important; letter-spacing: -0.035em !important; }
 :where(.th).site-desk .em { font-family: 'Space Grotesk', sans-serif; font-style: normal; font-weight: 500; color: var(--accent); }
 
@@ -364,8 +368,8 @@ html:not([data-theme]) .th.site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6
 :where(.th).site-desk .seg button[aria-pressed="true"] { background: var(--control-bg); color: var(--fg); box-shadow: var(--control-shadow); }
 :where(.th).site-desk .tile { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-1); }
 @media (prefers-color-scheme: light) {
-html:not([data-theme]) .th.site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
+html:not([data-theme]) .th:where(:not(.dark)).site-desk { --bg: #f2f4f6; --bg-deep: #e6eaee; --panel: #fbfcfd; --panel-2: #ffffff; --raised: #f3f6f8; --well: #e9edf1; --line: #dbe2e8; --line-2: #c8d1d9; --hair: rgba(20,40,60,.09);
   --accent: #0b6c80; --accent-hi: #0d7d94; --accent-ink: #f5fbfc; --lit: rgba(11,108,128,.06); --tick: rgba(11,108,128,.18);
   --glow-a: rgba(11,108,128,.10); --glow-b: rgba(80,112,214,.07); --glow-c: rgba(11,108,128,.06);
   --page-bg: radial-gradient(1100px 560px at 72% -16%, rgba(11,108,128,.10), transparent 62%), #f2f4f6; }
-html:not([data-theme]) .th.site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; } }
+html:not([data-theme]) .th:where(:not(.dark)).site-desk .ed { --accent: #7fd6e8; --accent-hi: #a6e6f2; --accent-ink: #061117; } }

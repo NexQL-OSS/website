@@ -13,6 +13,11 @@ export default defineConfig({
   // /themes/<file>.json are data files (public/themes), not pages; /demo is the legacy workbench.
   integrations: [preact(), sitemap({ filter: (page) => !/\/vscode\/demo\/?$/.test(page) })],
   site: "https://nexql.astrx.dev",
+  // Code in Markdown is coloured through CSS variables (--astro-code-*, set in brand.css), so it follows
+  // light and dark mode instead of a fixed dark palette.
+  markdown: {
+    shikiConfig: { theme: "css-variables" },
+  },
   build: {
     // Emit predictable asset paths; keeps parity with the current /assets, /js layout.
     assets: "_astro",
