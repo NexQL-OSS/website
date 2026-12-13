@@ -11,112 +11,131 @@
 <helmet>
 <style>
 body{margin:0}
-/* Family home: a calm product catalog. Plain NexQL brand; each product wears its own site's accent (--pc).
-   Every loop below has a sensible still frame, so .still and reduced motion simply stop it. */
+/* Family home: a quiet showroom. The hero is the product stack: four plates, one in front playing its
+   scene, the rest resting behind; the stack moves on when a scene ends. Below it, the catalogue as an index.
+   Every loop has a finished still frame, so .still and reduced motion simply stop it. */
 .fh-sec { max-width: 1120px; margin: 0 auto; padding: 200px 28px 0; }
 .fh-eye { font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
 .fh-h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; }
 .fh-head { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
 
 /* press feedback: a ripple from the pointer, drawn in .fh-fx */
-.fh-fx { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 3; }
-.fh-rip { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--pc, var(--accent)) 30%, transparent); pointer-events: none; }
+.fh-fx { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 6; }
+.fh-rip { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--pc, var(--accent)) 26%, transparent); pointer-events: none; }
+.fh-cta { position: relative; overflow: hidden; }
 
 /* HERO */
-.fh-hero { position: relative; isolation: isolate; max-width: 1120px; margin: 0 auto; padding: 120px 28px 40px; min-height: min(80vh, 760px); box-sizing: border-box; display: grid; place-items: center; text-align: center; }
-.fh-orbit { position: absolute; left: 50%; top: 50%; width: min(760px, 118vw); aspect-ratio: 1; z-index: -1; pointer-events: none; translate: calc(-50% + var(--px, 0px)) calc(-50% + var(--py, 0px)); transition: translate 1.4s var(--ease); -webkit-mask-image: radial-gradient(circle, transparent 12%, #000 34%, #000 58%, transparent 71%); mask-image: radial-gradient(circle, transparent 12%, #000 34%, #000 58%, transparent 71%); }
-.fh-ring { position: absolute; inset: var(--i); border-radius: 50%; border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent); }
-.fh-arm { position: absolute; inset: var(--i); border-radius: 50%; animation: fhspin var(--d) linear infinite; animation-delay: var(--o); }
-.fh-pl { position: absolute; top: -6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 0 7px color-mix(in srgb, var(--pc) 13%, transparent), 0 0 26px color-mix(in srgb, var(--pc) 55%, transparent); }
-@keyframes fhspin { to { transform: rotate(1turn); } }
-.fh-hcopy { display: flex; flex-direction: column; align-items: center; gap: 26px; max-width: 860px; }
-.fh-h1 { margin: 0; font-size: clamp(42px, 6.6vw, 84px); line-height: 1; font-weight: 500; letter-spacing: -0.035em; }
-.fh-lede { margin: 0; max-width: 520px; font-size: 19px; line-height: 1.6; color: var(--muted); }
-.fh-cta { position: relative; overflow: hidden; }
-.fh-cue { margin-top: 22px; width: 22px; height: 36px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--fg) 22%, transparent); display: grid; justify-items: center; padding-top: 7px; box-sizing: border-box; }
-.fh-cue > span { width: 3px; height: 7px; border-radius: 2px; background: var(--muted); animation: fhcue 2.4s var(--ease) infinite; }
-@keyframes fhcue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+.fh-hero { position: relative; max-width: 1180px; margin: 0 auto; padding: 120px 28px 40px; min-height: min(88vh, 820px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px; align-items: center; }
+.fh-hcopy { display: flex; flex-direction: column; gap: 28px; }
+.fh-h1 { margin: 0; font-size: clamp(42px, 5.8vw, 78px); line-height: 1.02; font-weight: 500; letter-spacing: -0.038em; }
+.fh-lede { margin: 0; max-width: 460px; font-size: 18.5px; line-height: 1.65; color: var(--muted); }
 
-/* CATALOG */
-.fh-cat { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; }
-.fh-tile { position: relative; isolation: isolate; display: flex; flex-direction: column; border-radius: 26px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-1); color: var(--fg); text-decoration: none; overflow: hidden; transition: transform .6s var(--spring), box-shadow .45s var(--ease), border-color .45s var(--ease); }
-.fh-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .4s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--pc) 14%, transparent), transparent 65%); }
-.fh-tile:hover { transform: translateY(-6px); box-shadow: var(--shadow-3); border-color: color-mix(in srgb, var(--pc) 42%, var(--line)); }
-.fh-tile:hover::after { opacity: 1; }
-.fh-tile:active { transform: translateY(-2px) scale(.99); transition-duration: .18s; }
-.fh-cat .fh-tile:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 26px; }
-.fh-vis { position: relative; height: 268px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pc) 13%, transparent), transparent 72%), color-mix(in srgb, var(--pc) 3%, var(--surface)); }
-.fh-glyph { width: min(340px, 86%); transition: transform .8s var(--spring); }
-.fh-tile:hover .fh-glyph, .fh-tile:focus-visible .fh-glyph { transform: translateY(-3px) scale(1.045); }
-.fh-meta { display: flex; align-items: center; gap: 18px; padding: 22px 24px 24px; }
-.fh-name { font-size: 21px; font-weight: 500; letter-spacing: -0.015em; }
-.fh-line { font-size: 15px; line-height: 1.5; color: var(--muted); }
-.fh-tag { font: 500 11.5px 'JetBrains Mono', monospace; color: var(--faint); }
-.fh-go { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .35s, color .35s, border-color .35s, transform .55s var(--spring); }
-.fh-tile:hover .fh-go, .fh-tile:focus-visible .fh-go { background: var(--pc); border-color: var(--pc); color: #fff; transform: translateX(4px); }
+/* the stack */
+.fh-show { position: relative; display: flex; flex-direction: column; gap: 30px; }
+.fh-glow { position: absolute; left: 50%; top: 46%; width: 130%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; z-index: -1; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 22%, transparent), transparent); transition: opacity 1.8s cubic-bezier(.22,1,.36,1); }
+.fh-glow[data-on="true"] { opacity: 1; }
+.fh-deck { position: relative; height: 376px; perspective: 1800px; }
+.fh-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 1.8s cubic-bezier(.22,1,.36,1); }
+.fh-plate { position: absolute; left: 0; right: 0; bottom: 0; height: 314px; display: flex; flex-direction: column; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; overflow: hidden; isolation: isolate;
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent) inset, 0 30px 70px -30px rgba(0,0,0,.45), 0 10px 24px -12px rgba(0,0,0,.25);
+  transform: translate3d(0, calc(var(--k) * -24px), calc(var(--k) * -60px)) scale(calc(1 - var(--k) * .045));
+  transition: transform 1.4s cubic-bezier(.22,1,.36,1), box-shadow .6s ease, border-color .6s ease; }
+.fh-plate::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--bg); opacity: calc(var(--k) * .2); pointer-events: none; z-index: 5; transition: opacity 1.2s cubic-bezier(.22,1,.36,1); }
+.fh-plate::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; opacity: 0; transition: opacity .5s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--pc) 10%, transparent), transparent 65%); }
+.fh-plate[data-front="true"] { border-color: color-mix(in srgb, var(--pc) 30%, var(--line)); }
+.fh-plate[data-front="true"]:hover { transform: translate3d(0, -6px, 0); border-color: color-mix(in srgb, var(--pc) 50%, var(--line)); }
+.fh-plate[data-front="true"]:hover::after { opacity: 1; }
+.fh-plate[data-front="true"]:active { transform: translate3d(0, -2px, 0) scale(.992); transition-duration: .2s; }
+.fh-plate[data-front="false"] { cursor: pointer; }
+.fh-plate[data-front="false"]:hover::before { opacity: calc(var(--k) * .12); }
+.fh-deck .fh-plate:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 22px; }
+.fh-ph { flex: none; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 500; }
+.fh-pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 70%, transparent); }
+.fh-pfile { margin-left: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
+.fh-pb { position: relative; flex: 1; min-height: 0; padding: 18px; }
+.fh-pgo { position: absolute; right: 16px; bottom: 14px; z-index: 3; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1), color .3s; }
+.fh-plate[data-front="true"]:hover .fh-pgo, .fh-plate[data-front="true"]:focus-visible .fh-pgo { opacity: 1; transform: none; color: var(--fg); }
 
-/* product scenes: real SQL typed out, then what the product does with it. playScene() drives them;
-   without it (no script, reduced motion, motion off) every scene shows its finished frame. */
-.fh-scene { transition: opacity .45s var(--ease); }
+/* the stack's index: four names; the front one is underlined */
+.fh-idx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.fh-ix { position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 8px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--faint); font: 500 13.5px 'Space Grotesk', sans-serif; text-align: left; transition: color .4s, background .4s; }
+.fh-ix:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.fh-ix[aria-selected="true"] { color: var(--fg); }
+.fh-ixn { font: 500 10.5px 'JetBrains Mono', monospace; color: var(--faint); }
+.fh-ix::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; border-radius: 1px; background: var(--pc); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.22,1,.36,1); }
+.fh-ix[aria-selected="true"]::after { transform: scaleX(1); }
+
+/* product scenes: real SQL typed out, then what the product does with it (playScene drives them) */
+.fh-scene { height: 100%; transition: opacity .5s ease; }
 .fh-scene.out { opacity: 0; }
-.fh-code { font: 500 11.5px/1.75 'JetBrains Mono', monospace; }
+.fh-code { font: 500 12px/1.8 'JetBrains Mono', monospace; }
 .fh-tl { display: inline-block; vertical-align: top; white-space: pre; overflow: hidden; border-right: 2px solid transparent; }
 .fh-scene.run .fh-tl { max-width: calc(var(--n, 0) * 1ch); }
-.fh-tl.cur { border-right-color: var(--pc); animation: fhcar 1s steps(1) infinite; }
+.fh-tl.fh-cur { border-right-color: var(--pc); animation: fhcar 1s steps(1) infinite; }
 @keyframes fhcar { 50% { border-right-color: transparent; } }
-.fh-scene [data-show], .fh-scene [data-only] { transition: opacity .45s var(--ease), transform .6s var(--spring); }
-.fh-scene.run [data-show]:not(.on), .fh-scene.run [data-only]:not(.on) { opacity: 0; transform: translateY(6px); }
+.fh-scene [data-show], .fh-scene [data-only] { transition: opacity .6s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+.fh-scene.run [data-show]:not(.on), .fh-scene.run [data-only]:not(.on) { opacity: 0; transform: translateY(8px); }
 .fh-scene:not(.run) [data-only]:not([data-only="0"]) { opacity: 0; }
 .fh-sk { color: var(--kw); } .fh-ss { color: var(--str); } .fh-sf { color: var(--ok); }
-
-/* editor frame (VS Code, Desktop) */
-.fh-ed { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); overflow: hidden; }
-.fh-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
-.fh-d3 { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 15%, transparent); }
-.fh-chip { margin-left: auto; font: 600 10px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 5px; color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); display: flex; align-items: center; gap: 5px; }
-.fh-src { padding: 10px 12px 10px 0; color: var(--prose); }
-.fh-stripe { border-left: 3px solid var(--pc); }
-.fh-cl { display: flex; }
-.fh-gn { flex: none; width: 28px; padding-right: 10px; box-sizing: border-box; text-align: right; color: var(--faint); user-select: none; }
-.fh-live { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); animation: fhping 2.4s var(--ease) infinite; }
+.fh-chip { font: 600 10px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 5px; color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); display: inline-flex; align-items: center; gap: 5px; }
+.fh-live { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); animation: fhping 2.4s ease infinite; }
 @keyframes fhping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pc) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+.fh-src { color: var(--prose); }
+.fh-stripe { border-left: 3px solid var(--pc); margin-left: -18px; padding-left: 15px; }
+.fh-cl { display: flex; }
+.fh-gn { flex: none; width: 26px; padding-right: 10px; box-sizing: border-box; text-align: right; color: var(--faint); user-select: none; }
 
-/* VS Code: a risky DELETE on a PROD connection gets a second look */
-.fh-look { margin: 0 10px 10px; padding: 9px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 9%, var(--surface)); display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--fg); }
-.fh-lt { display: flex; align-items: center; gap: 7px; font-weight: 500; }
+/* VS Code: a risky DELETE on PROD gets a second look */
+.fh-look { margin-top: 16px; padding: 11px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: var(--fg); }
+.fh-lt { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 .fh-btns { display: flex; align-items: center; gap: 6px; }
-.fh-btn { font: 500 11px 'Space Grotesk', sans-serif; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background .3s, color .3s, border-color .3s, transform .25s var(--spring); }
+.fh-btn { font: 500 11.5px 'Space Grotesk', sans-serif; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background .4s, color .4s, border-color .4s, transform .3s cubic-bezier(.22,1,.36,1); }
 .fh-scene[data-p="2"] .fh-cancel { background: var(--pc); border-color: var(--pc); color: #fff; transform: scale(.95); }
 .fh-done { margin-right: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--ok); }
 
 /* MCP: a question, a read-only query, a masked row, an answer */
-.fh-chat { display: flex; flex-direction: column; gap: 8px; }
-.fh-bub { max-width: 84%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.35; }
+.fh-chat { display: flex; flex-direction: column; gap: 9px; }
+.fh-bub { max-width: 84%; padding: 8px 13px; border-radius: 15px; font-size: 13px; line-height: 1.4; }
 .fh-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--pc); color: #fff; }
 .fh-ai { align-self: flex-start; border-bottom-left-radius: 4px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); box-shadow: var(--shadow-1); }
 .fh-call { display: flex; flex-direction: column; gap: 6px; }
-.fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
-.fh-well { padding: 7px 11px; border-radius: 10px; background: var(--well); border: 1px solid var(--line); color: var(--prose); }
+.fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+.fh-well { padding: 7px 12px; border-radius: 11px; background: var(--well); border: 1px solid var(--line); color: var(--prose); }
 .fh-res { align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; padding: 4px 9px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--fg) 22%, transparent); color: var(--muted); }
 .fh-res b { font-weight: 500; color: var(--pc); }
 
 /* Desktop: the UPDATE is previewed, then refused because the tab is in READ */
-.fh-prev { margin: 0 10px 8px; padding: 6px 10px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 5%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); }
+.fh-prev { margin-top: 14px; padding: 7px 11px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 5%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); }
 .fh-prev b { font-weight: 500; color: var(--fg); }
-.fh-deny { margin: 0 10px 10px; padding: 7px 10px; border-radius: 9px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--fg); background: color-mix(in srgb, var(--pc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); }
-.fh-deny .fh-chip { margin-left: 0; }
+.fh-deny { margin-top: 8px; padding: 8px 11px; border-radius: 10px; display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 500; color: var(--fg); background: color-mix(in srgb, var(--pc) 11%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 38%, transparent); }
 
-/* Themes: one query, shown in four real NexQL themes in turn */
-.fh-thm { display: flex; flex-direction: column; gap: 12px; }
-.fh-stack { display: grid; }
+/* Themes: one query, shown in four real NexQL themes in turn; the plate body takes the theme's colours */
+.fh-pb-th { padding: 0; }
+.fh-stack { display: grid; height: 100%; }
 .fh-stack > * { grid-area: 1 / 1; }
-.fh-tc { position: relative; padding: 30px 14px 12px; border-radius: 12px; border: 1px solid rgba(127,127,127,.24); box-shadow: var(--shadow-2); }
+.fh-tc { position: relative; padding: 46px 20px 18px; }
 .fh-scene.run .fh-tc:not(.on) { transform: none; }
-.fh-tname { position: absolute; top: 9px; left: 14px; font: 500 10.5px 'JetBrains Mono', monospace; opacity: .72; }
+.fh-tname { position: absolute; top: 16px; left: 20px; font: 500 11px 'JetBrains Mono', monospace; opacity: .7; }
 .fh-tk { color: var(--tk); } .fh-tf { color: var(--tf); } .fh-tnum { color: var(--tn); } .fh-tcm { color: var(--tc); font-style: italic; }
-.fh-tdots { display: flex; justify-content: center; gap: 6px; }
-.fh-tdots > span { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 20%, transparent); transition: width .5s var(--spring), background .4s; }
+.fh-tdots { position: absolute; right: 18px; bottom: 16px; z-index: 2; display: flex; gap: 6px; }
+.fh-tdots > span { width: 6px; height: 6px; border-radius: 3px; background: rgba(127,127,127,.45); transition: width .6s cubic-bezier(.22,1,.36,1), background .5s; }
 .fh-scene:not(.run) .fh-tdots > span:nth-child(1), .fh-scene[data-p="0"] .fh-tdots > span:nth-child(1), .fh-scene[data-p="1"] .fh-tdots > span:nth-child(2), .fh-scene[data-p="2"] .fh-tdots > span:nth-child(3), .fh-scene[data-p="3"] .fh-tdots > span:nth-child(4) { width: 18px; background: var(--pc); }
+
+/* CATALOGUE: an index, one hairline row per product */
+.fh-list { margin-top: 56px; border-top: 1px solid var(--line); }
+.fh-item { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1.05fr) minmax(0, 1.3fr) 48px; align-items: center; gap: 24px; padding: 34px 12px; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; transition: background .6s cubic-bezier(.22,1,.36,1), padding .8s cubic-bezier(.22,1,.36,1); }
+.fh-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--pc); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.22,1,.36,1); }
+.fh-item:hover, .fh-item:focus-visible { background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 7%, transparent), transparent 70%); padding-left: 22px; }
+.fh-item:hover::after, .fh-item:focus-visible::after { transform: scaleX(1); }
+.fh-item:active { background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 12%, transparent), transparent 70%); }
+.fh-list .fh-item:focus-visible { outline: none; }
+.fh-in { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); }
+.fh-iname { display: flex; flex-direction: column; gap: 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; transition: color .5s; }
+.fh-item:hover .fh-iname { color: var(--pc); }
+.fh-ikind { font: 500 11.5px 'JetBrains Mono', monospace; letter-spacing: 0; color: var(--faint); }
+.fh-iline { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+.fh-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .45s, color .45s, border-color .45s, transform .8s cubic-bezier(.22,1,.36,1); }
+.fh-item:hover .fh-go, .fh-item:focus-visible .fh-go { background: var(--pc); border-color: var(--pc); color: #fff; transform: translateX(4px); }
 
 /* PROMISES: a quiet list; one row open at a time, advancing on its own until you pick one */
 .fh-acc { margin-top: 56px; border-top: 1px solid var(--line); }
@@ -170,46 +189,55 @@ body{margin:0}
 .fh-fk { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); overflow-wrap: anywhere; }
 .fh-ft { font-size: 19px; font-weight: 500; color: var(--fg); }
 .fh-fd { font-size: 15px; line-height: 1.6; color: var(--muted); }
-@media (max-width: 640px) { .fh-sec { padding-top: 150px; } .fh-orbit { opacity: .5; } .fh-vis { height: 260px; } .fh-pbody { padding-left: 8px; } }
+@media (max-width: 760px) {
+  .fh-sec { padding-top: 150px; }
+  .fh-hero { padding-top: 96px; gap: 48px; }
+  .fh-deck { height: 352px; }
+  .fh-plate { height: 300px; transform: translate3d(0, calc(var(--k) * -18px), calc(var(--k) * -50px)) scale(calc(1 - var(--k) * .04)); }
+  .fh-ix { padding: 8px 4px 12px; font-size: 12.5px; }
+  .fh-ix::after { left: 4px; right: 4px; }
+  .fh-item { grid-template-columns: 36px minmax(0, 1fr) 44px; grid-template-areas: "n name go" ". line go"; row-gap: 8px; padding: 26px 4px; }
+  .fh-item .fh-in { grid-area: n; } .fh-item .fh-iname { grid-area: name; } .fh-item .fh-iline { grid-area: line; } .fh-item .fh-go { grid-area: go; }
+  .fh-pbody { padding-left: 8px; }
+}
 </style>
 </helmet>
 <div class="th {{rootCls}}" style="min-height: 100vh; overflow-x: clip">
 
 <dc-import name="Header" site="home" active="" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
 
-<!-- HERO: a slow orbit of the four products; it leans toward the pointer -->
+<!-- HERO: the product stack. The front plate plays its scene; when it ends, the stack moves on. -->
 <section class="fh-hero" onMouseMove="{{tilt}}" onMouseLeave="{{untilt}}">
-<div class="fh-orbit" aria-hidden="true">
-<div class="fh-ring" style="--i: 6%"></div><div class="fh-ring" style="--i: 19%"></div><div class="fh-ring" style="--i: 32%"></div>
-<sc-for list="{{planets}}" as="o" hint-placeholder-count="4"><div class="fh-arm" style="--i: {{o.i}}; --d: {{o.d}}; --o: {{o.o}}; --pc: {{o.pc}}"><span class="fh-pl"></span></div></sc-for>
-</div>
 <div class="fh-hcopy enter">
 <span class="fh-eye">NexQL · open-source PostgreSQL tools</span>
 <h1 class="fh-h1">Postgres tools that <span class="em">ask before they write.</span></h1>
-<p class="fh-lede">Four tools, one set of promises. Pick the one that fits where you already work.</p>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><a class="tb bp mag fh-cta" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" onPointerDown="{{press}}" href="#products" style="padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>Browse the tools</a><a class="tb bs fh-cta" onPointerDown="{{press}}" href="#principles" style="padding: 14px 22px; border-radius: 12px; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>Our promises</a></div>
-<span class="fh-cue" aria-hidden="true"><span></span></span>
+<p class="fh-lede">Four tools, one set of promises — for the editor, your AI apps, the desktop, and the colours you read SQL in.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="tb bp mag fh-cta" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" onPointerDown="{{press}}" href="#products" style="padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>Browse the catalogue</a><a class="tb bs fh-cta" onPointerDown="{{press}}" href="#principles" style="padding: 14px 22px; border-radius: 12px; font-size: 15px"><span class="fh-fx" aria-hidden="true"></span>Our promises</a></div>
+</div>
+<div class="fh-show enter" onMouseEnter="{{hold}}" onMouseLeave="{{unhold}}">
+<sc-for list="{{deck}}" as="d" hint-placeholder-count="4"><span class="fh-glow" aria-hidden="true" data-on="{{d.fronts}}" style="--pc: {{d.pc}}"></span></sc-for>
+<div class="fh-deck"><div class="fh-tilt">
+<sc-for list="{{deck}}" as="d" hint-placeholder-count="4">
+<a class="fh-plate" href="{{d.href}}" data-front="{{d.fronts}}" aria-hidden="{{d.behind}}" tabindex="{{d.tab}}" onClick="{{d.click}}" onMouseMove="{{lit}}" onPointerDown="{{press}}" style="--pc: {{d.pc}}; --k: {{d.k}}; z-index: {{d.z}}">
+<span class="fh-fx" aria-hidden="true"></span>
+<div class="fh-ph"><span class="fh-pdot"></span>{{d.name}}<span class="fh-pfile">{{d.file}}</span><sc-if value="{{d.chip}}"><span class="fh-chip"><span class="fh-live"></span>{{d.chip}}</span></sc-if></div>
+<sc-if value="{{d.isVsc}}"><div class="fh-pb"><div class="fh-scene" data-i="0" data-seq="w700 t0 t1 t2 w600 p1 w1500 p2 w2600 r"><div class="fh-code fh-src fh-stripe"><div class="fh-cl"><span class="fh-gn">1</span><span class="fh-tl"><span class="fh-sk">DELETE FROM</span> orders</span></div><div class="fh-cl"><span class="fh-gn">2</span><span class="fh-tl"><span class="fh-sk">WHERE</span> placed_at &lt; <span class="fh-sf">now</span>()</span></div><div class="fh-cl"><span class="fh-gn">3</span><span class="fh-tl">  - <span class="fh-sk">interval</span> <span class="fh-ss">'2 years'</span>;</span></div></div><div class="fh-look" data-show="1"><span class="fh-lt"><span style="color: var(--warn)">⚠</span>Second look: this deletes rows on PROD</span><span class="fh-btns"><span class="fh-done" data-show="2">✓ nothing ran</span><span class="fh-btn fh-cancel">Cancel</span><span class="fh-btn">Run anyway</span></span></div></div><span class="fh-pgo">Explore <span aria-hidden="true">→</span></span></div></sc-if>
+<sc-if value="{{d.isMcp}}"><div class="fh-pb"><div class="fh-scene fh-chat" data-i="1" data-seq="w400 p1 w900 p2 t0 t1 w600 p3 w1000 p4 w3000 r"><span class="fh-bub fh-me" data-show="1">Which orders shipped late?</span><div class="fh-call" data-show="2"><span class="fh-tool"><span class="fh-live"></span>run_select · read-only</span><div class="fh-code fh-well"><div><span class="fh-tl"><span class="fh-sk">SELECT</span> id, email <span class="fh-sk">FROM</span> orders</span></div><div><span class="fh-tl"><span class="fh-sk">WHERE</span> shipped_at &gt; due_at;</span></div></div></div><span class="fh-res" data-show="3">1042 · <b>&lt;redacted&gt;</b> · +2 days</span><span class="fh-bub fh-ai" data-show="4">12 orders shipped late. Emails stayed masked.</span></div><span class="fh-pgo">Explore <span aria-hidden="true">→</span></span></div></sc-if>
+<sc-if value="{{d.isDesk}}"><div class="fh-pb"><div class="fh-scene" data-i="2" data-seq="w700 t0 t1 t2 w600 p1 w1500 p2 w2800 r"><div class="fh-code fh-src"><div class="fh-cl"><span class="fh-gn">1</span><span class="fh-tl"><span class="fh-sk">UPDATE</span> orders</span></div><div class="fh-cl"><span class="fh-gn">2</span><span class="fh-tl"><span class="fh-sk">SET</span> status = <span class="fh-ss">'refunded'</span></span></div><div class="fh-cl"><span class="fh-gn">3</span><span class="fh-tl"><span class="fh-sk">WHERE</span> id = <span class="fh-sf">1042</span>;</span></div></div><div class="fh-prev" data-show="1">Preview · <b>1 row</b> · shipped → refunded</div><div class="fh-deny" data-show="2"><span class="fh-chip">READ</span>Not run: this tab is read-only</div></div><span class="fh-pgo">Explore <span aria-hidden="true">→</span></span></div></sc-if>
+<sc-if value="{{d.isThemes}}"><div class="fh-pb fh-pb-th"><div class="fh-scene" data-i="3" data-seq="w600 t0 t1 t2 w1600 p1 w1900 p2 w1900 p3 w2200 r"><div class="fh-stack"><sc-for list="{{thm}}" as="m" hint-placeholder-count="4"><div class="fh-tc fh-code" data-only="{{m.i}}" style="background: {{m.bg}}; color: {{m.fg}}; --tk: {{m.kw}}; --tf: {{m.fn}}; --tn: {{m.num}}; --tc: {{m.cm}}"><span class="fh-tname">{{m.name}}</span><div><span class="{{m.tl}}"><span class="fh-tcm">-- big orders</span></span></div><div><span class="{{m.tl}}"><span class="fh-tk">SELECT</span> id, <span class="fh-tf">count</span>(*)</span></div><div><span class="{{m.tl}}"><span class="fh-tk">FROM</span> orders <span class="fh-tk">WHERE</span> total &gt; <span class="fh-tnum">100</span>;</span></div></div></sc-for></div><div class="fh-tdots" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></div></sc-if>
+</a>
+</sc-for>
+</div></div>
+<div class="fh-idx" role="tablist" aria-label="Products in the stack"><sc-for list="{{deck}}" as="d" hint-placeholder-count="4"><button class="fh-ix" role="tab" aria-selected="{{d.front}}" onClick="{{d.go}}" onPointerDown="{{press}}" style="--pc: {{d.pc}}"><span class="fh-fx" aria-hidden="true"></span><span class="fh-ixn">{{d.n}}</span>{{d.short}}</button></sc-for></div>
 </div>
 </section>
 
-<!-- CATALOG -->
-<section id="products" class="fh-sec" style="padding-top: 120px">
-<div class="fh-head sr"><span class="fh-eye">The catalog</span><h2 class="fh-h2">Four tools. <span class="em">Pick where you work.</span></h2></div>
-<div class="fh-cat">
+<!-- CATALOGUE -->
+<section id="products" class="fh-sec" style="padding-top: 140px">
+<div class="fh-head sr"><span class="fh-eye">The catalogue</span><h2 class="fh-h2">Four tools. <span class="em">Pick where you work.</span></h2></div>
+<div class="fh-list sr">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
-<a class="fh-tile sr" href="{{p.href}}" onMouseMove="{{lit}}" onPointerDown="{{press}}" style="--pc: {{p.pc}}">
-<span class="fh-fx" aria-hidden="true"></span>
-<div class="fh-vis" aria-hidden="true">
-<sc-if value="{{p.isVsc}}"><div class="fh-glyph fh-ed fh-scene" data-seq="w600 t0 t1 t2 w500 p1 w1400 p2 w2400 f w600 r"><div class="fh-bar"><span class="fh-d3"></span><span class="fh-d3"></span><span class="fh-d3"></span><span style="margin-left: 6px">cleanup.sql</span><span class="fh-chip">PROD</span></div><div class="fh-code fh-src fh-stripe"><div class="fh-cl"><span class="fh-gn">1</span><span class="fh-tl"><span class="fh-sk">DELETE FROM</span> orders</span></div><div class="fh-cl"><span class="fh-gn">2</span><span class="fh-tl"><span class="fh-sk">WHERE</span> placed_at &lt; <span class="fh-sf">now</span>()</span></div><div class="fh-cl"><span class="fh-gn">3</span><span class="fh-tl">  - <span class="fh-sk">interval</span> <span class="fh-ss">'2 years'</span>;</span></div></div><div class="fh-look" data-show="1"><span class="fh-lt"><span style="color: var(--warn)">⚠</span>Second look: this deletes rows on PROD</span><span class="fh-btns"><span class="fh-done" data-show="2">✓ nothing ran</span><span class="fh-btn fh-cancel">Cancel</span><span class="fh-btn">Run anyway</span></span></div></div></sc-if>
-<sc-if value="{{p.isMcp}}"><div class="fh-glyph fh-chat fh-scene" data-seq="w300 p1 w800 p2 t0 t1 w500 p3 w900 p4 w2800 f w600 r"><span class="fh-bub fh-me" data-show="1">Which orders shipped late?</span><div class="fh-call" data-show="2"><span class="fh-tool"><span class="fh-live"></span>run_select · read-only</span><div class="fh-code fh-well"><div><span class="fh-tl"><span class="fh-sk">SELECT</span> id, email <span class="fh-sk">FROM</span> orders</span></div><div><span class="fh-tl"><span class="fh-sk">WHERE</span> shipped_at &gt; due_at;</span></div></div></div><span class="fh-res" data-show="3">1042 · <b>&lt;redacted&gt;</b> · +2 days</span><span class="fh-bub fh-ai" data-show="4">12 orders shipped late. Emails stayed masked.</span></div></sc-if>
-<sc-if value="{{p.isDesk}}"><div class="fh-glyph fh-ed fh-scene" data-seq="w600 t0 t1 t2 w500 p1 w1300 p2 w2600 f w600 r"><div class="fh-bar"><span class="fh-d3"></span><span class="fh-d3"></span><span class="fh-d3"></span><span style="margin-left: 6px">prod-replica</span><span class="fh-chip"><span class="fh-live"></span>READ</span></div><div class="fh-code fh-src"><div class="fh-cl"><span class="fh-gn">1</span><span class="fh-tl"><span class="fh-sk">UPDATE</span> orders</span></div><div class="fh-cl"><span class="fh-gn">2</span><span class="fh-tl"><span class="fh-sk">SET</span> status = <span class="fh-ss">'refunded'</span></span></div><div class="fh-cl"><span class="fh-gn">3</span><span class="fh-tl"><span class="fh-sk">WHERE</span> id = <span class="fh-sf">1042</span>;</span></div></div><div class="fh-prev" data-show="1">Preview · <b>1 row</b> · shipped → refunded</div><div class="fh-deny" data-show="2"><span class="fh-chip">READ</span>Not run: this tab is read-only</div></div></sc-if>
-<sc-if value="{{p.isThemes}}"><div class="fh-glyph fh-thm fh-scene" data-seq="w500 t0 t1 t2 w1500 p1 w1700 p2 w1700 p3 w1900 f w600 r"><div class="fh-stack"><sc-for list="{{thm}}" as="m" hint-placeholder-count="4"><div class="fh-tc fh-code" data-only="{{m.i}}" style="background: {{m.bg}}; color: {{m.fg}}; --tk: {{m.kw}}; --tf: {{m.fn}}; --tn: {{m.num}}; --tc: {{m.cm}}"><span class="fh-tname">{{m.name}}</span><div><span class="{{m.tl}}"><span class="fh-tcm">-- big orders</span></span></div><div><span class="{{m.tl}}"><span class="fh-tk">SELECT</span> id, <span class="fh-tf">count</span>(*)</span></div><div><span class="{{m.tl}}"><span class="fh-tk">FROM</span> orders <span class="fh-tk">WHERE</span> total &gt; <span class="fh-tnum">100</span>;</span></div></div></sc-for></div><div class="fh-tdots" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div></sc-if>
-</div>
-<div class="fh-meta">
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span class="fh-name">{{p.name}}</span><span class="fh-line">{{p.line}}</span><span class="fh-tag">{{p.tag}}</span></div>
-<span class="fh-go" aria-hidden="true">→</span>
-</div>
-</a>
+<a class="fh-item" href="{{p.href}}" onPointerDown="{{press}}" style="--pc: {{p.pc}}"><span class="fh-fx" aria-hidden="true"></span><span class="fh-in">{{p.n}}</span><span class="fh-iname">{{p.name}}<span class="fh-ikind">{{p.tag}}</span></span><span class="fh-iline">{{p.line}}</span><span class="fh-go" aria-hidden="true">→</span></a>
 </sc-for>
 </div>
 </section>
@@ -254,78 +282,91 @@ body{margin:0}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["system","dark","light"],"default":"system","section":"Brand"},"motion":{"editor":"boolean","default":true,"section":"Brand"},"$preview":{"width":1440,"height":4200}}'>
-// Plays a product scene: "t<i>" types line i, "w<ms>" waits, "p<n>" shows phase n, "f" fades out, "r" starts over.
-// Pauses while off screen or in a background tab; runs faster while the pointer is on its tile.
-function playScene(el) {
+// Plays a product scene: "t<i>" types line i, "w<ms>" waits, "p<n>" shows phase n, "r" ends the cycle.
+// At the end of a cycle onEnd() may move the stack on; otherwise the scene fades and plays again.
+// stop() leaves the finished frame (the same one shown with reduced motion or with no script at all).
+function playScene(el, onEnd) {
   const seq = (el.getAttribute('data-seq') || '').trim().split(/\s+/);
   const lines = Array.from(el.querySelectorAll('.fh-tl')), lens = lines.map(l => l.textContent.length);
-  const parts = Array.from(el.querySelectorAll('[data-show],[data-only]')), tile = el.closest('.fh-tile');
-  let i = 0, wait = 0, li = -1, ch = 0, seen = !('IntersectionObserver' in window);
+  const parts = Array.from(el.querySelectorAll('[data-show],[data-only]'));
+  let i = 0, wait = 0, li = -1, ch = 0, again = false, timer = 0, seen = !('IntersectionObserver' in window);
   const io = seen ? null : new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; });
   if (io) io.observe(el);
-  const phase = (n) => { el.setAttribute('data-p', n); parts.forEach(x => { const sh = x.getAttribute('data-show'), on = sh != null ? +sh <= n : +x.getAttribute('data-only') === n; x.classList.toggle('on', on); }); };
-  const reset = () => { lines.forEach(l => { l.style.setProperty('--n', '0'); l.classList.remove('cur'); }); phase(0); el.classList.remove('out'); i = 0; li = -1; };
-  el.classList.add('run'); reset();
-  const STEP = 45, timer = setInterval(() => {
+  const phase = (n) => { el.setAttribute('data-p', n); parts.forEach(x => { const sh = x.getAttribute('data-show'); x.classList.toggle('on', sh != null ? +sh <= n : +x.getAttribute('data-only') === n); }); };
+  const reset = () => { lines.forEach(l => { l.style.setProperty('--n', '0'); l.classList.remove('fh-cur'); }); phase(0); el.classList.remove('out'); i = 0; li = -1; wait = 0; again = false; };
+  const tick = () => {
     if (!seen || document.hidden) return;
-    const fast = tile && tile.matches(':hover') ? 2.5 : 1;
-    if (li >= 0) {
-      ch = Math.min(lens[li], ch + fast);
-      lines[li].style.setProperty('--n', String(Math.floor(ch)));
-      if (ch >= lens[li]) { lines[li].classList.remove('cur'); li = -1; }
-      return;
-    }
-    if (wait > 0) { wait -= STEP * fast; return; }
+    if (li >= 0) { ch = Math.min(lens[li], ch + 1); lines[li].style.setProperty('--n', String(ch)); if (ch >= lens[li]) { lines[li].classList.remove('fh-cur'); li = -1; } return; }
+    if (wait > 0) { wait -= 45; return; }
+    if (again) { reset(); return; }
     const op = seq[i++] || 'r', v = +op.slice(1);
-    if (op[0] === 't' && lines[v]) { li = v; ch = 0; lines[v].classList.add('cur'); }
+    if (op[0] === 't' && lines[v]) { li = v; ch = 0; lines[v].classList.add('fh-cur'); }
     else if (op[0] === 'w') wait = v;
     else if (op[0] === 'p') phase(v);
-    else if (op[0] === 'f') el.classList.add('out');
-    else reset();
-  }, STEP);
-  return () => { clearInterval(timer); if (io) io.disconnect(); };
+    else if (!(onEnd && onEnd())) { el.classList.add('out'); wait = 550; again = true; }
+  };
+  return {
+    start() { clearInterval(timer); el.classList.add('run'); reset(); timer = setInterval(tick, 45); },
+    stop() { clearInterval(timer); timer = 0; el.classList.remove('run', 'out'); el.removeAttribute('data-p'); parts.forEach(x => x.classList.remove('on')); lines.forEach(l => l.classList.remove('fh-cur')); },
+    end() { this.stop(); if (io) io.disconnect(); }
+  };
 }
 
 class Component extends DCLogic {
   brand() { return {}; }
   constructor(p) {
     super(p);
-    this.state = { pr: 0, auto: true };
+    this.state = { pr: 0, auto: true, front: 0, deckAuto: true };
     // a ripple from the pointer on every press; skipped when motion is off
     this.press = (e) => {
       const el = e.currentTarget, fx = el && el.querySelector('.fh-fx');
-      if (!fx || !fx.animate || this.props.motion === false) return;
-      try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (err) { /* no media queries */ }
+      if (!fx || !fx.animate || this.calm) return;
       const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
       s.className = 'fh-rip';
       s.style.cssText = 'left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px;width:' + d + 'px;height:' + d + 'px';
       fx.appendChild(s);
-      s.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => s.remove();
+      s.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: 'scale(1)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => s.remove();
     };
-    // the hero orbit leans a little toward the pointer
+    // the stack turns a few degrees toward the pointer
     this.tilt = (e) => {
-      const el = e.currentTarget, o = el.querySelector('.fh-orbit'), r = el.getBoundingClientRect();
-      if (!o) return;
-      o.style.setProperty('--px', ((e.clientX - r.left - r.width / 2) * -0.04).toFixed(1) + 'px');
-      o.style.setProperty('--py', ((e.clientY - r.top - r.height / 2) * -0.04).toFixed(1) + 'px');
+      const el = e.currentTarget, t = el.querySelector('.fh-tilt'), r = el.getBoundingClientRect();
+      if (!t || this.calm) return;
+      t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 7 + 'deg');
+      t.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 5 + 'deg');
     };
-    this.untilt = (e) => { const o = e.currentTarget.querySelector('.fh-orbit'); if (o) { o.style.setProperty('--px', '0px'); o.style.setProperty('--py', '0px'); } };
+    this.untilt = (e) => { const t = e.currentTarget.querySelector('.fh-tilt'); if (t) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); } };
+    // while the pointer rests on the stack, the front plate keeps playing instead of moving on
+    this.hold = () => { this.held = true; };
+    this.unhold = () => { this.held = false; };
   }
   componentDidMount() {
     this.iv = setInterval(() => { if (this.state.auto && !document.hidden) this.setState({ pr: (this.state.pr + 1) % 4 }); }, 7000);
     let calm = this.props.motion === false;
     try { calm = calm || window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { /* no media queries */ }
-    this.stops = calm || !this.base ? [] : Array.from(this.base.querySelectorAll('.fh-scene')).map(playScene);
+    this.calm = calm;
+    if (calm || !this.base) return;
+    this.players = [];
+    this.base.querySelectorAll('.fh-scene').forEach(el => {
+      this.players[+el.getAttribute('data-i')] = playScene(el, () => {
+        if (this.held || !this.state.deckAuto) return false;
+        this.setState({ front: (this.state.front + 1) % 4 });
+        return true;
+      });
+    });
+    this.playFront();
   }
-  componentWillUnmount() { clearInterval(this.iv); (this.stops || []).forEach(f => f()); }
+  componentDidUpdate(pp, ps) { if (ps && ps.front !== this.state.front) this.playFront(); }
+  playFront() { (this.players || []).forEach((pl, i) => { if (!pl) return; if (i === this.state.front) pl.start(); else pl.stop(); }); }
+  componentWillUnmount() { clearInterval(this.iv); (this.players || []).forEach(pl => pl && pl.end()); }
   renderVals() {
     const B = this.brand(), s = this.state;
     const PC = { vsc: '#c2569a', mcp: '#5b78e6', desk: '#1f9bb3', themes: '#b84a2a' };
+    // key, name, short name, file/where, chip, one-line, kind · version · licence, page
     const P = [
-      ['vsc', 'NexQL for VS Code', 'Postgres in the editor you already use.', 'VS Code extension · v2.4.0 · MIT core', 'Main.dc.html'],
-      ['mcp', 'NexQL MCP', 'Your AI apps can read your database. Writes stay off until you turn them on.', 'MCP server · v0.6.0 · GPL-3.0-only', 'McpHome.dc.html'],
-      ['desk', 'NexQL Desktop', 'A fast, native Postgres workbench that opens in READ.', 'Native app · public beta · v0.1', 'DeskHome.dc.html'],
-      ['themes', 'NexQL Themes', 'Colour themes made for reading SQL, day and night.', 'VS Code themes · 39 themes · MIT', 'ThemesHome.dc.html']];
+      ['vsc', 'NexQL for VS Code', 'VS Code', 'cleanup.sql', 'PROD', 'Postgres in the editor you already use, with a second look before risky SQL runs.', 'VS Code extension · v2.4.0 · MIT core', 'Main.dc.html'],
+      ['mcp', 'NexQL MCP', 'MCP', 'Claude → nexql-mcp', '', 'Your AI apps can read your database. Writes stay off until you turn them on.', 'MCP server · v0.6.0 · GPL-3.0-only', 'McpHome.dc.html'],
+      ['desk', 'NexQL Desktop', 'Desktop', 'prod-replica', 'READ', 'A fast, native Postgres workbench that opens every connection in READ.', 'Native app · public beta · v0.1', 'DeskHome.dc.html'],
+      ['themes', 'NexQL Themes', 'Themes', '39 themes', '', 'Colour themes made for reading SQL, in matched day and night pairs.', 'VS Code themes · 39 themes · MIT', 'ThemesHome.dc.html']];
     const PR = [
       ['Writing is a deliberate step', 'Reading a database should never be the risky part. Where a NexQL tool can change data, it makes that a choice you make on purpose.',
         [['vsc', 'NexQL for VS Code', 'Read-only mode blocks writes on any connection, and the bundled MCP server is read-only until you say otherwise.'], ['mcp', 'NexQL MCP', 'Every connection runs read-only; changing data is a switch you turn on, and superuser logins stay read-only.'], ['desk', 'NexQL Desktop', 'Every connection opens in READ — checked in the app and by a read-only transaction on the server. A profile’s ceiling can keep it there.']]],
@@ -338,9 +379,12 @@ class Component extends DCLogic {
     // real token colours from four NexQL themes (themes/*.json): name, background, foreground, keyword, function, number, comment
     const TH = [['Mute Dark', '#0B0E14', '#E6EDF3', '#7688B8', '#C4A4B8', '#7EE8A8', '#586674'], ['Postgres Homage Dark', '#121C28', '#EDE8DF', '#8CB4D9', '#6BB3E8', '#D9A032', '#5A6F82'],
       ['Paper White', '#FFFFFF', '#111111', '#0033CC', '#990066', '#006600', '#777777'], ['Sage Day', '#F0F3EC', '#262A26', '#5E6B58', '#0F766E', '#A16207', '#9AA293']];
-    return { ...B, press: this.press, tilt: this.tilt, untilt: this.untilt,
-      planets: [['vsc', '6%', '64s', '-6s'], ['mcp', '19%', '48s', '-30s'], ['desk', '32%', '36s', '-14s'], ['themes', '19%', '48s', '-6s']].map(o => ({ pc: PC[o[0]], i: o[1], d: o[2], o: o[3] })),
-      products: P.map(p => ({ pc: PC[p[0]], isVsc: p[0] === 'vsc', isMcp: p[0] === 'mcp', isDesk: p[0] === 'desk', isThemes: p[0] === 'themes', name: p[1], line: p[2], tag: p[3], href: p[4] })),
+    const pick = (i) => (e) => { if (e && e.preventDefault && i !== s.front) e.preventDefault(); if (i !== s.front) this.setState({ front: i, deckAuto: false }); };
+    return { ...B, press: this.press, tilt: this.tilt, untilt: this.untilt, hold: this.hold, unhold: this.unhold,
+      deck: P.map((p, i) => { const k = (i - s.front + 4) % 4, front = k === 0; return { pc: PC[p[0]], name: p[1], short: p[2], file: p[3], chip: p[4], href: p[7], n: '0' + (i + 1),
+        isVsc: p[0] === 'vsc', isMcp: p[0] === 'mcp', isDesk: p[0] === 'desk', isThemes: p[0] === 'themes',
+        k, z: 10 - k, front, fronts: front ? 'true' : 'false', behind: front ? 'false' : 'true', tab: front ? '0' : '-1', click: pick(i), go: () => this.setState({ front: i, deckAuto: false }) }; }),
+      products: P.map((p, i) => ({ pc: PC[p[0]], n: '0' + (i + 1), name: p[1], line: p[5], tag: p[6], href: p[7] })),
       thm: TH.map((t, i) => ({ i, name: 'NexQL ' + t[0], bg: t[1], fg: t[2], kw: t[3], fn: t[4], num: t[5], cm: t[6], tl: i === 0 ? 'fh-tl' : '' })),
       pr: PR.map((x, i) => { const on = i === s.pr; return { n: '0' + (i + 1), t: x[0], why: x[1], on, open: on ? 'true' : 'false', id: 'fh-pr-' + i, bid: 'fh-prb-' + i,
         go: () => this.setState({ pr: i, auto: false }), keep: x[2].map(h => ({ pc: PC[h[0]] })), how: x[2].map(h => ({ pc: PC[h[0]], p: h[1], t: h[2] })),

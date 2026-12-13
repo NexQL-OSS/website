@@ -6,112 +6,131 @@
 :where(.th) .nsa{transition:transform .5s var(--spring)}:where(.th) .lit:hover .nsa{transform:translateX(5px)}
 
 /* FamilyHome */
-/* Family home: a calm product catalog. Plain NexQL brand; each product wears its own site's accent (--pc).
-   Every loop below has a sensible still frame, so .still and reduced motion simply stop it. */
+/* Family home: a quiet showroom. The hero is the product stack: four plates, one in front playing its
+   scene, the rest resting behind; the stack moves on when a scene ends. Below it, the catalogue as an index.
+   Every loop has a finished still frame, so .still and reduced motion simply stop it. */
 :where(.th) .fh-sec { max-width: 1120px; margin: 0 auto; padding: 200px 28px 0; }
 :where(.th) .fh-eye { font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
 :where(.th) .fh-h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; }
 :where(.th) .fh-head { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
 
 /* press feedback: a ripple from the pointer, drawn in .fh-fx */
-:where(.th) .fh-fx { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 3; }
-:where(.th) .fh-rip { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--pc, var(--accent)) 30%, transparent); pointer-events: none; }
+:where(.th) .fh-fx { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 6; }
+:where(.th) .fh-rip { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--pc, var(--accent)) 26%, transparent); pointer-events: none; }
+:where(.th) .fh-cta { position: relative; overflow: hidden; }
 
 /* HERO */
-:where(.th) .fh-hero { position: relative; isolation: isolate; max-width: 1120px; margin: 0 auto; padding: 120px 28px 40px; min-height: min(80vh, 760px); box-sizing: border-box; display: grid; place-items: center; text-align: center; }
-:where(.th) .fh-orbit { position: absolute; left: 50%; top: 50%; width: min(760px, 118vw); aspect-ratio: 1; z-index: -1; pointer-events: none; translate: calc(-50% + var(--px, 0px)) calc(-50% + var(--py, 0px)); transition: translate 1.4s var(--ease); -webkit-mask-image: radial-gradient(circle, transparent 12%, #000 34%, #000 58%, transparent 71%); mask-image: radial-gradient(circle, transparent 12%, #000 34%, #000 58%, transparent 71%); }
-:where(.th) .fh-ring { position: absolute; inset: var(--i); border-radius: 50%; border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent); }
-:where(.th) .fh-arm { position: absolute; inset: var(--i); border-radius: 50%; animation: fhspin var(--d) linear infinite; animation-delay: var(--o); }
-:where(.th) .fh-pl { position: absolute; top: -6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 0 7px color-mix(in srgb, var(--pc) 13%, transparent), 0 0 26px color-mix(in srgb, var(--pc) 55%, transparent); }
-@keyframes fhspin { to { transform: rotate(1turn); } }
-:where(.th) .fh-hcopy { display: flex; flex-direction: column; align-items: center; gap: 26px; max-width: 860px; }
-:where(.th) .fh-h1 { margin: 0; font-size: clamp(42px, 6.6vw, 84px); line-height: 1; font-weight: 500; letter-spacing: -0.035em; }
-:where(.th) .fh-lede { margin: 0; max-width: 520px; font-size: 19px; line-height: 1.6; color: var(--muted); }
-:where(.th) .fh-cta { position: relative; overflow: hidden; }
-:where(.th) .fh-cue { margin-top: 22px; width: 22px; height: 36px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--fg) 22%, transparent); display: grid; justify-items: center; padding-top: 7px; box-sizing: border-box; }
-:where(.th) .fh-cue > span { width: 3px; height: 7px; border-radius: 2px; background: var(--muted); animation: fhcue 2.4s var(--ease) infinite; }
-@keyframes fhcue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+:where(.th) .fh-hero { position: relative; max-width: 1180px; margin: 0 auto; padding: 120px 28px 40px; min-height: min(88vh, 820px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px; align-items: center; }
+:where(.th) .fh-hcopy { display: flex; flex-direction: column; gap: 28px; }
+:where(.th) .fh-h1 { margin: 0; font-size: clamp(42px, 5.8vw, 78px); line-height: 1.02; font-weight: 500; letter-spacing: -0.038em; }
+:where(.th) .fh-lede { margin: 0; max-width: 460px; font-size: 18.5px; line-height: 1.65; color: var(--muted); }
 
-/* CATALOG */
-:where(.th) .fh-cat { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; }
-:where(.th) .fh-tile { position: relative; isolation: isolate; display: flex; flex-direction: column; border-radius: 26px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-1); color: var(--fg); text-decoration: none; overflow: hidden; transition: transform .6s var(--spring), box-shadow .45s var(--ease), border-color .45s var(--ease); }
-:where(.th) .fh-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .4s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--pc) 14%, transparent), transparent 65%); }
-:where(.th) .fh-tile:hover { transform: translateY(-6px); box-shadow: var(--shadow-3); border-color: color-mix(in srgb, var(--pc) 42%, var(--line)); }
-:where(.th) .fh-tile:hover::after { opacity: 1; }
-:where(.th) .fh-tile:active { transform: translateY(-2px) scale(.99); transition-duration: .18s; }
-:where(.th) .fh-cat .fh-tile:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 26px; }
-:where(.th) .fh-vis { position: relative; height: 268px; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pc) 13%, transparent), transparent 72%), color-mix(in srgb, var(--pc) 3%, var(--surface)); }
-:where(.th) .fh-glyph { width: min(340px, 86%); transition: transform .8s var(--spring); }
-:where(.th) .fh-tile:hover .fh-glyph, :where(.th) .fh-tile:focus-visible .fh-glyph { transform: translateY(-3px) scale(1.045); }
-:where(.th) .fh-meta { display: flex; align-items: center; gap: 18px; padding: 22px 24px 24px; }
-:where(.th) .fh-name { font-size: 21px; font-weight: 500; letter-spacing: -0.015em; }
-:where(.th) .fh-line { font-size: 15px; line-height: 1.5; color: var(--muted); }
-:where(.th) .fh-tag { font: 500 11.5px 'JetBrains Mono', monospace; color: var(--faint); }
-:where(.th) .fh-go { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .35s, color .35s, border-color .35s, transform .55s var(--spring); }
-:where(.th) .fh-tile:hover .fh-go, :where(.th) .fh-tile:focus-visible .fh-go { background: var(--pc); border-color: var(--pc); color: #fff; transform: translateX(4px); }
+/* the stack */
+:where(.th) .fh-show { position: relative; display: flex; flex-direction: column; gap: 30px; }
+:where(.th) .fh-glow { position: absolute; left: 50%; top: 46%; width: 130%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; z-index: -1; opacity: 0; background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) 22%, transparent), transparent); transition: opacity 1.8s cubic-bezier(.22,1,.36,1); }
+:where(.th) .fh-glow[data-on="true"] { opacity: 1; }
+:where(.th) .fh-deck { position: relative; height: 376px; perspective: 1800px; }
+:where(.th) .fh-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 1.8s cubic-bezier(.22,1,.36,1); }
+:where(.th) .fh-plate { position: absolute; left: 0; right: 0; bottom: 0; height: 314px; display: flex; flex-direction: column; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; overflow: hidden; isolation: isolate;
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent) inset, 0 30px 70px -30px rgba(0,0,0,.45), 0 10px 24px -12px rgba(0,0,0,.25);
+  transform: translate3d(0, calc(var(--k) * -24px), calc(var(--k) * -60px)) scale(calc(1 - var(--k) * .045));
+  transition: transform 1.4s cubic-bezier(.22,1,.36,1), box-shadow .6s ease, border-color .6s ease; }
+:where(.th) .fh-plate::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--bg); opacity: calc(var(--k) * .2); pointer-events: none; z-index: 5; transition: opacity 1.2s cubic-bezier(.22,1,.36,1); }
+:where(.th) .fh-plate::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; opacity: 0; transition: opacity .5s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--pc) 10%, transparent), transparent 65%); }
+:where(.th) .fh-plate[data-front="true"] { border-color: color-mix(in srgb, var(--pc) 30%, var(--line)); }
+:where(.th) .fh-plate[data-front="true"]:hover { transform: translate3d(0, -6px, 0); border-color: color-mix(in srgb, var(--pc) 50%, var(--line)); }
+:where(.th) .fh-plate[data-front="true"]:hover::after { opacity: 1; }
+:where(.th) .fh-plate[data-front="true"]:active { transform: translate3d(0, -2px, 0) scale(.992); transition-duration: .2s; }
+:where(.th) .fh-plate[data-front="false"] { cursor: pointer; }
+:where(.th) .fh-plate[data-front="false"]:hover::before { opacity: calc(var(--k) * .12); }
+:where(.th) .fh-deck .fh-plate:focus-visible { outline: 2px solid var(--pc); outline-offset: 4px; border-radius: 22px; }
+:where(.th) .fh-ph { flex: none; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 500; }
+:where(.th) .fh-pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 70%, transparent); }
+:where(.th) .fh-pfile { margin-left: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
+:where(.th) .fh-pb { position: relative; flex: 1; min-height: 0; padding: 18px; }
+:where(.th) .fh-pgo { position: absolute; right: 16px; bottom: 14px; z-index: 3; font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1), color .3s; }
+:where(.th) .fh-plate[data-front="true"]:hover .fh-pgo, :where(.th) .fh-plate[data-front="true"]:focus-visible .fh-pgo { opacity: 1; transform: none; color: var(--fg); }
 
-/* product scenes: real SQL typed out, then what the product does with it. playScene() drives them;
-   without it (no script, reduced motion, motion off) every scene shows its finished frame. */
-:where(.th) .fh-scene { transition: opacity .45s var(--ease); }
+/* the stack's index: four names; the front one is underlined */
+:where(.th) .fh-idx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+:where(.th) .fh-ix { position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 8px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--faint); font: 500 13.5px 'Space Grotesk', sans-serif; text-align: left; transition: color .4s, background .4s; }
+:where(.th) .fh-ix:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 4%, transparent); }
+:where(.th) .fh-ix[aria-selected="true"] { color: var(--fg); }
+:where(.th) .fh-ixn { font: 500 10.5px 'JetBrains Mono', monospace; color: var(--faint); }
+:where(.th) .fh-ix::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; border-radius: 1px; background: var(--pc); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.22,1,.36,1); }
+:where(.th) .fh-ix[aria-selected="true"]::after { transform: scaleX(1); }
+
+/* product scenes: real SQL typed out, then what the product does with it (playScene drives them) */
+:where(.th) .fh-scene { height: 100%; transition: opacity .5s ease; }
 :where(.th) .fh-scene.out { opacity: 0; }
-:where(.th) .fh-code { font: 500 11.5px/1.75 'JetBrains Mono', monospace; }
+:where(.th) .fh-code { font: 500 12px/1.8 'JetBrains Mono', monospace; }
 :where(.th) .fh-tl { display: inline-block; vertical-align: top; white-space: pre; overflow: hidden; border-right: 2px solid transparent; }
 :where(.th) .fh-scene.run .fh-tl { max-width: calc(var(--n, 0) * 1ch); }
-:where(.th) .fh-tl.cur { border-right-color: var(--pc); animation: fhcar 1s steps(1) infinite; }
+:where(.th) .fh-tl.fh-cur { border-right-color: var(--pc); animation: fhcar 1s steps(1) infinite; }
 @keyframes fhcar { 50% { border-right-color: transparent; } }
-:where(.th) .fh-scene [data-show], :where(.th) .fh-scene [data-only] { transition: opacity .45s var(--ease), transform .6s var(--spring); }
-:where(.th) .fh-scene.run [data-show]:not(.on), :where(.th) .fh-scene.run [data-only]:not(.on) { opacity: 0; transform: translateY(6px); }
+:where(.th) .fh-scene [data-show], :where(.th) .fh-scene [data-only] { transition: opacity .6s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+:where(.th) .fh-scene.run [data-show]:not(.on), :where(.th) .fh-scene.run [data-only]:not(.on) { opacity: 0; transform: translateY(8px); }
 :where(.th) .fh-scene:not(.run) [data-only]:not([data-only="0"]) { opacity: 0; }
 :where(.th) .fh-sk { color: var(--kw); } :where(.th) .fh-ss { color: var(--str); } :where(.th) .fh-sf { color: var(--ok); }
-
-/* editor frame (VS Code, Desktop) */
-:where(.th) .fh-ed { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); overflow: hidden; }
-:where(.th) .fh-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); font: 500 11px 'JetBrains Mono', monospace; color: var(--faint); }
-:where(.th) .fh-d3 { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 15%, transparent); }
-:where(.th) .fh-chip { margin-left: auto; font: 600 10px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 5px; color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); display: flex; align-items: center; gap: 5px; }
-:where(.th) .fh-src { padding: 10px 12px 10px 0; color: var(--prose); }
-:where(.th) .fh-stripe { border-left: 3px solid var(--pc); }
-:where(.th) .fh-cl { display: flex; }
-:where(.th) .fh-gn { flex: none; width: 28px; padding-right: 10px; box-sizing: border-box; text-align: right; color: var(--faint); user-select: none; }
-:where(.th) .fh-live { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); animation: fhping 2.4s var(--ease) infinite; }
+:where(.th) .fh-chip { font: 600 10px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 5px; color: var(--pc); background: color-mix(in srgb, var(--pc) 15%, transparent); display: inline-flex; align-items: center; gap: 5px; }
+:where(.th) .fh-live { width: 6px; height: 6px; border-radius: 50%; background: var(--pc); animation: fhping 2.4s ease infinite; }
 @keyframes fhping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pc) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+:where(.th) .fh-src { color: var(--prose); }
+:where(.th) .fh-stripe { border-left: 3px solid var(--pc); margin-left: -18px; padding-left: 15px; }
+:where(.th) .fh-cl { display: flex; }
+:where(.th) .fh-gn { flex: none; width: 26px; padding-right: 10px; box-sizing: border-box; text-align: right; color: var(--faint); user-select: none; }
 
-/* VS Code: a risky DELETE on a PROD connection gets a second look */
-:where(.th) .fh-look { margin: 0 10px 10px; padding: 9px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 9%, var(--surface)); display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--fg); }
-:where(.th) .fh-lt { display: flex; align-items: center; gap: 7px; font-weight: 500; }
+/* VS Code: a risky DELETE on PROD gets a second look */
+:where(.th) .fh-look { margin-top: 16px; padding: 11px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: var(--fg); }
+:where(.th) .fh-lt { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 :where(.th) .fh-btns { display: flex; align-items: center; gap: 6px; }
-:where(.th) .fh-btn { font: 500 11px 'Space Grotesk', sans-serif; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background .3s, color .3s, border-color .3s, transform .25s var(--spring); }
+:where(.th) .fh-btn { font: 500 11.5px 'Space Grotesk', sans-serif; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); transition: background .4s, color .4s, border-color .4s, transform .3s cubic-bezier(.22,1,.36,1); }
 :where(.th) .fh-scene[data-p="2"] .fh-cancel { background: var(--pc); border-color: var(--pc); color: #fff; transform: scale(.95); }
 :where(.th) .fh-done { margin-right: auto; font: 500 11px 'JetBrains Mono', monospace; color: var(--ok); }
 
 /* MCP: a question, a read-only query, a masked row, an answer */
-:where(.th) .fh-chat { display: flex; flex-direction: column; gap: 8px; }
-:where(.th) .fh-bub { max-width: 84%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.35; }
+:where(.th) .fh-chat { display: flex; flex-direction: column; gap: 9px; }
+:where(.th) .fh-bub { max-width: 84%; padding: 8px 13px; border-radius: 15px; font-size: 13px; line-height: 1.4; }
 :where(.th) .fh-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--pc); color: #fff; }
 :where(.th) .fh-ai { align-self: flex-start; border-bottom-left-radius: 4px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); box-shadow: var(--shadow-1); }
 :where(.th) .fh-call { display: flex; flex-direction: column; gap: 6px; }
-:where(.th) .fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
-:where(.th) .fh-well { padding: 7px 11px; border-radius: 10px; background: var(--well); border: 1px solid var(--line); color: var(--prose); }
+:where(.th) .fh-tool { align-self: flex-start; display: flex; align-items: center; gap: 6px; font: 500 10.5px 'JetBrains Mono', monospace; color: var(--muted); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+:where(.th) .fh-well { padding: 7px 12px; border-radius: 11px; background: var(--well); border: 1px solid var(--line); color: var(--prose); }
 :where(.th) .fh-res { align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; padding: 4px 9px; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--fg) 22%, transparent); color: var(--muted); }
 :where(.th) .fh-res b { font-weight: 500; color: var(--pc); }
 
 /* Desktop: the UPDATE is previewed, then refused because the tab is in READ */
-:where(.th) .fh-prev { margin: 0 10px 8px; padding: 6px 10px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 5%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); }
+:where(.th) .fh-prev { margin-top: 14px; padding: 7px 11px; border-radius: 9px; background: color-mix(in srgb, var(--fg) 5%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--muted); }
 :where(.th) .fh-prev b { font-weight: 500; color: var(--fg); }
-:where(.th) .fh-deny { margin: 0 10px 10px; padding: 7px 10px; border-radius: 9px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--fg); background: color-mix(in srgb, var(--pc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); }
-:where(.th) .fh-deny .fh-chip { margin-left: 0; }
+:where(.th) .fh-deny { margin-top: 8px; padding: 8px 11px; border-radius: 10px; display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 500; color: var(--fg); background: color-mix(in srgb, var(--pc) 11%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 38%, transparent); }
 
-/* Themes: one query, shown in four real NexQL themes in turn */
-:where(.th) .fh-thm { display: flex; flex-direction: column; gap: 12px; }
-:where(.th) .fh-stack { display: grid; }
+/* Themes: one query, shown in four real NexQL themes in turn; the plate body takes the theme's colours */
+:where(.th) .fh-pb-th { padding: 0; }
+:where(.th) .fh-stack { display: grid; height: 100%; }
 :where(.th) .fh-stack > * { grid-area: 1 / 1; }
-:where(.th) .fh-tc { position: relative; padding: 30px 14px 12px; border-radius: 12px; border: 1px solid rgba(127,127,127,.24); box-shadow: var(--shadow-2); }
+:where(.th) .fh-tc { position: relative; padding: 46px 20px 18px; }
 :where(.th) .fh-scene.run .fh-tc:not(.on) { transform: none; }
-:where(.th) .fh-tname { position: absolute; top: 9px; left: 14px; font: 500 10.5px 'JetBrains Mono', monospace; opacity: .72; }
+:where(.th) .fh-tname { position: absolute; top: 16px; left: 20px; font: 500 11px 'JetBrains Mono', monospace; opacity: .7; }
 :where(.th) .fh-tk { color: var(--tk); } :where(.th) .fh-tf { color: var(--tf); } :where(.th) .fh-tnum { color: var(--tn); } :where(.th) .fh-tcm { color: var(--tc); font-style: italic; }
-:where(.th) .fh-tdots { display: flex; justify-content: center; gap: 6px; }
-:where(.th) .fh-tdots > span { width: 6px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 20%, transparent); transition: width .5s var(--spring), background .4s; }
+:where(.th) .fh-tdots { position: absolute; right: 18px; bottom: 16px; z-index: 2; display: flex; gap: 6px; }
+:where(.th) .fh-tdots > span { width: 6px; height: 6px; border-radius: 3px; background: rgba(127,127,127,.45); transition: width .6s cubic-bezier(.22,1,.36,1), background .5s; }
 :where(.th) .fh-scene:not(.run) .fh-tdots > span:nth-child(1), :where(.th) .fh-scene[data-p="0"] .fh-tdots > span:nth-child(1), :where(.th) .fh-scene[data-p="1"] .fh-tdots > span:nth-child(2), :where(.th) .fh-scene[data-p="2"] .fh-tdots > span:nth-child(3), :where(.th) .fh-scene[data-p="3"] .fh-tdots > span:nth-child(4) { width: 18px; background: var(--pc); }
+
+/* CATALOGUE: an index, one hairline row per product */
+:where(.th) .fh-list { margin-top: 56px; border-top: 1px solid var(--line); }
+:where(.th) .fh-item { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1.05fr) minmax(0, 1.3fr) 48px; align-items: center; gap: 24px; padding: 34px 12px; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; transition: background .6s cubic-bezier(.22,1,.36,1), padding .8s cubic-bezier(.22,1,.36,1); }
+:where(.th) .fh-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--pc); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.22,1,.36,1); }
+:where(.th) .fh-item:hover, :where(.th) .fh-item:focus-visible { background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 7%, transparent), transparent 70%); padding-left: 22px; }
+:where(.th) .fh-item:hover::after, :where(.th) .fh-item:focus-visible::after { transform: scaleX(1); }
+:where(.th) .fh-item:active { background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 12%, transparent), transparent 70%); }
+:where(.th) .fh-list .fh-item:focus-visible { outline: none; }
+:where(.th) .fh-in { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); }
+:where(.th) .fh-iname { display: flex; flex-direction: column; gap: 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 500; letter-spacing: -0.02em; transition: color .5s; }
+:where(.th) .fh-item:hover .fh-iname { color: var(--pc); }
+:where(.th) .fh-ikind { font: 500 11.5px 'JetBrains Mono', monospace; letter-spacing: 0; color: var(--faint); }
+:where(.th) .fh-iline { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+:where(.th) .fh-go { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--muted); font-size: 17px; transition: background .45s, color .45s, border-color .45s, transform .8s cubic-bezier(.22,1,.36,1); }
+:where(.th) .fh-item:hover .fh-go, :where(.th) .fh-item:focus-visible .fh-go { background: var(--pc); border-color: var(--pc); color: #fff; transform: translateX(4px); }
 
 /* PROMISES: a quiet list; one row open at a time, advancing on its own until you pick one */
 :where(.th) .fh-acc { margin-top: 56px; border-top: 1px solid var(--line); }
@@ -165,7 +184,17 @@
 :where(.th) .fh-fk { font: 500 12px 'JetBrains Mono', monospace; color: var(--faint); overflow-wrap: anywhere; }
 :where(.th) .fh-ft { font-size: 19px; font-weight: 500; color: var(--fg); }
 :where(.th) .fh-fd { font-size: 15px; line-height: 1.6; color: var(--muted); }
-@media (max-width: 640px) { :where(.th) .fh-sec { padding-top: 150px; } :where(.th) .fh-orbit { opacity: .5; } :where(.th) .fh-vis { height: 260px; } :where(.th) .fh-pbody { padding-left: 8px; } }
+@media (max-width: 760px) {
+  :where(.th) .fh-sec { padding-top: 150px; }
+  :where(.th) .fh-hero { padding-top: 96px; gap: 48px; }
+  :where(.th) .fh-deck { height: 352px; }
+  :where(.th) .fh-plate { height: 300px; transform: translate3d(0, calc(var(--k) * -18px), calc(var(--k) * -50px)) scale(calc(1 - var(--k) * .04)); }
+  :where(.th) .fh-ix { padding: 8px 4px 12px; font-size: 12.5px; }
+  :where(.th) .fh-ix::after { left: 4px; right: 4px; }
+  :where(.th) .fh-item { grid-template-columns: 36px minmax(0, 1fr) 44px; grid-template-areas: "n name go" ". line go"; row-gap: 8px; padding: 26px 4px; }
+  :where(.th) .fh-item .fh-in { grid-area: n; } :where(.th) .fh-item .fh-iname { grid-area: name; } :where(.th) .fh-item .fh-iline { grid-area: line; } :where(.th) .fh-item .fh-go { grid-area: go; }
+  :where(.th) .fh-pbody { padding-left: 8px; }
+}
 
 /* Tour */
 @keyframes fade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
