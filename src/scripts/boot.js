@@ -1,12 +1,17 @@
-// NexQL landing intro: a Matrix-style rain of SQL glyphs that clears column by column to reveal the
-// page, on every load (and on a back/forward restore). About two seconds; any click, key, wheel or
-// touch skips it. Off for prefers-reduced-motion. If this script never runs, CSS hides the cover anyway.
+// NexQL landing intro: the page arrives the way a query result does. It starts as an empty result
+// grid (the same 24px cells the pointer uses); rows then stream in top to bottom, each one sweeping
+// left to right with a little jitter, and every cell flicks a faint glyph as it resolves into the
+// page underneath. A small query line in the corner completes to "rows · ms" as it finishes.
+// About 1.5 s, on every load (and on a back/forward restore); any click, key, wheel or touch skips
+// it. Off for prefers-reduced-motion. If this script never runs, CSS removes the cover anyway.
 (() => {
   const mq = (q) => { try { return window.matchMedia(q).matches; } catch (e) { return false; } };
   const html = document.documentElement;
-  const GLYPHS = "SELECTFROMWHEREJOINGROUPORDERLIMIT0123456789ABCDEF{}()<>=*;:+-_".split("");
-  const pick = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
+  const CELL = 24;
+  const GLYPHS = "SELECTFROMWHEREJOIN0123456789abcdef{}()<>=*;:".split("");
   const rgbOf = (c) => (c.match(/\d+(\.\d+)?/g) || ["11", "14", "20"]).slice(0, 3).map(Number);
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
 
   function run(el) {
     if (!el) return;
@@ -20,33 +25,48 @@
     // the page's own colours
     const probe = document.createElement("span");
     document.body.appendChild(probe);
-    probe.style.color = "var(--accent, #c2569a)"; const ac = getComputedStyle(probe).color;
-    probe.style.color = "var(--fg, #e6edf3)"; const fg = getComputedStyle(probe).color;
+    probe.style.color = "var(--accent, #c2569a)"; const ac = rgbOf(getComputedStyle(probe).color);
+    probe.style.color = "var(--faint, #7d8590)"; const faint = rgbOf(getComputedStyle(probe).color);
     probe.remove();
     let bgc = getComputedStyle(document.body).backgroundColor;
     if (/rgba\(.*,\s*0\)$/.test(bgc)) bgc = "rgb(11, 14, 20)";
     const bg = rgbOf(bgc);
-    ctx.fillStyle = `rgb(${bg})`; ctx.fillRect(0, 0, W, H);
+
+    const cols = Math.ceil(W / CELL), rows = Math.ceil(H / CELL);
+    // when each cell resolves: row by row, sweeping across, with jitter so the edge is never a ruler line
+    const ROW = Math.min(30, 900 / rows), SWEEP = 260, JIT = 140, LIFE = 300, START = 160;
+    const at = new Float32Array(cols * rows), gl = new Uint8Array(cols * rows);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      at[r * cols + c] = START + r * ROW + (c / cols) * SWEEP + Math.random() * JIT;
+      gl[r * cols + c] = (Math.random() * GLYPHS.length) | 0;
+    }
+    const total = START + rows * ROW + SWEEP + JIT + LIFE;
+
+    // the empty grid: page colour with faint cell lines
+    const cover = () => {
+      ctx.fillStyle = rgba(bg, 1); ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = rgba(faint, 0.07);
+      for (let x = 0; x <= W; x += CELL) ctx.fillRect(x, 0, 1, H);
+      for (let y = 0; y <= H; y += CELL) ctx.fillRect(0, y, W, 1);
+    };
+    cover();
     el.style.background = "transparent";
 
-    const FS = W < 640 ? 13 : 15, CW = FS + 3, RH = FS + 4;
-    ctx.font = `500 ${FS}px "JetBrains Mono", ui-monospace, monospace`;
-    ctx.textAlign = "center"; ctx.textBaseline = "top";
-    const n = Math.ceil(W / CW);
-    const cols = Array.from({ length: n }, () => ({
-      y: H * (0.25 - Math.random() * 0.75),         // head position (px): some already on screen
-      v: 380 + Math.random() * 520,                // fall speed (px/s)
-      cy: 0,                                       // cleared from the top down to here (px)
-      cs: 600 + Math.random() * 380,               // when this column starts clearing (ms)
-      cv: H / (520 + Math.random() * 520),         // clearing speed (px/ms)
-    }));
+    // the query line in the corner
+    const label = document.createElement("div");
+    label.style.cssText = "position:absolute;left:24px;bottom:22px;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em;color:" + rgba(faint, 0.9) + ";transition:opacity .4s";
+    label.textContent = "SELECT * FROM nexql.products;";
+    el.appendChild(label);
+
+    ctx.font = `500 11px "JetBrains Mono", ui-monospace, monospace`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const t0 = performance.now();
-    let last = t0, done = false, raf = 0;
+    let done = false, raf = 0, labelDone = false;
 
     const finish = (fast) => {
       if (done) return; done = true; cancelAnimationFrame(raf);
       html.classList.remove("nx-booting");
-      if (fast && el.animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out" }).onfinish = () => el.remove();
+      if (fast && el.animate) el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease-out" }).onfinish = () => el.remove();
       else el.remove();
       ["pointerdown", "keydown", "wheel", "touchstart"].forEach((k) => removeEventListener(k, skip, true));
     };
@@ -54,32 +74,32 @@
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach((k) => addEventListener(k, skip, { capture: true, passive: true }));
 
     const frame = (now) => {
-      const t = now - t0, dt = Math.min(48, now - last); last = now;
-      let open = 0;
-      cols.forEach((c, i) => {
-        const x = i * CW;
-        // fade what is below the cleared edge, leaving trails
-        if (c.cy < H) { ctx.fillStyle = `rgba(${bg},0.2)`; ctx.fillRect(x, c.cy, CW, H - c.cy); }
-        // the falling head: bright, with the glyph above it in the accent
-        c.y += c.v * dt / 1000;
-        if (c.y > H + RH * 4 && t < 900) { c.y = -RH * (2 + Math.random() * 12); }
-        const hy = Math.floor(c.y / RH) * RH;
-        if (hy >= c.cy && hy < H) {
-          ctx.fillStyle = ac; ctx.fillText(pick(), x + CW / 2, hy - RH);
-          ctx.fillStyle = fg; ctx.fillText(pick(), x + CW / 2, hy);
+      const t = now - t0;
+      ctx.clearRect(0, 0, W, H);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = r * cols + c, p = (t - at[i]) / LIFE, x = c * CELL, y = r * CELL;
+        if (p >= 1) continue;                                   // resolved: the page shows through
+        if (p < 0) {                                            // still waiting: empty grid cell
+          ctx.fillStyle = rgba(bg, 1); ctx.fillRect(x, y, CELL, CELL);
+          ctx.fillStyle = rgba(faint, 0.07); ctx.fillRect(x, y, CELL, 1); ctx.fillRect(x, y, 1, CELL);
+          continue;
         }
-        // reveal: each column clears downward at its own pace, with a glowing glyph on its edge
-        if (t > c.cs && c.cy < H) {
-          c.cy = Math.min(H, c.cy + c.cv * dt);
-          ctx.clearRect(x, 0, CW, c.cy);
-          if (c.cy < H) {
-            ctx.save(); ctx.shadowColor = ac; ctx.shadowBlur = 12; ctx.fillStyle = fg;
-            ctx.fillText(pick(), x + CW / 2, Math.floor(c.cy / RH) * RH); ctx.restore();
-          }
+        const e = ease(p);
+        ctx.fillStyle = rgba(bg, 1 - e); ctx.fillRect(x, y, CELL, CELL);
+        if (p < 0.5) {                                          // the glyph flicks as the cell resolves
+          const g = 1 - p / 0.5;
+          ctx.fillStyle = rgba(ac, 0.16 * g); ctx.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
+          ctx.fillStyle = rgba(ac, 0.75 * g);
+          ctx.fillText(GLYPHS[(gl[i] + ((t / 70) | 0)) % GLYPHS.length], x + CELL / 2, y + CELL / 2 + 0.5);
         }
-        if (c.cy >= H) open++;
-      });
-      if (open === n || t > 2600) { finish(false); return; }
+      }
+      if (!labelDone && t > total - LIFE * 1.2) {
+        labelDone = true;
+        label.textContent = "4 rows · " + Math.round(t) + " ms";
+        label.style.color = rgba(ac, 0.95);
+        setTimeout(() => { label.style.opacity = "0"; }, 260);
+      }
+      if (t >= total) { finish(false); return; }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
