@@ -1,0 +1,115 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+
+const title = "Telemetry — NexQL";
+const description =
+  "NexQL Desktop telemetry is opt-in and off by default. Exactly what usage counts are sent, why, and what is never collected.";
+const canonical = "https://nexql.astrx.dev/telemetry";
+
+const events = [
+  ["app_started / app_closed", "The app opened or closed, plus a coarse session-length bucket such as 5_30s"],
+  ["daily_active_user", "Once per day the app is used"],
+  ["connection_opened / connection_error", "A connection succeeded or failed. Only the generic kind (postgres) or a category such as connect_failed"],
+  ["query_executed", "Whether a query succeeded, a duration bucket (lt_100ms … gte_30s) and a row-count bucket (lt_100 … gte_1m). Never the SQL or the rows"],
+  ["ai_request", "The AI provider label (for example Anthropic) and whether the turn succeeded. Never prompts, replies, model names, URLs or keys"],
+  ["feature_used", "Which feature was opened, such as a DBA tab or the schema-diff script"],
+];
+---
+
+<LegalLayout {title} {description} {canonical} active="telemetry">
+  <article class="legal">
+    <p class="eyebrow">Privacy</p>
+    <h1>Telemetry</h1>
+    <p class="updated">Last updated: December 15, 2026</p>
+    <p class="lede">
+      NexQL Desktop can send a small set of anonymous usage counts. It is{" "}<strong>optional and off by default</strong>. We use it for one purpose: to see how people use
+      NexQL, which features get used and where things fail, so we can improve the product.
+    </p>
+
+    <div class="prose">
+      <h2>1. You decide</h2>
+      <ul>
+        <li>
+          Nothing is queued or sent until you turn on <strong>Settings → General → Usage telemetry</strong>.
+          Turning it off stops sending at once and discards anything not yet sent.
+        </li>
+        <li>It is always off when HIPAA strict privacy mode is on.</li>
+        <li>It is off when the <code>DO_NOT_TRACK</code> environment variable is set.</li>
+        <li>Builds can also be compiled without the telemetry code at all.</li>
+      </ul>
+
+      <h2>2. What is sent</h2>
+      <p>
+        Only the fixed events below. Each event may carry only its own listed properties, and the
+        app drops anything else before it is queued.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Event</th><th>What it tells us</th></tr>
+          </thead>
+          <tbody>
+            {events.map(([name, what]) => (<tr><td><code>{name}</code></td><td>{what}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Every event also carries the app version, the operating system name (for example linux) and a
+        random install ID. The install ID is a random UUID kept in a local file
+        (<code>telemetry-id</code>, in the NexQL data folder). It is not derived from your name,
+        machine, account or email. Delete the file to get a new one.
+      </p>
+
+      <h2>3. What is never sent</h2>
+      <ul>
+        <li>SQL text, query results, table, column or schema names</li>
+        <li>Hostnames, database names, usernames, passwords, API keys or any credentials</li>
+        <li>AI prompts or replies</li>
+        <li>Your email, name, IP-derived profile, file paths or any PHI</li>
+      </ul>
+
+      <h2>4. How it is used</h2>
+      <p>
+        Events are used only in aggregate, to understand engagement and feature usage for product
+        improvement. They are not used for advertising, sold, or used to identify or profile
+        individual people, and they are never joined to your license or account.
+      </p>
+      <p>
+        Events are sent over HTTPS to <a href="https://posthog.com/" target="_blank" rel="noopener noreferrer">PostHog</a>{" "}(US region), which processes them on our behalf. Like any web request, the connection itself
+        reaches PostHog's servers; we do not use IP addresses for anything.
+      </p>
+
+      <h2>5. Questions</h2>
+      <p>
+        See the full <a href="/privacy">Privacy Policy</a>, or email{" "}<a href="mailto:support@astrx.dev">support@astrx.dev</a>.
+      </p>
+    </div>
+
+    <p class="note">
+      <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> ·{" "}<a href="/">Back to NexQL</a>
+    </p>
+  </article>
+</LegalLayout>
+
+<style>
+  .updated {
+    margin-top: 10px;
+    font: 500 13px/1.4 var(--font-mono);
+    color: var(--muted);
+  }
+  .prose {
+    margin-top: 28px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .note {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+</style>

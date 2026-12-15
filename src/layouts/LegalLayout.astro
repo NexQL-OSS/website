@@ -4,7 +4,7 @@
  * a small switch between the two documents. Content goes in the default slot
  * (an <article> using the shared .prose styles).
  *
- * Props: title, description, canonical, active ("terms" | "privacy").
+ * Props: title, description, canonical, active ("terms" | "privacy" | "telemetry").
  */
 import DocsLayout from "./DocsLayout.astro";
 
@@ -12,17 +12,19 @@ interface Props {
   title: string;
   description: string;
   canonical: string;
-  active: "terms" | "privacy";
+  active: "terms" | "privacy" | "telemetry";
 }
 
 const { title, description, canonical, active } = Astro.props;
-const label = active === "terms" ? "Terms of Service" : "Privacy Policy";
+const label =
+  active === "terms" ? "Terms of Service" : active === "telemetry" ? "Telemetry" : "Privacy Policy";
 ---
 
 <DocsLayout {title} {description} {canonical} sidebar={false} crumbs={[{ label }]}>
   <nav class="switch" aria-label="Legal documents">
     <a href="/terms" aria-current={active === "terms" ? "page" : undefined}>Terms</a>
     <a href="/privacy" aria-current={active === "privacy" ? "page" : undefined}>Privacy</a>
+    <a href="/telemetry" aria-current={active === "telemetry" ? "page" : undefined}>Telemetry</a>
   </nav>
   <slot />
 </DocsLayout>
