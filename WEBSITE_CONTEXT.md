@@ -29,7 +29,7 @@ Other pages: `/features` and `/features/<slug>` on `DocsLayout`, `/privacy` and 
 
 ## The workbench demo (`/demo/`)
 
-A separate page so its legacy CSS (`public/styles/demo.css` → base-theme, workbench-layout, content-panels, interactive) and scripts can't affect the site. Script order on that page: `core-state.js` → `workbench.js` → `demo-embed.js` → `assistant.js` → `tour.js` → `visuals.js` → `landing-capabilities.js` → `feature-story.js` → `theme-loader.mjs` (module) → `bootstrap.js`. `theme-loader.mjs` fetches theme JSON from `https://nexql-themes.astrx.dev/themes/` and repaints the iframe's `:root` only. `demo-embed.js` posts close events to the parent page.
+A separate page so its legacy CSS (`public/styles/demo.css` → base-theme, workbench-layout, content-panels, interactive) and scripts can't affect the site. Script order on that page: `core-state.js` → `workbench.js` → `demo-embed.js` → `assistant.js` → `tour.js` → `visuals.js` → `landing-capabilities.js` → `feature-story.js` → `theme-loader.mjs` (module) → `bootstrap.js`. `theme-loader.mjs` fetches theme JSON from `https://nexql.astrx.dev/themes/` and repaints the iframe's `:root` only. `demo-embed.js` posts close events to the parent page.
 
 ## Pricing tiers
 
