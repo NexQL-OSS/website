@@ -103,3 +103,15 @@ The safest setup is a database role that can't change anything, whatever the acc
 CREATE ROLE nexql_readonly WITH LOGIN PASSWORD 'replace-with-a-secret';
 GRANT pg_read_all_data TO nexql_readonly;
 ```
+
+## Advanced: pin an app to one profile
+
+Apps added the usual way don't name a profile. nexql-mcp loads all your saved profiles, starts on your default, and your assistant can move between them with `switch_connection`.
+
+To lock one app to a single database, add `--profile name` to the arguments in its config, or write the config with `init`:
+
+```bash
+npx -y nexql-mcp@latest --profile prod init claude-code --apply
+```
+
+That app then sees only that profile. `init` for Claude Code, Cursor and VS Code writes a file inside the current project (`.mcp.json`, for example), so it applies to that folder only and you can commit it for your team. It holds a profile name, never a password.
