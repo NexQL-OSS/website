@@ -25,6 +25,39 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexql-mcp.astrx.dev"
+        }
+      ],
+      "destination": "https://nexql.astrx.dev/mcp",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexql-themes.astrx.dev"
+        }
+      ],
+      "destination": "https://nexql.astrx.dev/themes",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexql-desktop.astrx.dev"
+        }
+      ],
+      "destination": "https://nexql.astrx.dev/desktop",
+      "permanent": true
+    },
+    {
       "source": "/gallery",
       "has": [
         {
