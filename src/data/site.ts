@@ -7,7 +7,7 @@ export const VERSION = "2.6.0";
 
 export const MARKETPLACE_URL = "https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer";
 export const OPENVSX_URL = "https://open-vsx.org/extension/ric-v/postgres-explorer";
-export const REPO_URL = "https://github.com/dev-asterix/NexQL";
+export const REPO_URL = "https://github.com/NexQL-OSS/core";
 export const CHANGELOG_URL = `${REPO_URL}/blob/main/CHANGELOG.md`;
 export const MCP_URL = "/mcp";
 export const THEMES_URL = "/themes";
