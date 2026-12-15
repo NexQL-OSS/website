@@ -206,7 +206,16 @@ export const LINES: Line[] = [
       get_current_context: {
         summary: "Says which connection and database the session is using.",
         ask: "Which database are you looking at right now?",
-        how: ["Returns the active profile, database and access mode."],
+        how: ["Returns the active profile, database, access mode and approval mode."],
+      },
+      set_approval_mode: {
+        summary: "Tells the server whether it may stop asking you before each write.",
+        ask: "I'm stepping away. Go ahead and apply the changes without asking me each time.",
+        how: [
+          "`prompt` (the default) asks you every time a write or schema change would run.",
+          "`auto` and `turbo` are the same: the server asks you once, and if you agree, writes and schema changes within the connection's access mode stop asking for the rest of the session.",
+          "Statements that need more access than the connection allows, or that reach outside the database, still ask.",
+        ],
       },
       switch_connection: {
         summary: "Moves the session to another connection or database.",
