@@ -13,6 +13,7 @@ Commands are shown with `npx -y nexql-mcp@latest`, which needs only Node.js. If 
 A connection comes **before** the command: a URL, or `--profile name`.
 
 ```bash
+npx -y nexql-mcp@latest doctor                 # your default profile
 npx -y nexql-mcp@latest --profile prod doctor
 npx -y nexql-mcp@latest postgres://dev@localhost:5432/appdb doctor
 ```
@@ -23,18 +24,29 @@ npx -y nexql-mcp@latest postgres://dev@localhost:5432/appdb doctor
 | --- | --- |
 | `setup` | Opens a local browser page to add profiles and wire them into your apps. |
 | `tui` | The same in the terminal: add, edit and test profiles, then wire up to 16 apps at once. Running `nexql-mcp` with nothing to connect to opens it too. |
-| `init <app>` | Adds NexQL to an app's config. Without `--apply` it prints what to paste; with `--apply` it writes the change itself and keeps a backup. |
+| `init <app>` | Adds NexQL to an app's config. Without `--apply` it prints what to paste; with `--apply` it writes the change itself and keeps a backup. For Claude Code, Cursor and VS Code it writes a file in the current project (`.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`); the other apps get a file in your home folder. |
 | `profile add <name>` | Saves a profile. Leave out `--password` and you're asked for it without it showing. With `--host`, hosted databases usually need `--sslmode require` (`--sslrootcert`, `--sslcert` and `--sslkey` are there too); with `--url`, put `?sslmode=require` in the URL. |
 | `profile set-password <name>` | Changes a saved password in the keyring. |
 
 Apps `init` knows: `claude-desktop`, `claude-code`, `cursor`, `vscode`, `vscode-copilot`, `windsurf`, `zed`, `antigravity`, `gemini-cli`, `codex`, `copilot-cli`, `cline`, `lm-studio`, `kiro`, `kimi`, `qwen`, `goose`, `opencode`, `continue`, `jetbrains`, `openai-agents`. The last five are print-only. ChatGPT chat can't launch local servers; Codex in the ChatGPT desktop app uses `codex`.
 
-Two lines take you from nothing to a wired app. The first asks for the password without showing it and stores it in the keyring; the second writes the app's config:
+Two lines take you from nothing to a wired app. The first asks for the password without showing it and stores it in the keyring; the second adds NexQL to Claude Code for all your projects:
 
 ```bash
 npx -y nexql-mcp@latest profile add shop --url 'postgres://reader@db.internal:5432/shop' --access-mode read
-npx -y nexql-mcp@latest --profile shop init cursor --apply
+claude mcp add nexql-mcp --scope user -- npx -y nexql-mcp@latest
 ```
+
+Other apps have a similar line:
+
+```bash
+codex mcp add nexql-mcp -- npx -y nexql-mcp@latest
+npx -y nexql-mcp@latest init gemini-cli --apply     # also windsurf, zed, kiro, lm-studio
+```
+
+For Cursor, add `{ "mcpServers": { "nexql-mcp": { "command": "npx", "args": ["-y", "nexql-mcp@latest"] } } }` to `~/.cursor/mcp.json`. For VS Code, run **MCP: Add Server** from the Command Palette, choose Command (stdio) and enter `npx -y nexql-mcp@latest`.
+
+None of these name a profile, so your assistant can list your saved databases and switch between them. See [pinning an app to one profile](/mcp/docs/connections#advanced-pin-an-app-to-one-profile) if you want the opposite.
 
 ## Checking
 

@@ -6,7 +6,9 @@
  * Each scene replays a recorded dry run of PROMPT_INSTALL in Claude Code
  * against the ecommerce_core sample schema. Output is real, trimmed with "…"
  * and with npm's "npm notice" lines left out; profile add, init and doctor
- * show the 0.6.0 output, the rest is from 0.5.0.
+ * show the 0.6.0 output, the rest is from 0.5.0. The add step is the real output
+ * of `claude mcp add` (Claude Code 2.1); doctor's first line now names the
+ * default profile because nothing pins one.
  */
 
 import { HUE, type Replay, type Scene } from "./scenes";
@@ -19,13 +21,25 @@ const CLIENTS =
 /** Repeated in every prompt that touches a connection: the agent never handles the password. */
 const PASSWORD_RULE = `Never ask me for my database password, and never put one in a command, a file or this chat. If I paste one by accident, don't use it, and tell me to change it.`;
 
+/** One command per app, user-level so it works in every project. No --profile: the assistant can switch databases. */
+const ADD_CLAUDE = `claude mcp add nexql-mcp --scope user -- ${NPX}`;
+const ADD_CODEX = `codex mcp add nexql-mcp -- ${NPX}`;
+const CURSOR_JSON = `{ "mcpServers": { "nexql-mcp": { "command": "npx", "args": ["-y", "nexql-mcp@latest"] } } }`;
+const ADD_GROUP = "gemini-cli, windsurf, zed, antigravity, copilot-cli, cline, lm-studio, kiro, kimi or qwen";
+
 const PROFILE_COMMAND = `${NPX} profile add ${PROFILE} --host <host> --port <port> --dbname <database> --user <user> --access-mode read`;
 
 const SSL_NOTE = "If it needs SSL, add --sslmode require to the end.";
 
 const SAVED = `✓ Profile '${PROFILE}' saved`;
 
-const INIT_STEP = `Run \`${NPX} --profile ${PROFILE} init <client> --apply\`, with <client> set to my app (${CLIENTS}). It prints a diff of the app's MCP config, then "✓ wrote <app> (<path>)", plus a backup path if the file already existed. Show me the diff, and the backup path if there is one.`;
+const ADD_STEP = `Add NexQL to my app for all my projects, not just this folder. Use the line that matches my app:
+   - Claude Code: run \`${ADD_CLAUDE}\`
+   - Codex: run \`${ADD_CODEX}\`
+   - ${ADD_GROUP}: run \`${NPX} init <app> --apply\`, with <app> set to my app. It prints a diff, then "✓ wrote <app> (<path>)", plus a backup path if the file already existed.
+   - Cursor: tell me to add this to ~/.cursor/mcp.json: ${CURSOR_JSON}
+   - VS Code: tell me to run "MCP: Add Server" from the Command Palette, choose Command (stdio), enter \`${NPX}\` and save it to my user settings.
+   Don't add --profile and don't write a project .mcp.json unless I ask. Show me the command's output.`;
 
 const numbered = (steps: string[]) => steps.map((s, i) => `${i + 1}. ${s}`).join("\n");
 
@@ -40,8 +54,8 @@ ${numbered([
    ${PROFILE_COMMAND}
    ${SSL_NOTE}
    It asks me for the password without showing it, tests the connection and saves the password in my OS keyring. It needs a real terminal, so it can't work in yours. Wait until I tell you it printed "${SAVED}".`,
-  INIT_STEP,
-  `Run \`${NPX} --profile ${PROFILE} doctor\` and tell me what it reports.`,
+  ADD_STEP,
+  `Run \`${NPX} doctor\` and tell me what it reports.`,
   "Tell me how to restart or reload my app so it picks up NexQL.",
 ])}`;
 
@@ -55,19 +69,21 @@ ${SSL_NOTE}
 
 Don't run it yourself: it asks for the password without showing it, and that only works in a real terminal. Wait for me to tell you it printed "${SAVED}". If it says the connection failed, help me check the host, port, user and SSL setting, not the password.`;
 
-const PROMPT_WIRE = `Wire NexQL MCP into the app you're running in. Run:
+const PROMPT_WIRE = `Add NexQL MCP to the app you're running in, for all my projects. Use the line that matches my app, and ask me if you're not sure which:
 
-${NPX} --profile ${PROFILE} init <client> --apply
+- Claude Code: ${ADD_CLAUDE}
+- Codex: ${ADD_CODEX}
+- ${ADD_GROUP}: ${NPX} init <app> --apply, with <app> set to my app
+- Cursor: tell me to add this to ~/.cursor/mcp.json: ${CURSOR_JSON}
+- VS Code: tell me to run "MCP: Add Server" from the Command Palette, choose Command (stdio), enter ${NPX} and save it to my user settings
 
-with <client> set to my app (${CLIENTS}). Ask me if you're not sure which. Use the profile name we saved, if it isn't "${PROFILE}".
-
-It merges NexQL into the app's existing MCP config, prints a diff of the change, then "✓ wrote <app> (<path>)", plus a backup path if the file already existed. Show me the diff, and the backup path if there is one.
+Don't add --profile: I want to be able to switch between my databases. Don't write a project .mcp.json unless I ask. Show me the output.
 
 Then tell me how to restart or reload the app so it loads NexQL.`;
 
-const PROMPT_VERIFY = `Check that NexQL MCP works. Run this, using the profile name we saved:
+const PROMPT_VERIFY = `Check that NexQL MCP works. Run this:
 
-${NPX} --profile ${PROFILE} doctor
+${NPX} doctor
 
 Paste the full output here. If a check fails, tell me what it reported and how to fix it, and don't ask database questions until everything passes. A "no local index" warning is fine: the server builds the index the first time it starts. If it says "password authentication failed", ask me to run \`${NPX} profile set-password ${PROFILE}\` in my own terminal. ${PASSWORD_RULE}`;
 
@@ -78,6 +94,8 @@ const PROMPT_FIRST = `NexQL MCP should now be connected to my Postgres database.
 3. get_join_path: only if the join I need isn't already in orient's overview.
 
 After orient, ask me what I actually want to know before running any queries. Don't invent a question to demo the tools.
+
+I may have more than one database saved. Call list_connections to see them and switch_connection to move between them, rather than assuming there's only one.
 
 If I want another database connected later, call add_database with its host, port, database and user. It opens a page on my computer where I type the password myself.`;
 
@@ -101,28 +119,12 @@ password for '${PROFILE}' (hidden; leave empty if none):
 ✓ Connection verified: PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu (latency: 84ms)
 ${SAVED} to ~/.config/nexql-mcp/config.toml`;
 
-const RUN_INIT = `$ ${NPX} --profile ${PROFILE} init claude-code --apply
---- /dev/null
-+++ ~/shop/.mcp.json
-@@ -0,0 +1,13 @@
-+{
-+  "mcpServers": {
-+    "nexql-mcp": {
-+      "args": [
-+        "-y",
-+        "nexql-mcp@latest",
-+        "--profile",
-+        "${PROFILE}"
-+      ],
-+      "command": "npx"
-+    }
-+  }
-+}
-\\ No newline at end of file
-✓ wrote Claude Code (~/shop/.mcp.json)`;
+const RUN_ADD = `$ ${ADD_CLAUDE}
+Added stdio MCP server nexql-mcp with command: ${NPX} to user config
+File modified: ~/.claude.json`;
 
-const RUN_DOCTOR = `$ ${NPX} --profile ${PROFILE} doctor
-resolved source=Profile profile=Some("${PROFILE}")
+const RUN_DOCTOR = `$ ${NPX} doctor
+resolved source=DefaultProfile profile=Some("${PROFILE}")
 connected: PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu
 WARNING: connected as a superuser. A prompt-injected query can read server files (pg_read_file) and control the database server. Create role \`nexql_readonly\` (GRANT pg_read_all_data) and reconnect as that role. Copy-paste SQL: \`nexql-mcp profile readonly-role\`.
 -- Least-privilege login for nexql-mcp (PostgreSQL 14+).
@@ -251,19 +253,19 @@ const scenes: Scene[] = [
     where: "",
     prompt: `OK, that worked: ${SAVED} to ~/.config/nexql-mcp/config.toml`,
     steps: [
-      ["1", "runs init claude-code --apply", "✓ wrote"],
-      ["2", "shows you the diff it printed", "new file, no backup"],
+      ["1", "runs claude mcp add --scope user", "added"],
+      ["2", "shows you what it printed", "no project file"],
     ],
     insight:
-      "The profile is saved and the connection test passed, so I've wired NexQL into Claude Code. This project had no .mcp.json before, so there's no backup. The entry starts NexQL through npx and names the profile only. No connection string or password.",
+      "The profile is saved and the connection test passed, so I've added NexQL to Claude Code for all your projects with one command. It starts NexQL through npx and doesn't name a database, so I can list your saved connections and switch between them. No connection string or password, and no .mcp.json in this folder.",
     figures: [
       ["1 file", "APP MCP CONFIG"],
       ["0", "SECRETS IN IT"],
     ],
     mark: {
       kind: "code",
-      title: "Wire your app",
-      sub: "What gets written: a profile name, not a connection string",
+      title: "Add it to your app",
+      sub: "One command per app. No database is pinned, so your assistant can switch",
       blocks: [
         {
           label: "PASTE INTO YOUR AGENT",
@@ -271,13 +273,18 @@ const scenes: Scene[] = [
         },
         {
           label: "WHAT YOUR AGENT RAN",
-          code: RUN_INIT,
-          hint: "init merges NexQL into your app's existing MCP config and keeps the other servers, hiding their secrets in the diff. Run through npx, the entry starts npx; with NexQL installed, it starts that copy. If the file already existed, it also prints where it backed up the old one.",
+          code: RUN_ADD,
+          hint: "--scope user makes it available in every project. Without it, Claude Code keeps the server private to the current folder. Other apps have a one-line equivalent, shown in the prompt above.",
         },
         {
           label: "OR PICK APPS IN THE BROWSER",
           code: `${NPX} setup`,
-          hint: "Clients tab: tick your apps, check the diff, Apply. VS Code uses a servers block, and Windsurf and Antigravity have their own file paths; init and setup pick the right one for each app.",
+          hint: "Apps tab: tick your apps, check the diff, Apply. VS Code uses a servers block, and Windsurf and Antigravity have their own file paths; setup picks the right one for each app.",
+        },
+        {
+          label: "ADVANCED: PIN ONE DATABASE, OR SHARE A PROJECT FILE",
+          code: `${NPX} --profile ${PROFILE} init claude-code --apply`,
+          hint: "Only if you want an app locked to one profile, or a .mcp.json committed with the project. Without --profile, your assistant can list your saved connections and switch between them.",
         },
       ],
     },
@@ -291,10 +298,10 @@ const scenes: Scene[] = [
     steps: [
       ["1", "runs doctor against your profile", "0.5s"],
       ["2", "reads the report back to you", "doctor: ok"],
-      ["3", "you quit with /exit, run claude again and approve nexql-mcp", "/mcp"],
+      ["3", "you quit with /exit, run claude again and check /mcp", "/mcp"],
     ],
     insight:
-      "Doctor passed. It reaches PostgreSQL 17.11 with the mydb profile, and every session is read-only with a 30s statement timeout. It warns that you're connected as a superuser: NexQL still keeps the session read-only, but a dedicated read-only role is safer, and it printed the SQL for one. There's no local schema index yet; the server builds one the first time it starts. Claude Code reads .mcp.json only at startup, so quit with /exit, run claude again in this folder, approve nexql-mcp, then check /mcp.",
+      "Doctor passed. It reaches PostgreSQL 17.11 with the mydb profile, and every session is read-only with a 30s statement timeout. It warns that you're connected as a superuser: NexQL still keeps the session read-only, but a dedicated read-only role is safer, and it printed the SQL for one. There's no local schema index yet; the server builds one the first time it starts. Claude Code loads MCP servers at startup, so quit with /exit, run claude again, then check /mcp.",
     figures: [
       ["ok", "DOCTOR"],
       ["read-only", "EVERY SESSION"],
@@ -316,7 +323,7 @@ const scenes: Scene[] = [
         },
         {
           label: "OR RUN IN YOUR OWN TERMINAL",
-          code: `${NPX} --profile ${PROFILE} doctor`,
+          code: `${NPX} doctor`,
         },
       ],
     },
