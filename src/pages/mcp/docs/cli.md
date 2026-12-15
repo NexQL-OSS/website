@@ -37,6 +37,15 @@ npx -y nexql-mcp@latest profile add shop --url 'postgres://reader@db.internal:54
 claude mcp add nexql-mcp --scope user -- npx -y nexql-mcp@latest
 ```
 
+In Claude Code you can install NexQL as a plugin instead of running `claude mcp add`. Type these two lines into Claude Code itself (not a shell):
+
+```text
+/plugin marketplace add NexQL-OSS/mcp
+/plugin install nexql-mcp@nexql
+```
+
+It runs the same server with the same `npx -y nexql-mcp@latest` command and names no profile, so your assistant can still switch between saved databases. Save a database first with `setup` or `profile add`, as above. The plugin also adds a `nexql-setup` skill that Claude uses when you ask it to add or fix a connection.
+
 Other apps have a similar line:
 
 ```bash
