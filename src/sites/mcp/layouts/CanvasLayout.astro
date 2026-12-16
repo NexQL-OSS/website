@@ -10,6 +10,7 @@ import "../../../canvas/canvas.css";
 import Head from "./Head.astro";
 import type { Props as HeadProps } from "./Head.astro";
 import LandingIntro from "../../../components/LandingIntro.astro";
+import { FACTS } from "../data/site";
 
 type Props = HeadProps & {
   /** "intense" on the product's landing page: the intro and the stronger pointer. */
@@ -31,7 +32,7 @@ const { pointer, ...props }: Props = Astro.props;
       <script is:inline src="/js/pointer.js" defer></script>
   </head>
   <body class="th site-mcp">
-    {pointer === "intense" && <LandingIntro query="SELECT name FROM nexql_mcp.tools;" result="55 rows" />}
+    {pointer === "intense" && <LandingIntro query="SELECT name FROM nexql_mcp.tools;" result={`${FACTS.toolCount} rows`} />}
     <a class="skip" href="#main">Skip to content</a>
     <main id="main" tabindex="-1"><slot /></main>
   </body>
