@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check:copy": "node scripts/check-copy.mjs",
     "sync:manifest": "node scripts/sync-manifest.mjs",
     "sync:themes": "node scripts/sync-themes.mjs",
     "sync:mcp-tools": "node scripts/sync-mcp-tools.mjs"

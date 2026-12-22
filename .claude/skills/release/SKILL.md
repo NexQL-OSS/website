@@ -31,6 +31,7 @@ npm ci
 npm run sync:manifest && npm run sync:themes && npm run sync:mcp-tools   # pulls from sibling repos
 git status --short                                     # review what the sync changed
 npm run build
+npm run check:copy                                     # removed claims must not come back
 ```
 
 The sync scripts read sibling checkouts (`../core`, `../mcp`, `../vsc-themes`). If a sibling is not on its release tag, stop and ask. In core, also check the release-version strings listed in `core/.claude/skills/release/VERSION_SITES.md`.

@@ -66,7 +66,7 @@ export const FAMILY_NOTES: Record<string, string> = {
   Sage: "Muted greens with a quiet night variant.",
   Postgres: "Blues taken from the elephant, light and dark.",
   Ember: "Warm amber on charcoal, with a daylight twin.",
-  Drift: "Cool slate and mist for long sessions.",
+  Drift: "Near-black and pale grey with an indigo accent, for long sessions.",
   Sentinel: "Prod, staging and dev, each in its own colour, so you know which database you are in.",
   Contrast: "High contrast for low vision, light and dark.",
   Circadian: "Four themes timed to the hours of the day.",
@@ -92,7 +92,6 @@ const FAMILY_PAIRS: Array<[string, string, string]> = [
   ["Sentinel Dev", "sentinel-dev-light", "sentinel-dev"],
   ["Contrast", "contrast-light", "contrast-dark"],
   ["Circadian", "high-noon", "midnight-oil"],
-  ["Security", "audit-trail", "redacted"],
 ];
 
 const raw = summaries as unknown as Array<Omit<Theme, "short">>;

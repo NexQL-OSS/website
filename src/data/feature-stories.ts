@@ -333,11 +333,11 @@ export const FEATURES: FeatureStory[] = [
     group: "connect",
     name: "Cloud sync",
     title: "Shared context for *teams*",
-    summary: "End-to-end encrypted sync of connections, saved queries and notebooks.",
-    lede: "End-to-end encrypted sync of connections, saved queries and notebooks. Sponsor adds NexQL Cloud auto-sync. Singularity adds team workspaces and audit hooks.",
+    summary: "Sync connections, saved queries and notebooks across your machines. Passwords stay on each device.",
+    lede: "Keep connections, saved queries and notebooks in step across your machines. Passwords, SSH keys and certificate paths never leave the device. Synced items travel over TLS and are not end-to-end encrypted: the sync server can read them. Sponsor adds NexQL Cloud auto-sync. Singularity adds team workspaces and audit hooks.",
     tier: "singularity",
     tierLabel: "Pro, Singularity",
-    facts: ["Encrypted sync", "Team sharing (Singularity)", "Audit log (Singularity)", "Use NexQL Cloud or your own Postgres"],
+    facts: ["Passwords never synced", "Team sharing (Singularity)", "Audit log (Singularity)", "Use NexQL Cloud or your own Postgres"],
     steps: [
       {
         title: "Run the sync setup walkthrough",
@@ -345,7 +345,7 @@ export const FEATURES: FeatureStory[] = [
       },
       {
         title: "Pick up your connections on another machine",
-        body: "Secrets stay encrypted. The server stores ciphertext only.",
+        body: "Connections arrive without passwords. Enter each password once on the new machine; it is kept in that editor's secret storage.",
       },
       {
         title: "Share notebooks and saved queries",

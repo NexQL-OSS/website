@@ -69,9 +69,9 @@ body{margin:0}
 <!-- HERO -->
 <section style="position: relative; isolation: isolate; max-width: 1236px; margin: 0 auto; padding: 84px 28px 0">
 <div class="enter" style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px; max-width: 860px">
-<span class="mono" style="display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 12px; color: var(--muted)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok)"></span>Public beta · v0.1 · Linux, macOS, Windows</span>
+<span class="mono" style="display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 12px; color: var(--muted)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok)"></span>Public beta · v0.2 · Linux, macOS, Windows</span>
 <h1 style="margin: 0; font-size: clamp(44px, 7vw, 88px); line-height: .98">Postgres at the speed of <span class="em">your keyboard.</span></h1>
-<p style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.6; color: var(--muted)">A native PostgreSQL workbench, written in Rust and drawn on the GPU. It opens every connection in READ mode, keeps your history encrypted, and shares one config with NexQL for VS Code and NexQL MCP.</p>
+<p style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.6; color: var(--muted)">A native PostgreSQL workbench, written in Rust and drawn on the GPU. It opens new connections in READ mode, keeps your history encrypted, and shares one config with NexQL for VS Code and NexQL MCP.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="DeskGet.dc.html" style="padding: 14px 22px; border-radius: 12px; font-weight: 600; font-size: 15px">Download the beta</a><a class="tb bs" href="#keys" style="padding: 14px 20px; border-radius: 12px; font-size: 15px">Press a key ↓</a></div>
 </div>
 <div class="ruler" aria-hidden="true" style="margin-top: 44px"></div>
@@ -154,7 +154,7 @@ body{margin:0}
 <div style="display: flex; flex-direction: column; gap: 18px">
 <span class="klbl"><kbd>READ</kbd> by default</span>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">Edit a cell. <span class="em">See the SQL first.</span></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted)">Every connection opens in READ mode — checked by NexQL’s shared policy and by a read-only transaction on the server. A profile can carry a ceiling, so a production replica never goes past READ. When you do write, you see the exact statement before it commits, and it lands in an encrypted audit log.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted)">New connections open in READ mode, checked by NexQL’s shared policy and by a read-only transaction on the server. A connection marked development starts in WRITE, and NexQL remembers the mode you last chose for each one. A profile can carry a ceiling, so a production replica never goes past READ. When you do write, you see the exact statement before it commits, and it lands in an encrypted audit log.</p>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--prose)">
 <span>· <b style="font-weight: 500; color: var(--fg)">Two locks, not one:</b> the shared policy in the app, and a read-only transaction on the server.</span>
 <span>· <b style="font-weight: 500; color: var(--fg)">Per-profile ceiling:</b> <span class="mono" style="font-size: 13px">access_mode = "read"</span> can’t be raised from the UI.</span>
@@ -203,7 +203,7 @@ body{margin:0}
 <span style="font-size: 44px; font-weight: 500; letter-spacing: -0.03em; color: var(--ok)">−91% <span style="font-size: 16px; color: var(--muted); letter-spacing: 0">estimated cost</span></span>
 <span style="font-size: 14.5px; color: var(--muted)">Seq Scan becomes an Index Scan. PlanDiff compares it with the pinned baseline. Nothing was written — to keep it, run the real <span class="mono" style="font-size: 13px">CREATE INDEX</span> yourself.</span>
 </div></sc-if>
-<sc-if value="{{hypoIdle}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14.5px; color: var(--faint)">The AI Planner can suggest the index; you approve before anything runs.</span></sc-if>
+<sc-if value="{{hypoIdle}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14.5px; color: var(--faint)">The AI Planner can suggest the index. Nothing is built on disk by the test.</span></sc-if>
 </div>
 </div>
 </section>
@@ -212,18 +212,20 @@ body{margin:0}
 <section id="privacy" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
 <div class="sr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 18px">
-<span class="klbl"><kbd>hipaa_strict</kbd> privacy mode</span>
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">Ask the assistant. <span class="em">Keep the data.</span></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted)">Before a prompt leaves the app it passes a privacy boundary: SQL literals are scrubbed, emails, phone and SSN-like numbers are redacted, and result rows are never sent. In the default privacy mode, cloud models are blocked until you allow them — or use Ollama or the built-in offline advisor.</p>
+<span class="klbl"><kbd>Settings</kbd> › Privacy &amp; data</span>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">Ask the assistant. <span class="em">Choose what it sees.</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted)">Before anything goes to a model it passes a privacy boundary. In Standard mode, the default, emails, phone and SSN-like numbers are redacted. Rows the bot reads, and SQL, saved queries and plans you attach, can be sent with those redactions, and cloud models are allowed. In HIPAA strict mode, values in SQL, in plans and in columns that look like identifiers are masked too, and cloud models are blocked until you allow them. To keep everything on your computer, use Ollama or the built-in offline advisor.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
 <sc-for list="{{priv}}" as="p" hint-placeholder-count="4"><div class="tile" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14.5px; color: var(--fg)">{{p.t}}</span><span style="font-size: 13px; line-height: 1.5; color: var(--muted)">{{p.d}}</span></div></sc-for>
 </div>
 </div>
 <div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
-<span class="mono" style="font-size: 12px; color: var(--faint)">you type</span>
-<div class="well mono" style="padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; color: var(--prose)">Why is <span style="color: var(--kw)">SELECT</span> * <span style="color: var(--kw)">FROM</span> visits <span style="color: var(--kw)">WHERE</span> email = <span style="color: var(--str)">'maya@example.com'</span> <span style="color: var(--kw)">AND</span> mrn = <span style="color: var(--str)">48213</span> slow?</div>
-<span class="mono" style="font-size: 12px; color: var(--faint)">what leaves your machine</span>
-<div class="well mono" style="padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; color: var(--prose)">Why is <span style="color: var(--kw)">SELECT</span> * <span style="color: var(--kw)">FROM</span> visits <span style="color: var(--kw)">WHERE</span> email = <span style="color: var(--accent)">$1</span> <span style="color: var(--kw)">AND</span> mrn = <span style="color: var(--accent)">$2</span> slow?</div>
+<span style="font-size: 16px; font-weight: 500">HIPAA strict mode</span>
+<span class="mono" style="font-size: 12px; color: var(--faint)">SQL you attach from the editor</span>
+<div class="well mono" style="padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; color: var(--prose)"><span style="color: var(--kw)">SELECT</span> * <span style="color: var(--kw)">FROM</span> visits <span style="color: var(--kw)">WHERE</span> email = <span style="color: var(--str)">'maya@example.com'</span> <span style="color: var(--kw)">AND</span> mrn = <span style="color: var(--str)">48213</span>;</div>
+<span class="mono" style="font-size: 12px; color: var(--faint)">what leaves your machine in HIPAA strict mode</span>
+<div class="well mono" style="padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; color: var(--prose)"><span style="color: var(--kw)">SELECT</span> * <span style="color: var(--kw)">FROM</span> visits <span style="color: var(--kw)">WHERE</span> email = <span style="color: var(--accent)">$1</span> <span style="color: var(--kw)">AND</span> mrn = <span style="color: var(--accent)">$2</span>;</div>
+<span style="font-size: 13px; line-height: 1.5; color: var(--muted)">Text you type yourself is only checked for patterns such as emails. Its literals are not replaced, in either mode.</span>
 <span class="mono" style="margin-top: 4px; font-size: 12px; color: var(--faint)">model</span>
 <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{provs}}" as="p" hint-placeholder-count="6"><button class="tb" onClick="{{p.go}}" aria-pressed="{{p.on}}" style="padding: 7px 12px; border-radius: 999px; border: 1px solid {{p.line}}; background: {{p.bg}}; color: {{p.c}}; font: 500 13px 'Space Grotesk', sans-serif">{{p.t}}</button></sc-for></div>
 <button class="tb" role="switch" aria-checked="{{cloudOk}}" onClick="{{toggleCloud}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 10px 2px 0; border: 0; background: transparent; font: 400 14px 'Space Grotesk', sans-serif; color: var(--fg); text-align: left">Cloud under HIPAA: Allowed<span style="width: 40px; height: 22px; flex-shrink: 0; border-radius: 11px; padding: 3px; box-sizing: border-box; background: {{swBg}}; transition: background .3s"><span style="display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; transform: translateX({{swX}}); transition: transform .35s var(--spring)"></span></span></button>
@@ -237,7 +239,7 @@ body{margin:0}
 <div class="sr" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
 <span class="klbl"><kbd>~/.config/nexql/config.toml</kbd></span>
 <h2 style="margin: 0; max-width: 820px; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04">One config. <span class="em">Three ways in.</span></h2>
-<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.65; color: var(--muted)">Add a connection once and the VS Code extension, the MCP server and the desktop app all see it. Passwords stay in your OS keyring, never in the file.</p>
+<p style="margin: 0; max-width: 640px; font-size: 17px; line-height: 1.65; color: var(--muted)">Add a connection once and the VS Code extension, the MCP server and the desktop app all see it. Passwords stay in your OS keyring, or in an encrypted file if there is none, never in config.toml.</p>
 </div>
 <div class="sr" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
 <a class="card lit tb" onMouseMove="{{lit}}" href="Main.dc.html" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; color: var(--fg)"><span class="mono" style="font-size: 12px; color: var(--faint)">.pgsql notebooks</span><span style="font-size: 20px; font-weight: 500">NexQL for VS Code</span><span style="font-size: 14.5px; line-height: 1.55; color: var(--muted)">Open the same notebooks in either app. Results never get written into the file.</span><span style="font-size: 14px; color: var(--accent)">Visit the extension →</span></a>
@@ -276,15 +278,15 @@ body{margin:0}
 <section id="plans" style="max-width: 1236px; margin: 0 auto; padding: 150px 28px 0">
 <div class="sr" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px">
 <span class="klbl"><kbd>Free</kbd> to use</span>
-<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05">The workbench is free. <span class="em">Sync is how you support it.</span></h2>
-<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.6; color: var(--muted)">Plans are being finalised during the beta. What each one unlocks:</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05">The workbench is free. <span class="em">Paid plans come later.</span></h2>
+<p style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.6; color: var(--muted)">Paid plans are not available yet. These are the features we plan for them:</p>
 </div>
 <div class="sr" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
 <sc-for list="{{plans}}" as="p" hint-placeholder-count="3"><div class="card" style="padding: 26px; display: flex; flex-direction: column; gap: 14px; border-color: {{p.line}}"><span style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 22px; font-weight: 500">{{p.t}}</span><span class="mono" style="font-size: 11.5px; color: {{p.tagC}}">{{p.tag}}</span></span><span style="font-size: 14.5px; color: var(--muted)">{{p.d}}</span><sc-for list="{{p.items}}" as="i" hint-placeholder-count="3"><span style="font-size: 14.5px; color: var(--prose)">✓ {{i.t}}</span></sc-for></div></sc-for>
 </div>
 </section>
 
-<div style="padding-top: 140px"><dc-import name="NextStep" href="DeskGet.dc.html" title="One binary." em="Open it and press a key." sub="The beta runs on Linux, macOS (Apple silicon) and Windows. Early builds are not code-signed yet." cta="Download the beta" in-page="{{ true }}" hint-size="100%,360px"></dc-import></div>
+<div style="padding-top: 140px"><dc-import name="NextStep" href="DeskGet.dc.html" title="One binary." em="Open it and press a key." sub="The beta runs on Linux, macOS (Apple silicon and Intel) and Windows. Early builds are not code-signed yet." cta="Download the beta" in-page="{{ true }}" hint-size="100%,360px"></dc-import></div>
 <dc-import name="Footer" site="desk" in-page="{{ true }}" hint-size="100%,330px"></dc-import>
 </div>
 </x-dc>
@@ -324,8 +326,8 @@ class Component extends DCLogic {
     const HINTS = { idle: 'Press a key above — the window answers. Sample data, nothing leaves this page.', run: 'One result tab per statement. Paged grid, every column type, cancel any time.', explain: 'Plan as a tree, bottleneck marked. Ask AI or test a hypothetical index from here.', palette: 'Everything in the app is in the palette. Type to filter.' };
     const readM = !s.write;
     const PROV = ['Built-in offline', 'Ollama · local', 'OpenAI', 'Anthropic', 'Gemini', 'OpenRouter'], cloudSel = s.prov >= 2, blocked = cloudSel && !s.cloud;
-    const IMPS = [['pgAdmin', ['In pgAdmin 4: Tools › Import/Export Servers… — save servers.json.', 'In NexQL Desktop: Settings › Connections › Import, pick servers.json.', 'Each server becomes a profile and opens in READ. Type each password once; it goes to your OS keyring.']],
-      ['DBeaver', ['In NexQL Desktop: Settings › Connections › Import.', 'Choose DBeaver and point it at your DBeaver connections.', 'Profiles open in READ. Passwords go to the keyring, not the file.']],
+    const IMPS = [['pgAdmin', ['In pgAdmin 4: Tools › Import/Export Servers… — save servers.json.', 'In NexQL Desktop: Settings › Connections › Import, pick servers.json.', 'Each server becomes a profile and opens in READ. Type each password once; it goes to your OS keyring, or an encrypted file if there is none.']],
+      ['DBeaver', ['In NexQL Desktop: Settings › Connections › Import.', 'Choose DBeaver and point it at your DBeaver connections.', 'Profiles open in READ. Passwords go to the keyring or an encrypted file, not config.toml.']],
       ['pg_service.conf', ['Settings › Connections › Import, choose pg_service.conf.', 'Every service entry becomes a profile with the same name.', 'Profiles open in READ.']],
       ['.pgpass', ['Settings › Connections › Import, choose .pgpass.', 'Host, port, database and user become profiles.', 'Profiles open in READ.']],
       ['NexQL for VS Code', ['Nothing to import — both apps read ~/.config/nexql/config.toml.', 'Open NexQL Desktop: your extension connections are already in the sidebar.', 'Notebooks (.pgsql) open in either app.']]];
@@ -359,17 +361,17 @@ class Component extends DCLogic {
       hypo: () => this.setState({ hypo: 1, pinned: true }), approve: () => this.setState({ hypo: 2 }), reject: () => this.setState({ hypo: 0 }),
       hypoAsk: s.hypo === 1, hypoDone: s.hypo === 2, hypoIdle: s.hypo === 0,
       // PRIVACY demo
-      priv: [['Encrypted history', 'SQLCipher database, key in your OS keyring. Literals and comments stripped from history.'], ['No row data to models', 'Results never go into a prompt.'], ['Keys from env only', 'API keys are read from environment variables and never written to disk.'], ['Telemetry off', 'Opt-in only, and it never holds SQL, table names or hostnames.']].map(p => ({ t: p[0], d: p[1] })),
+      priv: [['Encrypted history', 'SQLCipher database, key in your OS keyring or an encrypted file. HIPAA strict mode also removes literals and comments.'], ['You choose what models see', 'Standard mode can send rows the bot reads, with emails, phone and SSN-like numbers redacted. HIPAA strict also masks columns that look like identifiers.'], ['Keys in your keyring', 'API keys are kept in your OS keyring, or in an encrypted file if there is none, or read from an environment variable. They are never written to settings.json.'], ['Telemetry off', 'Opt-in only, and it never holds SQL, table names or hostnames.']].map(p => ({ t: p[0], d: p[1] })),
       provs: PROV.map((t, i) => { const on = s.prov === i, cl = i >= 2; return { t, on, go: () => this.setState({ prov: i }), line: on ? (cl && !s.cloud ? 'var(--hot)' : 'var(--accent)') : 'var(--line)', bg: on ? 'color-mix(in srgb, ' + (cl && !s.cloud ? 'var(--hot)' : 'var(--accent)') + ' 12%, transparent)' : 'transparent', c: on ? 'var(--fg)' : 'var(--muted)' }; }),
       cloudOk: s.cloud, swBg: s.cloud ? 'var(--warn)' : 'color-mix(in srgb, var(--fg) 18%, transparent)', swX: s.cloud ? '18px' : '0px', toggleCloud: () => this.setState({ cloud: !s.cloud }),
-      verdict: blocked ? '✕ Blocked under hipaa_strict. Pick a local model, or allow cloud under HIPAA in Settings.' : cloudSel ? 'Sent to ' + PROV[s.prov] + ' — scrubbed prompt only, no rows. You allowed cloud models.' : '✓ Stays on this computer. ' + PROV[s.prov] + ' runs locally.',
+      verdict: blocked ? '✕ Blocked under hipaa_strict. Pick a local model, or allow cloud under HIPAA in Settings.' : cloudSel ? 'Sent to ' + PROV[s.prov] + '. In HIPAA strict mode, values in SQL and in identifier columns are masked first. You allowed cloud models.' : '✓ Stays on this computer. ' + PROV[s.prov] + ' runs locally.',
       verdictBg: blocked ? 'color-mix(in srgb, var(--hot) 12%, transparent)' : cloudSel ? 'color-mix(in srgb, var(--warn) 12%, transparent)' : 'color-mix(in srgb, var(--ok) 12%, transparent)',
       verdictC: blocked ? 'var(--hot)' : cloudSel ? 'var(--warn)' : 'var(--ok)',
       // IMPORT
       imps: IMPS.map((x, i) => { const on = s.imp === i; return { t: x[0], on, go: () => this.setState({ imp: i }), line: on ? 'var(--accent)' : 'var(--line)', bg: on ? 'color-mix(in srgb, var(--accent) 12%, transparent)' : 'transparent', c: on ? 'var(--fg)' : 'var(--muted)' }; }),
       impSteps: IMPS[s.imp][1].map((t, i) => ({ n: i + 1, t })),
       feats: FEATS.map(f => ({ k: f[0], t: f[1], d: f[2] })),
-      plans: [['Free', 'The whole workbench.', ['Querying, EXPLAIN and the AI assistant', 'Explorer, ERD, notebooks, DBA tools', 'MCP for your AI tools'], 'beta', 'var(--accent)'], ['Sponsor', 'Everything in Free, plus:', ['Encrypted cloud sync', 'Priority AI gateway'], 'paid', 'var(--line)'], ['Singularity', 'Everything in Sponsor, plus:', ['Multi-device vault', 'Team shared notebooks'], 'paid', 'var(--line)']].map((p, i) => ({ t: p[0], d: p[1], items: p[2].map(t => ({ t })), tag: p[3], tagC: i === 0 ? 'var(--accent)' : 'var(--faint)', line: i === 0 ? 'color-mix(in srgb, var(--accent) 40%, transparent)' : 'var(--line)' }))
+      plans: [['Free', 'The whole workbench.', ['Querying, EXPLAIN and the AI assistant', 'Explorer, ERD, notebooks, DBA tools', 'MCP for your AI tools'], 'beta', 'var(--accent)'], ['Sponsor', 'Everything in Free, plus:', ['Cloud sync', 'Priority AI gateway'], 'planned', 'var(--line)'], ['Singularity', 'Everything in Sponsor, plus:', ['Multi-device vault', 'Team shared notebooks'], 'planned', 'var(--line)']].map((p, i) => ({ t: p[0], d: p[1], items: p[2].map(t => ({ t })), tag: p[3], tagC: i === 0 ? 'var(--accent)' : 'var(--faint)', line: i === 0 ? 'color-mix(in srgb, var(--accent) 40%, transparent)' : 'var(--line)' }))
     };
   }
 }
