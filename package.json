@@ -11,7 +11,8 @@
     "check:copy": "node scripts/check-copy.mjs",
     "sync:manifest": "node scripts/sync-manifest.mjs",
     "sync:themes": "node scripts/sync-themes.mjs",
-    "sync:mcp-tools": "node scripts/sync-mcp-tools.mjs"
+    "sync:mcp-tools": "node scripts/sync-mcp-tools.mjs",
+    "sync:desktop-compare": "node scripts/sync-desktop-compare.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",

@@ -68,7 +68,7 @@ body{margin:0}
 
 <section style="max-width: 1236px; margin: 0 auto; padding: 96px 28px 0">
 <div class="enter" style="display: flex; flex-direction: column; gap: 18px; max-width: 780px">
-<span class="klbl"><kbd>v0.2</kbd> public beta</span>
+<span class="klbl"><kbd>v0.3</kbd> public beta</span>
 <h1 style="margin: 0; font-size: clamp(42px, 6vw, 76px); line-height: 1">Download the beta. <span class="em">It’s one file.</span></h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted)">No installer and no runtime to set up — unpack it and open it. Pick your computer:</p>
 </div>
@@ -181,7 +181,7 @@ class Component extends DCLogic {
     const o = OS[s.os];
     const FL = [['--doctor', 'Where files live, profiles found, which psql/pg_dump/pg_restore it will use.'], ['--gpu-info', 'Your display session and GPU devices — the first thing to share if the window looks wrong (Linux).'], ['--diagnostics-bundle', 'A secret-free JSON report (file mode 0600) to attach to an issue. No passwords, no SQL.']];
     const OUT = [
-      [['=== NexQL Desktop Doctor ===', '#e6edf3'], ['version=0.2.3', '#c9d1d9'], ['config_path=~/.config/nexql/config.toml', '#c9d1d9'], ['data_dir=~/.local/share/nexql', '#c9d1d9'], ['profiles_loaded=3', '#7ee8a8'], ['tool_psql=psql (PostgreSQL) 17.2 (/usr/bin/psql, source=PATH)', '#c9d1d9'], ['tool_pg_dump=pg_dump (PostgreSQL) 17.2 (/usr/bin/pg_dump, source=PATH)', '#c9d1d9'], ['tool_pg_restore=not_found (install or set pg_tools_dir)', '#f5b23a']],
+      [['=== NexQL Desktop Doctor ===', '#e6edf3'], ['version=0.3.0', '#c9d1d9'], ['config_path=~/.config/nexql/config.toml', '#c9d1d9'], ['data_dir=~/.local/share/nexql', '#c9d1d9'], ['profiles_loaded=3', '#7ee8a8'], ['tool_psql=psql (PostgreSQL) 17.2 (/usr/bin/psql, source=PATH)', '#c9d1d9'], ['tool_pg_dump=pg_dump (PostgreSQL) 17.2 (/usr/bin/pg_dump, source=PATH)', '#c9d1d9'], ['tool_pg_restore=not_found (install or set pg_tools_dir)', '#f5b23a']],
       [['=== NexQL Desktop GPU & Session Diagnostics ===', '#e6edf3'], ['XDG_SESSION_TYPE=wayland', '#c9d1d9'], ['WAYLAND_DISPLAY=wayland-0', '#c9d1d9'], ['DISPLAY=:0', '#c9d1d9'], ['DRI_PRIME=<unset>', '#7d8590'], ['VK_ICD_FILENAMES=<unset>', '#7d8590'], ['-- /dev/dri --', '#7d8590'], ['  /dev/dri/card1', '#c9d1d9'], ['  /dev/dri/renderD128', '#c9d1d9']],
       [['diagnostics_bundle=~/.local/share/nexql/nexql-diagnostics-20261212_093000.json', '#7ee8a8'], ['# version, theme count, PG tool resolution, session type,', '#7d8590'], ['# update channel, keymap preset, telemetry opt-in', '#7d8590'], ['# no passwords · no SSH keys · no SQL · mode 0600', '#7d8590']]];
     return { ...B,
@@ -196,7 +196,7 @@ class Component extends DCLogic {
         ['The psql pane or backup can’t find PostgreSQL tools', 'Install the PostgreSQL client tools, or point NexQL at them with pg_tools_dir in Settings. The doctor shows what it found.', 'nexql-desktop --doctor'],
         ['I can’t edit cells behind PgBouncer', 'Behind a transaction-mode pooler, column types are known only for SELECT and VALUES, and the grid is editable only when a SELECT reads one table with plain columns. Set pooler_mode per profile if detection guesses wrong.', '[profiles.prod.desktop] pooler_mode = "transaction"'],
         ['It asks for my SSH key passphrase after every restart', 'By design — the passphrase is kept in memory only and never saved. Add the key to ssh-agent and NexQL uses it without asking.', 'ssh-add ~/.ssh/id_ed25519'],
-        ['Screen readers and translations', 'Screen reader support is planned for 1.0. Translations come later.', '']].map((q, k) => ({ q: q[0], a: q[1], code: q[2], open: s.faq === k, rot: s.faq === k ? 45 : 0, toggle: () => this.setState({ faq: s.faq === k ? -1 : k }) }))
+        ['Screen readers and translations', 'Screen readers work since 0.3: controls, results and errors have names and are read out, and F6 moves between the parts of the window. The interface is in English only; translations come later.', '']].map((q, k) => ({ q: q[0], a: q[1], code: q[2], open: s.faq === k, rot: s.faq === k ? 45 : 0, toggle: () => this.setState({ faq: s.faq === k ? -1 : k }) }))
     };
   }
 }

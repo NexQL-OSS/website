@@ -1,0 +1,946 @@
+{
+  "tools": [
+    {
+      "key": "nexql",
+      "name": "NexQL",
+      "url": "https://nexql.astrx.dev/desktop",
+      "version": "0.3.0"
+    },
+    {
+      "key": "pgadmin4",
+      "name": "pgAdmin 4",
+      "url": "https://www.pgadmin.org",
+      "version": "9.20"
+    },
+    {
+      "key": "dbeaver",
+      "name": "DBeaver CE",
+      "url": "https://dbeaver.io",
+      "version": "26.3.1"
+    },
+    {
+      "key": "beekeeper",
+      "name": "Beekeeper CE",
+      "url": "https://www.beekeeperstudio.io",
+      "version": "6.3.5"
+    },
+    {
+      "key": "dbgate",
+      "name": "DbGate CE",
+      "url": "https://dbgate.org",
+      "version": "7.4.0"
+    },
+    {
+      "key": "antares",
+      "name": "Antares SQL",
+      "url": "https://antares-sql.app",
+      "version": "1.0.0"
+    }
+  ],
+  "metrics": {
+    "ready": [
+      0.53,
+      5.16,
+      6.07,
+      3.473,
+      1.529,
+      1.773
+    ],
+    "window": [
+      0.277,
+      0.334,
+      3.316,
+      2.471,
+      0.277,
+      0.77
+    ],
+    "idleMemory": [
+      175,
+      608.8,
+      623.6,
+      877.7,
+      396.4,
+      445.4
+    ],
+    "idleCpu": [
+      0.23,
+      1.4,
+      0.97,
+      1.8,
+      0.73,
+      0.97
+    ],
+    "size": [
+      81.3,
+      711.4,
+      222.2,
+      1131.5,
+      551.4,
+      360.2
+    ],
+    "time100k": [
+      0.562,
+      16.351,
+      48.351,
+      9.122,
+      2.199,
+      2.893
+    ],
+    "memory100k": [
+      214.4,
+      2663,
+      1086,
+      1863.4,
+      737,
+      916.3
+    ],
+    "time1m": [
+      3.899,
+      null,
+      null,
+      null,
+      12.93,
+      27.497
+    ],
+    "memory1m": [
+      328.2,
+      null,
+      null,
+      null,
+      815.1,
+      3445.8
+    ],
+    "maxRows": [
+      1000000,
+      250000,
+      250000,
+      500000,
+      1000000,
+      1000000
+    ],
+    "scrollCpu": [
+      1.357,
+      13.911,
+      3.325,
+      12.77,
+      4.416,
+      3.555
+    ],
+    "burstCpu": [
+      0.838,
+      14.318,
+      33.273,
+      6.653,
+      8.914,
+      12.801
+    ],
+    "burstTime": [
+      6.837,
+      19.013,
+      25.631,
+      5.189,
+      12.137,
+      11.665
+    ]
+  },
+  "features": [
+    {
+      "id": "sql-editor",
+      "name": "Multi-tab SQL editor with syntax highlighting",
+      "category": "query",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "autocomplete",
+      "name": "Schema-aware SQL autocomplete",
+      "category": "query",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "explain-visual",
+      "name": "Graphical EXPLAIN / execution plan viewer",
+      "category": "query",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "partial",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "query-history",
+      "name": "Searchable query history",
+      "category": "query",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "saved-snippets",
+      "name": "Saved snippets / SQL templates",
+      "category": "query",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "gap": false
+    },
+    {
+      "id": "visual-query-builder",
+      "name": "Visual query builder / query designer",
+      "category": "query",
+      "values": [
+        "no",
+        "no",
+        "paid",
+        "no",
+        "paid",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "result-grouping",
+      "name": "Grouping rows in result grid",
+      "category": "query",
+      "values": [
+        "no",
+        "no",
+        "yes",
+        "no",
+        "paid",
+        "no"
+      ],
+      "gap": true
+    },
+    {
+      "id": "scripting-macros",
+      "name": "Scripting / macros (recorded macros or script automation)",
+      "category": "query",
+      "values": [
+        "partial",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "sql-format",
+      "name": "SQL formatter",
+      "category": "query",
+      "values": [
+        "yes",
+        "partial",
+        "yes",
+        "unknown",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "sql-file-open-save",
+      "name": "Open/save .sql files and restore tabs",
+      "category": "query",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "sql-notebooks",
+      "name": "SQL notebooks (cell-based, .pgsql)",
+      "category": "query",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "ai-assistant",
+      "name": "AI assistant / chat",
+      "category": "ai",
+      "values": [
+        "yes",
+        "yes",
+        "partial",
+        "paid",
+        "paid",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "data-grid-edit",
+      "name": "Inline table data editing",
+      "category": "data",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "query-result-edit",
+      "name": "Directly edit query results",
+      "category": "data",
+      "values": [
+        "yes",
+        "yes",
+        "unknown",
+        "paid",
+        "paid",
+        "unknown"
+      ],
+      "gap": false
+    },
+    {
+      "id": "import-data",
+      "name": "Import data from files (CSV/JSON/SQL)",
+      "category": "data",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "paid",
+        "yes",
+        "partial"
+      ],
+      "gap": false
+    },
+    {
+      "id": "export-results",
+      "name": "Export results (CSV/JSON and more)",
+      "category": "data",
+      "values": [
+        "yes",
+        "partial",
+        "yes",
+        "partial",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "backup-restore-ui",
+      "name": "Native backup/restore UI (pg_dump/pg_restore)",
+      "category": "data",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "paid",
+        "partial",
+        "partial"
+      ],
+      "gap": false
+    },
+    {
+      "id": "data-compare",
+      "name": "Table data comparison",
+      "category": "data",
+      "values": [
+        "yes",
+        "no",
+        "paid",
+        "no",
+        "paid",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "mock-data",
+      "name": "Mock / fake data generation",
+      "category": "data",
+      "values": [
+        "no",
+        "no",
+        "paid",
+        "partial",
+        "no",
+        "yes"
+      ],
+      "gap": true
+    },
+    {
+      "id": "geometry-viewer",
+      "name": "PostGIS geometry / spatial viewer",
+      "category": "data",
+      "values": [
+        "no",
+        "yes",
+        "yes",
+        "partial",
+        "no",
+        "no"
+      ],
+      "gap": true
+    },
+    {
+      "id": "grid-filter-sort",
+      "name": "Filter and sort data grid",
+      "category": "data",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "transaction-control",
+      "name": "Manual commit / transaction control",
+      "category": "data",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "master-detail",
+      "name": "Foreign-key / master-detail navigation",
+      "category": "data",
+      "values": [
+        "yes",
+        "unknown",
+        "yes",
+        "yes",
+        "paid",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "import-from-other-tools",
+      "name": "Import from other tools (connections/settings)",
+      "category": "data",
+      "values": [
+        "yes",
+        "no",
+        "yes",
+        "no",
+        "partial",
+        "partial"
+      ],
+      "gap": false
+    },
+    {
+      "id": "object-explorer",
+      "name": "Database object browser / tree",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "er-diagram",
+      "name": "ER diagram viewer",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "paid",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "erd-design-ddl",
+      "name": "ERD design with DDL generation",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "paid",
+        "no",
+        "unknown",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "schema-diff",
+      "name": "Schema diff / compare",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "paid",
+        "partial",
+        "paid",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "table-designer",
+      "name": "No-code table creator / editor",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "index-management",
+      "name": "Create/edit indexes, foreign keys and constraints",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "partition-management",
+      "name": "Partition management",
+      "category": "schema",
+      "values": [
+        "partial",
+        "yes",
+        "yes",
+        "unknown",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "tablespace-management",
+      "name": "Tablespace management",
+      "category": "schema",
+      "values": [
+        "partial",
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "foreign-tables",
+      "name": "Foreign data wrappers / foreign tables UI",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "event-triggers",
+      "name": "Event trigger management",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "extensions-ui",
+      "name": "Extensions management UI",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "maintenance-dialogs",
+      "name": "Maintenance dialogs (VACUUM/ANALYZE/REINDEX)",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "ddl-script-generation",
+      "name": "View/generate DDL scripts for objects",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "partial",
+        "unknown",
+        "unknown"
+      ],
+      "gap": false
+    },
+    {
+      "id": "roles-grants",
+      "name": "Role/user and permission management",
+      "category": "schema",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "no",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "grant-wizard",
+      "name": "Bulk grant wizard",
+      "category": "schema",
+      "values": [
+        "partial",
+        "yes",
+        "no",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "plpgsql-debugger",
+      "name": "PL/pgSQL procedural debugger",
+      "category": "schema",
+      "values": [
+        "no",
+        "yes",
+        "paid",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": true
+    },
+    {
+      "id": "activity-monitor",
+      "name": "Server activity / session monitor with kill",
+      "category": "admin",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "dashboard-charts",
+      "name": "Monitoring dashboard and result charts",
+      "category": "admin",
+      "values": [
+        "yes",
+        "yes",
+        "partial",
+        "no",
+        "paid",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "job-scheduling",
+      "name": "Job scheduling (pgAgent / pg_cron)",
+      "category": "admin",
+      "values": [
+        "yes",
+        "yes",
+        "paid",
+        "no",
+        "no",
+        "partial"
+      ],
+      "gap": false
+    },
+    {
+      "id": "ssh-tunnel",
+      "name": "SSH tunnel connections",
+      "category": "connection",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "ssl-tls",
+      "name": "SSL/TLS connections",
+      "category": "connection",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "connection-folders",
+      "name": "Organize connections in folders",
+      "category": "connection",
+      "values": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "unknown",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "read-only-mode",
+      "name": "Read-only connection mode",
+      "category": "connection",
+      "values": [
+        "yes",
+        "unknown",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "phi-redaction",
+      "name": "PHI redaction and encrypted audit log",
+      "category": "connection",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "multi-engine",
+      "name": "Multiple database engines (beyond PostgreSQL)",
+      "category": "platform",
+      "values": [
+        "no",
+        "no",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": true
+    },
+    {
+      "id": "web-server-mode",
+      "name": "Web / server deployment mode",
+      "category": "platform",
+      "values": [
+        "no",
+        "yes",
+        "no",
+        "no",
+        "yes",
+        "no"
+      ],
+      "gap": true
+    },
+    {
+      "id": "plugins",
+      "name": "Plugin / extension system",
+      "category": "platform",
+      "values": [
+        "partial",
+        "unknown",
+        "partial",
+        "partial",
+        "no",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "multi-window",
+      "name": "Multi-window / split workspace",
+      "category": "platform",
+      "values": [
+        "yes",
+        "unknown",
+        "unknown",
+        "yes",
+        "unknown",
+        "partial"
+      ],
+      "gap": false
+    },
+    {
+      "id": "i18n",
+      "name": "Localization / translated UI",
+      "category": "platform",
+      "values": [
+        "no",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "gap": true
+    },
+    {
+      "id": "accessibility",
+      "name": "Keyboard and screen-reader accessibility",
+      "category": "platform",
+      "values": [
+        "yes",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "vim-mode",
+      "name": "Vim keybindings mode",
+      "category": "platform",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "yes",
+        "yes",
+        "no"
+      ],
+      "gap": false
+    },
+    {
+      "id": "command-palette",
+      "name": "Command palette",
+      "category": "platform",
+      "values": [
+        "yes",
+        "no",
+        "no",
+        "no",
+        "no",
+        "yes"
+      ],
+      "gap": false
+    },
+    {
+      "id": "offline-schema-index",
+      "name": "Persisted/offline schema index",
+      "category": "schema",
+      "values": [
+        "partial",
+        "no",
+        "no",
+        "no",
+        "no",
+        "no"
+      ],
+      "gap": false
+    }
+  ]
+}

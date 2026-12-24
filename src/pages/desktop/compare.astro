@@ -1,0 +1,250 @@
+---
+/**
+ * NexQL Desktop next to five other free PostgreSQL tools. Every number and every cell comes from
+ * compare.json (npm run sync:desktop-compare), which is read from the benchmark in the desktop repo.
+ */
+import CanvasLayout from "../../sites/desktop/layouts/CanvasLayout.astro";
+import Chrome from "../../canvas/Chrome.js";
+import NextStep from "../../canvas/NextStep.js";
+import data from "../../sites/desktop/data/compare.json";
+
+const { tools, metrics, features } = data;
+const REPO = "https://github.com/NexQL-OSS/desktop";
+
+type Metric = keyof typeof metrics;
+type Row = { label: string; key: Metric; fmt: (n: number) => string; best?: "max" };
+
+const sec = (n: number) => `${n.toFixed(n < 10 ? 2 : 1)} s`;
+const mb = (n: number) => `${Math.round(n).toLocaleString("en-US")} MB`;
+const int = (n: number) => n.toLocaleString("en-US");
+
+const TABLES: { title: string; rows: Row[] }[] = [
+  {
+    title: "Startup and idle",
+    rows: [
+      { label: "Ready to use", key: "ready", fmt: sec },
+      { label: "First window", key: "window", fmt: sec },
+      { label: "Idle memory", key: "idleMemory", fmt: mb },
+      { label: "Idle CPU, one core", key: "idleCpu", fmt: (n) => `${n.toFixed(2)}%` },
+      { label: "Size on disk", key: "size", fmt: mb },
+    ],
+  },
+  {
+    title: "Large results",
+    rows: [
+      { label: "100,000 rows: time to show", key: "time100k", fmt: sec },
+      { label: "100,000 rows: peak memory", key: "memory100k", fmt: mb },
+      { label: "1,000,000 rows: time to show", key: "time1m", fmt: sec },
+      { label: "1,000,000 rows: peak memory", key: "memory1m", fmt: mb },
+      { label: "Most rows shown", key: "maxRows", fmt: int, best: "max" },
+      { label: "Scrolling for 10 s: CPU time", key: "scrollCpu", fmt: sec },
+      { label: "30 queries in a row: CPU time", key: "burstCpu", fmt: sec },
+      { label: "30 queries in a row: total time", key: "burstTime", fmt: sec },
+    ],
+  },
+];
+
+const cells = (row: Row) => {
+  const values = metrics[row.key] as (number | null)[];
+  const known = values.filter((v): v is number => v !== null);
+  // Compared as shown, so two tools with the same text are both best.
+  const best = row.fmt(row.best === "max" ? Math.max(...known) : Math.min(...known));
+  return values.map((v) => (v === null ? { text: "not reached", best: false } : { text: row.fmt(v), best: row.fmt(v) === best }));
+};
+
+const BARS: Row[] = [
+  { label: "Ready to use", key: "ready", fmt: sec },
+  { label: "Idle memory", key: "idleMemory", fmt: mb },
+  { label: "Showing 100,000 rows", key: "time100k", fmt: sec },
+  { label: "Peak memory at 100,000 rows", key: "memory100k", fmt: mb },
+];
+const bars = BARS.map((row) => {
+  const values = metrics[row.key] as number[];
+  const max = Math.max(...values);
+  return {
+    label: row.label,
+    items: tools
+      .map((tool, i) => ({ name: tool.name, own: i === 0, text: row.fmt(values[i]), value: values[i], width: Math.max(1, (values[i] / max) * 100) }))
+      .sort((a, b) => a.value - b.value),
+  };
+});
+
+const WORD: Record<string, string> = { yes: "Yes", partial: "Partly", paid: "Paid", no: "No", unknown: "?" };
+const GROUPS = [
+  ["query", "Editor and queries"],
+  ["ai", "AI"],
+  ["data", "Data"],
+  ["schema", "Schema"],
+  ["admin", "Server"],
+  ["connection", "Connections"],
+  ["platform", "Platform"],
+].map(([id, title]) => ({ title, rows: features.filter((f) => f.category === id) }));
+const gaps = features.filter((f) => f.gap);
+const others = tools.slice(1);
+---
+
+<CanvasLayout
+  title="NexQL Desktop compared with pgAdmin, DBeaver, Beekeeper, DbGate and Antares"
+  description={`Startup, memory, large results and ${features.length} features of NexQL Desktop next to five other free PostgreSQL tools. Measured on one Linux laptop, with the raw data and where NexQL does not lead.`}
+>
+  <Chrome client:load site="desk" active="/desktop/compare" />
+
+  <div class="cmp">
+    <header class="top enter">
+      <span class="klbl"><kbd>v{tools[0].version}</kbd> measured in December 2026</span>
+      <h1>Fast is a claim. <span class="em">Here are the numbers.</span></h1>
+      <p>
+        NexQL Desktop next to five other free PostgreSQL tools: how fast they start, what they need, how they
+        handle large results, and what they can do. That includes the places where NexQL does not lead.
+      </p>
+    </header>
+
+    <section aria-label="Four results as bars" class="bars">
+      {bars.map((chart) => (
+        <div class="card bar-card">
+          <h2>{chart.label}</h2>
+          <ul>
+            {chart.items.map((item) => (
+              <li class:list={[{ own: item.own }]}>
+                <span class="bn">{item.name}</span>
+                <span class="bt" aria-hidden="true"><i style={`width:${item.width.toFixed(1)}%`} /></span>
+                <span class="bv mono">{item.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+    <p class="note">Shorter is better in all four.</p>
+
+    <section id="performance">
+      <h2 class="h">Performance, <span class="em">row by row.</span></h2>
+      {TABLES.map((table) => (
+        <div class="card scroll" tabindex="0" role="region" aria-label={table.title}>
+          <table>
+            <thead>
+              <tr><th scope="col">{table.title}</th>{tools.map((t) => <th scope="col">{t.name}</th>)}</tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  {cells(row).map((c) => <td class:list={["mono", { best: c.best, none: c.text === "not reached" }]}>{c.text}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+      <p class="note">Highlighted is the best in the row. “Not reached” means the tool hit a limit or stopped responding at a smaller size.</p>
+    </section>
+
+    <section class="two">
+      <div class="card pad">
+        <h2>Where NexQL does not lead</h2>
+        <ul class="plain">
+          <li>DbGate opens its window as fast.</li>
+          <li>Beekeeper finishes 30 queries in a row sooner.</li>
+          <li>{gaps.length} features that another free edition has are missing in NexQL: {gaps.map((g) => g.name.toLowerCase().replace("postgis", "PostGIS").replace("postgresql", "PostgreSQL").replace("pl/pgsql", "PL/pgSQL")).join("; ")}.</li>
+        </ul>
+      </div>
+      <div class="card pad">
+        <h2>How it was measured</h2>
+        <ul class="plain">
+          <li>One laptop (Core i5-9300H, 16 GB) with Linux and PostgreSQL 17. macOS and Windows were not measured.</li>
+          <li>Medians of 5 starts, and of 3 runs with large results. No app connects at startup.</li>
+          <li>Each step had a limit of 2 minutes and 6 GB of memory. NexQL keeps part of a large result in encrypted files on disk, which is part of why its memory stays low.</li>
+          <li>Row limits were lifted. By default DBeaver fetches 200 rows at a time and pgAdmin shows 1,000 per page, so everyday use of both is quicker than the table suggests.</li>
+          <li>NexQL {tools[0].version} was measured on 24 December 2026, the others on 21 and 22 December: {others.map((t) => `${t.name} ${t.version}`).join(", ")}.</li>
+        </ul>
+        <p><a href={`${REPO}/blob/main/bench/public/README.md`}>Charts, raw data and how to repeat it ↗</a></p>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="h">Features, <span class="em">all {features.length} of them.</span></h2>
+      <p class="lede">
+        NexQL was checked against its source. The other tools were checked against their own documentation, not by
+        hand. “Paid” means a paid edition has it, and “?” that the documentation does not say.
+      </p>
+      <div class="card scroll" tabindex="0" role="region" aria-label="Features">
+        <table class="feat">
+          <thead>
+            <tr><th scope="col">Feature</th>{tools.map((t) => <th scope="col">{t.name}</th>)}</tr>
+          </thead>
+          {GROUPS.map((group) => (
+            <tbody>
+              <tr class="grp"><th scope="rowgroup" colspan={tools.length + 1}><span>{group.title}</span></th></tr>
+              {group.rows.map((f) => (
+                <tr>
+                  <th scope="row">{f.name}</th>
+                  {f.values.map((v) => <td class={`v-${v}`}>{WORD[v]}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p class="note">
+        The <a href={`${REPO}/blob/main/bench/features.json`}>source for every cell ↗</a> is public. Something wrong or
+        out of date? <a href={`${REPO}/issues`}>Tell us ↗</a>. Product names belong to their owners.
+      </p>
+    </section>
+  </div>
+
+  <NextStep client:load inPage site="desk" href="DeskGet.dc.html" title="Try it on your own database." em="It’s one file." sub="Free during the public beta, for Linux, macOS and Windows." cta="Download the beta" pad="110px 28px 120px" />
+  <Chrome client:load site="desk" part="footer" />
+</CanvasLayout>
+
+<style>
+  .cmp { max-width: 1180px; margin: 0 auto; padding: 96px 28px 0; box-sizing: border-box; color: var(--fg); }
+  .top { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 800px; }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
+  .top p, .lede { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 720px; }
+  .lede { font-size: 16px; }
+  section { margin-top: 110px; display: flex; flex-direction: column; gap: 20px; }
+  .h { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.06; font-weight: 500; letter-spacing: -0.03em; }
+  .note { margin: 14px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  section > .note { margin: 0; }
+  .cmp a { color: var(--accent); }
+
+  .bars { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .bar-card { padding: 24px; }
+  .bar-card h2, .pad h2 { margin: 0 0 16px; font-size: 18px; font-weight: 500; }
+  .bar-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .bar-card li { display: grid; grid-template-columns: 104px 1fr 76px; gap: 12px; align-items: center; font-size: 13.5px; color: var(--muted); }
+  .bt { height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 6%, transparent); }
+  .bt i { display: block; height: 100%; min-width: 3px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 55%, transparent); }
+  .bv { text-align: right; font-size: 12.5px; white-space: nowrap; }
+  .own { color: var(--fg) !important; font-weight: 500; }
+  .own .bt i { background: var(--accent); }
+
+  .scroll { overflow-x: auto; }
+  .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  tbody:last-child tr:last-child > * { border-bottom: 0; }
+  th { font-weight: 500; color: var(--fg); }
+  thead th { font-size: 13px; color: var(--muted); }
+  thead th:nth-child(2) { color: var(--accent); }
+  th:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); text-align: left; padding-left: 20px; }
+  td { color: var(--muted); font-size: 13px; }
+  td.best { color: var(--fg); font-weight: 600; background: color-mix(in srgb, var(--accent) 13%, transparent); }
+  td.none { color: var(--faint); }
+  .feat th:first-child { white-space: normal; min-width: 210px; }
+  .feat td, .feat thead th:not(:first-child) { text-align: center; }
+  .feat .grp th { padding-top: 24px; color: var(--accent); font-size: 13px; }
+  .v-yes { color: var(--ok); }
+  .v-partial, .v-paid { color: var(--warn); }
+  .v-no, .v-unknown { color: var(--faint); }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .pad { padding: 28px; }
+  .plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--prose); }
+  .pad p { margin: 18px 0 0; font-size: 15px; }
+  @media (max-width: 640px) {
+    .cmp { padding: 64px 18px 0; }
+    .bar-card li { grid-template-columns: 92px 1fr 68px; gap: 8px; }
+    .feat th:first-child, th:first-child { min-width: 140px; max-width: 160px; white-space: normal; padding-left: 14px; }
+  }
+</style>
