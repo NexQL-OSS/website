@@ -70,7 +70,6 @@ export const PROVIDERS = [
   "OpenAI",
   "Anthropic",
   "Gemini",
-  "GitHub Models",
   "VS Code LM",
   "Ollama",
   "LM Studio",
@@ -98,7 +97,7 @@ export const GUARD_CARDS = [
   },
   {
     title: "Prod writes ask first",
-    body: "A write against a prod connection needs an explicit confirmation. Nothing from the assistant runs on its own either.",
+    body: "A write against a prod connection needs an explicit confirmation. Changes from the assistant wait for your approval too.",
     proof: "Confirm: UPDATE on PROD?",
   },
   {

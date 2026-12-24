@@ -1,0 +1,61 @@
+---
+/** Numbers from data/perf-ext.json, written by scripts/bench/bench-ext.py. */
+import CanvasLayout from "../../layouts/CanvasLayout.astro";
+import Chrome from "../../canvas/Chrome.js";
+import NextStep from "../../canvas/NextStep.js";
+import PerfPage from "../../components/PerfPage.astro";
+import d from "../../data/perf-ext.json";
+
+if (d.active_before_use) throw new Error("perf-ext.json: the extension was active before use; the text on this page says it is not.");
+const ms = (n: number) => `${Math.round(n)} ms`;
+type S = { median: number; min: number; max: number };
+const row = (label: string, s: S, note?: string) => ({ label, value: ms(s.median), range: `${Math.round(s.min)}–${Math.round(s.max)} ms`, note });
+---
+
+<CanvasLayout
+  title="How fast is NexQL for VS Code? Start, memory and query times"
+  description={`NexQL ${d.version} measured in VS Code ${d.vscode}: not loaded until you use it, awake in ${(d.activate_ms.median / 1000).toFixed(2)} s, about ${Math.round(d.memory_added_mb.median)} MB of memory, and one-row queries in ${ms(d.one_row_ms.median)}.`}
+>
+  <Chrome client:load site="vsc" active="/vscode/performance" />
+  <PerfPage
+    version={d.version}
+    measured={d.measured}
+    title="Stays out of the way."
+    em="Until you call it."
+    lede="What NexQL costs your editor, and how long a notebook cell takes from pressing Run to finished."
+    script="bench-ext.py"
+    tables={[
+      {
+        title: "In your editor", valueHead: "Typical", rangeHead: "Lowest to highest",
+        rows: [
+          { label: "When VS Code starts", value: "Not loaded", note: "NexQL runs once you open its view, a .sql file or a .pgsql notebook." },
+          row("Waking up", d.activate_ms, "Once per window, on first use."),
+          { label: "Memory added", value: `${Math.round(d.memory_added_mb.median)} MB`, range: `${Math.round(d.memory_added_mb.min)}–${Math.round(d.memory_added_mb.max)} MB`, note: "In the extension host, 3 seconds after waking up. Open panels and the assistant need more." },
+          { label: "Download", value: `${Math.round(d.vsix_bytes / 1e6)} MB`, note: "Linux x64." },
+        ],
+      },
+      {
+        title: "In a notebook", valueHead: "Typical", rangeHead: "Lowest to highest",
+        rows: [
+          row("First query", d.first_query_ms, "Includes connecting."),
+          row("Read one row by its key", d.one_row_ms),
+          row("Open a result of almost a million rows", d.grid_page_ms, "The first 100 rows, and the count of all of them. More rows load as you scroll."),
+        ],
+      },
+    ]}
+    meaning={[
+      "If you don’t use NexQL in a window, it doesn’t slow that window’s start.",
+      "Most of the time for the large result goes to PostgreSQL reading and counting the rows. If counting takes over a second, NexQL stops and shows the rows without a total.",
+      "Your own queries take as long as PostgreSQL needs, plus the network delay to your server.",
+    ]}
+    method={[
+      `The published extension from Open VSX in a clean VS Code ${d.vscode}, with no other extension installed.`,
+      "One laptop (Core i5-9300H, 16 GB) with Linux and PostgreSQL 17 on the same machine. macOS and Windows were not measured.",
+      "5 starts of VS Code after one to warm up, with 10 runs of each query in each. Typical is the median.",
+      "The clock stops when VS Code reports the cell finished with its rows. Drawing them on screen comes after that and was not measured.",
+      "Not compared with other extensions: we haven’t tested them.",
+    ]}
+  />
+  <NextStep client:load inPage href="https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer" title="Try it on your own database." em="It takes a minute." sub="Free, without an account or an API key." cta="Install — free" pad="110px 28px 120px" />
+  <Chrome client:load part="footer" />
+</CanvasLayout>

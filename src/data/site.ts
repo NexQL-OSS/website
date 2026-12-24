@@ -3,7 +3,7 @@
  * hard-coding URLs or the version in components.
  */
 export const SITE_URL = "https://nexql.astrx.dev";
-export const VERSION = "2.6.0";
+export const VERSION = "2.10.0";
 
 export const MARKETPLACE_URL = "https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer";
 export const OPENVSX_URL = "https://open-vsx.org/extension/ric-v/postgres-explorer";
@@ -16,7 +16,7 @@ export const INSTALL_CMD = "ext install ric-v.postgres-explorer";
 
 /** Facts repeated across sections. */
 export const FACTS = {
-  pgVersions: "12–17",
+  pgVersions: "15–19",
   license: "MIT core",
 } as const;
 

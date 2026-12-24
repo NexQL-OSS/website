@@ -54,7 +54,7 @@ export const TOUR_STOPS: TourStop[] = [
     label: "Ask",
     minutes: "2 min",
     head: ["Turn on the ", "assistant", "."],
-    lede: "NexQL Bot works out of the box with no key and no account. Bring your own provider when you want to. It writes SQL; you press play.",
+    lede: "NexQL Bot works out of the box with no key and no account. Bring your own provider when you want to. It asks before anything that could change your data.",
   },
   {
     id: "safe",
@@ -151,7 +151,6 @@ export const SHORTCUTS = [
 export const PROVIDERS = [
   "NexQL Free AI",
   "VS Code LM",
-  "GitHub Models",
   "Cursor",
   "OpenCode",
   "Claude Code",

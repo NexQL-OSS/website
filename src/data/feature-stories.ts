@@ -112,7 +112,7 @@ export const FEATURES: FeatureStory[] = [
     steps: [
       {
         title: "Connect with a platform preset",
-        body: "Presets for Neon, Supabase, RDS and AlloyDB fill in SSL and port. Use an SSH tunnel under Advanced when the database sits behind a bastion.",
+        body: "Presets for Neon, Supabase, RDS and AlloyDB fill in SSL and port. Use an SSH tunnel, also through a jump host, when the database sits behind a bastion.",
       },
       {
         title: "Browse the object tree",
@@ -146,7 +146,7 @@ export const FEATURES: FeatureStory[] = [
     name: "SQL assistant",
     title: "AI that reads your *schema*",
     summary: "Ask in plain English. The assistant grounds on your live schema and never runs SQL for you.",
-    lede: "NexQL Free AI (Smart, Engineer and Architect modes) works with no API key. You can also bring OpenAI, Anthropic, Gemini, GitHub Models or the VS Code language model. AI never auto-runs: you insert the SQL into a notebook cell and press Run.",
+    lede: "NexQL Free AI (Smart, Engineer and Architect modes) works with no API key. You can also bring OpenAI, Anthropic, Gemini, more than 30 other providers or the VS Code language model. It looks things up with read-only tools, and anything that could change data waits for you.",
     tier: "sponsor",
     tierLabel: "Pro, free AI included",
     facts: ["Text to SQL, explain and optimize", "Agentic mode with read-only tools", "No API key needed for Free AI", "Bring your own provider"],
@@ -224,10 +224,10 @@ export const FEATURES: FeatureStory[] = [
     name: "Visual schema tools",
     title: "Design, diff and map your *schema*",
     summary: "Table designer, schema diff, ERD and an import wizard, all as editor tabs.",
-    lede: "A table designer, schema diff with migration SQL, an ERD built from foreign keys, a CSV and JSON import wizard, and DBML import. Each opens as a webview in the editor.",
+    lede: "A table designer, schema diff with reviewed migrations, an ERD built from foreign keys, a CSV, JSON and Excel import wizard, and DBML import. Each opens as a webview in the editor.",
     tier: "sponsor",
     tierLabel: "Pro, Sponsor",
-    facts: ["Table designer", "Schema diff with migration SQL", "ERD export to SVG, PNG, Mermaid and DBML", "CSV and JSON import wizard"],
+    facts: ["Table designer", "Schema diff with migration SQL", "ERD export to SVG, PNG, Mermaid and DBML", "CSV, JSON and Excel import wizard"],
     steps: [
       {
         title: "Create or alter tables visually",
@@ -235,14 +235,14 @@ export const FEATURES: FeatureStory[] = [
       },
       {
         title: "Compare two schemas",
-        body: "Pick a source and a target connection, review the diff tree, and copy the migration script into a notebook.",
+        body: "Pick a source and a target connection and review the diff: tables, views, functions, enums, triggers, sequences, policies and extensions. Save the migration as plain SQL, for Flyway or for the tool your project uses. Every statement is marked safe, locking or destructive, and NexQL never runs the file.",
       },
       {
         title: "Generate an ERD from foreign keys",
         body: "Pan and zoom the entity map. Export SVG, PNG, Mermaid or DBML for your docs.",
       },
       {
-        title: "Import CSV or JSON with column mapping",
+        title: "Import CSV, JSON or Excel with column mapping",
         body: "The wizard infers types and shows a preview before the bulk load.",
       },
     ],
@@ -334,7 +334,7 @@ export const FEATURES: FeatureStory[] = [
     name: "Cloud sync",
     title: "Shared context for *teams*",
     summary: "Sync connections, saved queries and notebooks across your machines. Passwords stay on each device.",
-    lede: "Keep connections, saved queries and notebooks in step across your machines. Passwords, SSH keys and certificate paths never leave the device. Synced items travel over TLS and are not end-to-end encrypted: the sync server can read them. Sponsor adds NexQL Cloud auto-sync. Singularity adds team workspaces and audit hooks.",
+    lede: "Keep connections, saved queries and notebooks in step across your machines. Passwords, SSH keys and certificate paths never leave the device. Synced items travel over TLS and are not end-to-end encrypted: the sync server can read them. Encrypting them on your device first is a preview you can turn on; outside experts have not reviewed it yet. Sponsor adds NexQL Cloud auto-sync. Singularity adds team workspaces and audit hooks.",
     tier: "singularity",
     tierLabel: "Pro, Singularity",
     facts: ["Passwords never synced", "Team sharing (Singularity)", "Audit log (Singularity)", "Use NexQL Cloud or your own Postgres"],

@@ -1,0 +1,77 @@
+---
+/** Body of /mcp/performance and /vscode/performance: a headline, tables of measured values, and the method. */
+type Row = { label: string; value: string; range?: string; note?: string };
+interface Props {
+  version: string;
+  measured: string;
+  title: string;
+  em: string;
+  lede: string;
+  tables: { title: string; valueHead: string; rangeHead: string; rows: Row[] }[];
+  meaning: string[];
+  method: string[];
+  script: string;
+}
+const { version, measured, title, em, lede, tables, meaning, method, script } = Astro.props;
+---
+
+<div class="perf">
+  <header>
+    <span class="klbl"><kbd>v{version}</kbd> measured on {measured}</span>
+    <h1>{title} <span class="em">{em}</span></h1>
+    <p>{lede}</p>
+  </header>
+
+  {tables.map((t) => (
+    <section class="card scroll" tabindex="0" role="region" aria-label={t.title}>
+      <table>
+        <thead>
+          <tr><th scope="col">{t.title}</th><th scope="col">{t.valueHead}</th><th scope="col">{t.rangeHead}</th></tr>
+        </thead>
+        <tbody>
+          {t.rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}{r.note && <small>{r.note}</small>}</th>
+              <td class="mono val">{r.value}</td>
+              <td class="mono">{r.range ?? ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+
+  <div class="two">
+    <div class="card pad"><h2>What to make of it</h2><ul>{meaning.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="card pad">
+      <h2>How it was measured</h2>
+      <ul>{method.map((x) => <li>{x}</li>)}</ul>
+      <p><a href={`https://github.com/NexQL-OSS/website/tree/main/scripts/bench`}>The script ({script}) and sample database ↗</a></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .perf { max-width: 1040px; margin: 0 auto; padding: 96px 28px 0; box-sizing: border-box; color: var(--fg); display: flex; flex-direction: column; gap: 24px; }
+  header { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 800px; margin-bottom: 32px; }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
+  header p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 720px; }
+  a { color: var(--accent); }
+  .scroll { overflow-x: auto; }
+  .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+  th, td { padding: 14px 22px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 500; vertical-align: top; }
+  td { white-space: nowrap; color: var(--muted); font-size: 13.5px; font-weight: 400; }
+  td.val { color: var(--fg); font-weight: 600; }
+  thead th { font-size: 13px; color: var(--muted); }
+  thead th:first-child { color: var(--accent); }
+  th:first-child { text-align: left; }
+  small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--muted); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px; }
+  .pad { padding: 28px; }
+  .pad h2 { margin: 0 0 16px; font-size: 18px; font-weight: 500; }
+  .pad ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--prose); }
+  .pad p { margin: 18px 0 0; font-size: 15px; }
+  @media (max-width: 640px) { .perf { padding: 64px 18px 0; } th, td { padding: 12px 12px; } }
+</style>

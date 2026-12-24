@@ -14,7 +14,7 @@ This guide covers Neon, Supabase, AWS RDS and Aurora, Google Cloud SQL and Alloy
 
 ## Before you start
 
-- NexQL installed and a PostgreSQL 12 or newer server. Test Connection warns on older versions.
+- NexQL installed and a PostgreSQL 15 to 19 server. 12 to 14 also connect, as best effort; Test Connection warns below 12.
 - The connection string or host details from your provider's dashboard, including the database user and password.
 - A network path to the database. Hosted databases are often limited to an allow-list of IP addresses or a private VPC; that is set up at the provider, not in NexQL.
 

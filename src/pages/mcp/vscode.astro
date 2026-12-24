@@ -1,14 +1,14 @@
 ---
 // Built from the NexQL design canvas (Mcp.dc.html) — see src/canvas/README.md.
-// The MCP server bundled with the VS Code extension; the standalone server lives at /mcp.
+// The MCP server set up by the VS Code extension; the standalone server lives at /mcp.
 import CanvasLayout from "../../layouts/CanvasLayout.astro";
 import Page from "../../canvas/Mcp.js";
 import Chrome from "../../canvas/Chrome.js";
 ---
 
 <CanvasLayout
-  title="NexQL MCP in VS Code — bundled with the extension"
-  description="The MCP server bundled with NexQL for VS Code: 44 tools for schema, queries and plans, registered for Copilot, Cursor and Claude, read-only by default."
+  title="NexQL MCP in VS Code — set up by the extension"
+  description="The MCP server that NexQL for VS Code sets up: 44 tools for schema, queries and plans, for Copilot, Cursor and Claude. Changes wait for your approval."
 >
   <Page client:load />
   <Chrome client:visible site="vsc" part="footer" />

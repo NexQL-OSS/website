@@ -14,7 +14,7 @@ You end up with a connection that opens the tunnel itself each time it connects,
 
 ## Before you start
 
-- For a tunnel: a host you can SSH into, a user on it, and a private key file on your machine. The key must not need a passphrase and the SSH server must allow port forwarding. Check with `ssh user@host -p port` first.
+- For a tunnel: a host you can SSH into, a user on it, and a private key file or an SSH agent on your machine. The SSH server must allow port forwarding. Check with `ssh user@host -p port` first.
 - For certificates: the CA certificate as a file on disk, plus a client certificate and key if the server requires them.
 - A connection you can edit. New connections are created in the **New Connection** form; saved ones open from **Manage Connections**.
 
@@ -23,15 +23,20 @@ You end up with a connection that opens the tunnel itself each time it connects,
 1. Run [**Manage Connections**](/vscode/docs/reference/commands#postgres-explorer.manageConnections), then use the edit button on the connection's row. For a new one, run [**Add PostgreSQL Connection**](/vscode/docs/reference/commands#postgres-explorer.addConnection). Connections made with **Add Connection from Clipboard URL** or **Import Connection from DATABASE_URL (.env)** have no tunnel until you edit them.
 2. Fill in **Host** and **Port** as the bastion sees the database, not as your laptop sees it. For an RDS instance that is the private endpoint, for example `mydb.xxx.region.rds.amazonaws.com` and `5432`.
 3. Expand **SSH Tunnel** and tick **Enable SSH Tunnel**.
-4. Fill in all four fields, which become required: **SSH Host** (such as `bastion.example.com`), **SSH Port** (22 by default), **SSH Username** and **Private Key Path**.
-5. Enter the full path to the key, for example `/home/you/.ssh/id_rsa`. The field's placeholder shows `~/.ssh/id_rsa`, but NexQL reads the path exactly as typed and does not expand `~`, so use an absolute path.
-6. Press **Test Connection**, then **Add Connection** (or **Save Changes** when editing).
+4. Fill in **SSH Host** (such as `bastion.example.com`), **SSH Port** (22 by default) and **SSH Username**.
+5. Under **Sign in with**, choose **Private key file** and enter the **Private Key Path**, for example `~/.ssh/id_ed25519`, or choose **SSH agent**.
+6. If the bastion is itself behind another server, tick **Connect through a jump host** and fill in its fields.
+7. Press **Test Connection**, then **Add Connection** (or **Save Changes** when editing).
 
-NexQL authenticates to the bastion with the private key only. There is no field for a key passphrase, a password or an SSH agent. The database login (**Username**, **Password**) is separate and unchanged.
+If the key has a passphrase, NexQL asks for it once and keeps it in VS Code's secret storage. Password login to the SSH server is not supported. The database login (**Username**, **Password**) is separate and unchanged.
 
 In the connections table, a tunnelled connection shows `(ssh)` after its host and port.
 
-Two limits to know: the tunnel is opened per connection when NexQL connects, and connections that use an SSH tunnel are skipped by the MCP server that NexQL Bot uses, as the MCP page in NexQL Settings notes.
+### Host keys
+
+NexQL remembers the host key of each SSH server and refuses to connect when it changes. Servers in your `~/.ssh/known_hosts` are already trusted, and NexQL never changes that file. For any other server you are asked once. Set `postgresExplorer.ssh.hostKeyChecking` to `accept-new` to record unknown servers without a question, and run **Forget SSH Host Key...** after a server was really replaced.
+
+NexQL Bot and other MCP clients can use SSH connections too, except together with `verify-full`.
 
 ## Verify the server with SSL certificates
 
@@ -43,16 +48,16 @@ Two limits to know: the tunnel is opened per connection when NexQL connects, and
 
 Only `verify-ca` and `verify-full` check the server's certificate. `require` encrypts the connection without validating the certificate, and `prefer` and `allow` retry without SSL if the server does not offer it. They never do that on a connection tagged Production.
 
-Test Connection currently requires the client certificate and key paths for `verify-full`, not just the CA. If your server needs only a CA, such as a managed provider's root certificate, use `verify-ca`.
+A client certificate is needed only if your server asks for one. For a managed provider, the CA certificate is enough.
 
 If you use NexQL Sync, passwords and SSH or SSL key paths stay on each device. Enter the paths again on a new machine.
 
 ## If something goes wrong
 
-- **"Failed to read private key at ...".** The path is wrong or unreadable. Use an absolute path and check permissions (`chmod 600` on Linux and macOS).
-- **"SSH Connection failed: ...".** The text after the colon comes from the SSH client. Check the host, port and username, that the key is accepted for that user, and that the server allows port forwarding. A passphrase-protected key will fail, as NexQL cannot supply the passphrase.
+- **"Failed to read private key at ...".** The path is wrong or unreadable. Check the path and its permissions (`chmod 600` on Linux and macOS).
+- **"SSH Connection failed: ...".** The text after the colon comes from the SSH client. Check the host, port and username, that the key is accepted for that user, and that the server allows port forwarding.
 - **Tunnel connects but the database does not.** The database host is resolved from the bastion. A name or address that only your laptop knows will fail.
-- **"CA certificate path is required for SSL mode "verify-ca"."** Fill in **CA Certificate Path**. The message names whichever of the CA, client certificate or client key is missing for your mode.
+- **"CA certificate path is required for SSL mode "verify-ca"."** Fill in **CA Certificate Path**. 
 - **"CA certificate file does not exist: ...".** Fix the path. The same message exists for the client files.
 - **SSL fails with a certificate error.** The CA does not match the server's chain. Use the provider's CA bundle.
 - **"Cannot reach host:port."** With no tunnel, NexQL checks the TCP connection first. With a tunnel enabled that check is skipped, so failures show up as SSH errors instead.

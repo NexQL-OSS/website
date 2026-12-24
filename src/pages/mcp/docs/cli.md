@@ -99,7 +99,7 @@ These matter when an app starts nexql-mcp. They go in the app's config, in the `
 | --- | --- |
 | `--profile <name>` | Connect with a saved profile. |
 | `--access-mode read\|write\|admin` | See [Access modes](/mcp/docs/safety). `--allow-writes` is the same as `write`. |
-| `--tools core\|query\|dba\|meta\|full` | See [Tool sets](/mcp/docs/tool-sets). |
+| `--tools core\|query\|dba\|meta\|full\|custom` | See [Tool sets](/mcp/docs/tool-sets). |
 | `--schemas a,b` | Only show these schemas, for profiles that don't set `schemas`. |
 | `--max-rows <n>` | Row cap for this run. |
 | `--embeddings local` | Rank schema search by meaning too. See [The schema index](/mcp/docs/schema-index). |

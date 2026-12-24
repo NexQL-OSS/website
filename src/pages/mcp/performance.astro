@@ -1,0 +1,65 @@
+---
+/** Numbers from data/perf-mcp.json, written by scripts/bench/bench-mcp.py. */
+import CanvasLayout from "../../sites/mcp/layouts/CanvasLayout.astro";
+import Chrome from "../../canvas/Chrome.js";
+import NextStep from "../../canvas/NextStep.js";
+import PerfPage from "../../components/PerfPage.astro";
+import d from "../../data/perf-mcp.json";
+
+const version = d.version.split(" ").pop()!;
+const ms = (n: number) => `${n.toFixed(n < 100 ? 1 : 0)} ms`;
+const row = (label: string, s: { median: number; p95: number }, note?: string) => ({ label, value: ms(s.median), range: ms(s.p95), note });
+---
+
+<CanvasLayout
+  title="How fast is NexQL MCP? Start, memory and answer times"
+  description={`nexql-mcp ${version} measured on one Linux laptop: ready in ${Math.round(d.ready_ms.median)} ms, ${Math.round(d.idle_rss_mb)} MB of memory while idle, and answers in about 10 ms with checks and masking.`}
+>
+  <Chrome client:load site="mcp" active="/mcp/performance" />
+  <PerfPage
+    version={version}
+    measured={d.measured}
+    title="The model thinks."
+    em="NexQL doesn’t keep it waiting."
+    lede="What NexQL MCP adds between your AI app and your database: how fast it starts, what it needs, and how long common tool calls take."
+    script="bench-mcp.py"
+    tables={[
+      {
+        title: "Starting", valueHead: "Typical", rangeHead: "95% within",
+        rows: [
+          row("Start until the tool list is there", d.ready_ms, "What your app waits for when it opens."),
+          row("Start until the first answer from the database", d.first_answer_ms, "Includes connecting."),
+          row("Building the schema index", d.index_build_ms, "Once per database: 502 tables, from nothing."),
+        ],
+      },
+      {
+        title: "Tool calls", valueHead: "Typical", rangeHead: "95% within",
+        rows: d.calls.map((c) => row(c.label, c, c.tool)),
+      },
+      {
+        title: "Footprint", valueHead: "Measured", rangeHead: "",
+        rows: [
+          { label: "Memory while idle", value: `${d.idle_rss_mb} MB`, note: `${d.rss_after_calls_mb} MB after 735 calls.` },
+          { label: "CPU while idle", value: `${d.idle_cpu_pct}%`, note: "Over 10 seconds." },
+          { label: "Program size", value: `${(d.binary_bytes / 1e6).toFixed(1)} MB`, note: "One file, Linux x64." },
+          { label: "Schema index on disk", value: `${(d.index_bytes / 1e6).toFixed(1)} MB`, note: "For 502 tables." },
+        ],
+      },
+    ]}
+    meaning={[
+      "A model takes seconds to think and write. The calls here take thousandths of a second, so they are a small part of the wait.",
+      "Every call includes NexQL’s safety checks, and results include masking. Nothing was turned off for the test.",
+      "Your own queries take as long as PostgreSQL needs. A server far away adds its network delay to every call that reads from it.",
+      "Starting through npx takes longer than starting the program directly, most of all the first time, when it downloads.",
+    ]}
+    method={[
+      "The released npm program for Linux, started and spoken to over stdio, the way an AI app does it.",
+      "One laptop (Core i5-9300H, 16 GB) with Linux and PostgreSQL 17 on the same machine. macOS and Windows were not measured.",
+      "A made-up database: 502 tables in 11 schemas, one with a million rows, read with a role that can only read.",
+      "100 calls of each kind one after another, after 5 to warm up; 10 starts; 5 index builds. Typical is the median.",
+      "Not compared with other MCP servers: we haven’t tested them.",
+    ]}
+  />
+  <NextStep client:load inPage site="mcp" href="McpTour.dc.html" title="Five minutes from now," em="it answers in English." sub="Tell the setup chat which app you use. It writes the exact command and config for you." cta="Start the setup chat" pad="110px 28px 120px" />
+  <Chrome client:load site="mcp" part="footer" />
+</CanvasLayout>

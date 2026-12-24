@@ -18,7 +18,7 @@ const BUNDLES = [
 
 <BaseLayout
   title="Add NexQL to Claude Desktop"
-  description="One download for Claude Desktop: paste your Postgres connection string and ask questions about your data in plain English. Read-only by default, with personal data masked."
+  description="One download for Claude Desktop: paste your Postgres connection string and ask questions about your data in plain English. Changes wait for your approval, and personal data is masked."
   canonical="https://nexql.astrx.dev/mcp/install"
 >
   <Chrome client:load site="mcp" />
@@ -26,7 +26,7 @@ const BUNDLES = [
     <p class="eyebrow">Claude Desktop · one download</p>
     <h1>Ask your Postgres database questions in <span class="serif-em grad-text">Claude Desktop</span></h1>
     <p class="lede">
-      One file, no terminal. NexQL is read-only unless you switch writes on, and it masks columns that look like
+      One file, no terminal. NexQL asks you before anything that could change your database, and it masks columns that look like
       personal data or secrets before results reach Claude.
     </p>
 
@@ -49,7 +49,7 @@ const BUNDLES = [
         <h2>Paste your database URL</h2>
         <p>
           It looks like <code>postgres://user:password@host:5432/dbname</code>. Leave <strong>Allow changes to data</strong> off
-          unless you want Claude to edit rows. To limit what Claude can see, list schemas such as <code>public,sales</code>.
+          unless you want auto mode to be able to edit rows; either way NexQL asks before a change. To limit what Claude can see, list schemas such as <code>public,sales</code>.
         </p>
       </li>
       <li>

@@ -23,9 +23,9 @@ body{margin:0}
 <dc-import name="Header" active="Mcp.dc.html" theme="{{theme}}" on-theme="{{setTheme}}" in-page="{{ true }}" hint-size="100%,66px"></dc-import>
 
 <section class="enter" style="max-width: 1180px; margin: 0 auto; padding: 112px 28px 0">
-<span class="rv" style="display: inline-block; font: 400 13px 'JetBrains Mono', monospace; color: var(--faint)">nexql-mcp · bundled with the extension</span>
+<span class="rv" style="display: inline-block; font: 400 13px 'JetBrains Mono', monospace; color: var(--faint)">nexql-mcp · set up by the extension</span>
 <h1 class="rv" style="margin: 22px 0 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.03em; max-width: 820px; animation-delay: .08s">Give your agent the database. <span style="font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent-hi)">Not the keys.</span></h1>
-<p class="rv" style="margin: 26px 0 0; max-width: 560px; font-size: 18px; line-height: 1.65; color: var(--muted); font-weight: 300; animation-delay: .16s">55 tools over stdio, read-only by default. Registered in VS Code for you — no URLs, ports or tokens to paste.</p>
+<p class="rv" style="margin: 26px 0 0; max-width: 560px; font-size: 18px; line-height: 1.65; color: var(--muted); font-weight: 300; animation-delay: .16s">44 tools over stdio. Reading is automatic, and a change waits for your approval. Registered in VS Code for you — no URLs, ports or tokens to paste.</p>
 
 <div class="rv hide-sm" style="margin-top: 72px; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0; animation-delay: .24s">
 <svg aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; width: 100%; height: 2px; overflow: visible"><line x1="12%" y1="1" x2="88%" y2="1" stroke="rgba(224,164,204,0.35)" stroke-width="1.5" stroke-dasharray="4 8" style="animation: dash 1.4s linear infinite"></line></svg>
@@ -43,7 +43,7 @@ body{margin:0}
 <h2 class="sr" style="margin: 0; font-weight: 400; font-size: 36px; letter-spacing: -0.03em">What it can do</h2>
 <label style="position: relative; display: block; width: 300px; max-width: 100%">
 <span style="position: absolute; left: -9999px">Search tools</span>
-<input class="in" type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Search 55 tools" style="width: 100%; box-sizing: border-box; height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--hair); background: var(--panel); color: var(--fg); font: 400 14px 'JetBrains Mono', monospace; transition: border-color .3s, box-shadow .3s">
+<input class="in" type="text" value="{{q}}" onChange="{{onQ}}" placeholder="Search 44 tools" style="width: 100%; box-sizing: border-box; height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--hair); background: var(--panel); color: var(--fg); font: 400 14px 'JetBrains Mono', monospace; transition: border-color .3s, box-shadow .3s">
 </label>
 </div>
 <div style="margin-top: 28px; display: flex; gap: 8px; flex-wrap: wrap">
@@ -72,12 +72,12 @@ body{margin:0}
 </div>
 </div>
 <div style="margin-top: 36px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
-<span style="font-size: 14px; color: var(--faint)">Showing {{count}} of 55.</span>
+<span style="font-size: 14px; color: var(--faint)">Showing {{count}} of 44.</span>
 <a href="/mcp" style="font-size: 14px">Full tool reference ↗</a>
 </div>
 </section>
 
-<dc-import name="NextStep" href="https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer" title="Already in the box." em="Nothing else to set up." sub="nexql-mcp ships with the extension and registers itself in VS Code. Writes stay off until you turn them on." cta="Install — free" pad="180px 28px 140px" in-page="{{ true }}" hint-size="100%,300px"></dc-import>
+<dc-import name="NextStep" href="https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer" title="Nothing to configure." em="The extension starts it." sub="NexQL starts the newest nexql-mcp 0.8 through npx and registers it in VS Code. You need Node.js; the first start downloads it." cta="Install — free" pad="180px 28px 140px" in-page="{{ true }}" hint-size="100%,300px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "enum", "options": ["rose", "periwinkle", "mint"], "default": "rose", "section": "Brand"}, "theme": {"editor": "enum", "options": ["system", "dark", "light"], "default": "system", "section": "Brand"}, "motion": {"editor": "boolean", "default": true, "section": "Brand"}, "$preview": {"width": 1440, "height": 2350}}'>
@@ -125,7 +125,7 @@ class Component extends DCLogic {
       cats: ['All', 'Understand', 'Query', 'Diagnose', 'Change safely'].map(n => ({ name: n, bg: n === s.cat ? 'var(--fg)' : 'transparent', fg: n === s.cat ? 'var(--bg)' : 'var(--muted)', line: n === s.cat ? 'var(--fg)' : 'rgba(255,255,255,0.1)', pick: () => this.setState({ cat: n }) })),
       tools: list.map((t, i) => ({ name: t[0], d: t[2], delay: (i * 0.03) + 's', bg: t[0] === s.sel ? 'var(--panel-2)' : 'var(--panel)', line: t[0] === s.sel ? 'color-mix(in srgb, var(--accent) 40%, transparent)' : 'rgba(255,255,255,0.07)', pick: () => this.setState({ sel: t[0] }) })),
       empty: list.length === 0, count: list.length,
-      sel: { name: sel[0], args: sel[3], out: sel[4], mode: write ? 'Proposes only — you apply it' : 'Read-only', modeC: write ? 'var(--warn)' : 'var(--ok)' }
+      sel: { name: sel[0], args: sel[3], out: sel[4], mode: write ? 'Changes wait for your approval' : 'Read-only', modeC: write ? 'var(--warn)' : 'var(--ok)' }
     };
   }
 }

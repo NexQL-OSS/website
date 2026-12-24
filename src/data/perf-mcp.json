@@ -1,0 +1,118 @@
+{
+ "measured": "24 December 2026",
+ "version": "nexql-mcp 0.8.0",
+ "binary_bytes": 19004232,
+ "version_ms": {
+  "median": 1.78,
+  "p95": 1.94,
+  "min": 1.65,
+  "max": 2.26,
+  "n": 30
+ },
+ "index_build_ms": {
+  "median": 151.92,
+  "p95": 153.4,
+  "min": 145.42,
+  "max": 154.28,
+  "n": 5
+ },
+ "index_bytes": 961185,
+ "ready_ms": {
+  "median": 13.82,
+  "p95": 14.76,
+  "min": 13.45,
+  "max": 15.0,
+  "n": 10
+ },
+ "first_answer_ms": {
+  "median": 26.97,
+  "p95": 27.9,
+  "min": 26.14,
+  "max": 28.42,
+  "n": 10
+ },
+ "tools_listed": 21,
+ "tools_list_bytes": 29545,
+ "idle_rss_mb": 16.9,
+ "idle_cpu_pct": 0.0,
+ "calls": [
+  {
+   "tool": "inspect_or_search",
+   "label": "Find a table by name",
+   "median": 1.35,
+   "p95": 1.56,
+   "min": 1.21,
+   "max": 1.84,
+   "n": 100,
+   "reply_bytes": 2504,
+   "redacted": 0
+  },
+  {
+   "tool": "describe_object",
+   "label": "Describe one table",
+   "median": 8.79,
+   "p95": 9.51,
+   "min": 8.5,
+   "max": 15.39,
+   "n": 100,
+   "reply_bytes": 2687,
+   "redacted": 0
+  },
+  {
+   "tool": "get_join_path",
+   "label": "Work out a join",
+   "median": 9.38,
+   "p95": 10.25,
+   "min": 9.22,
+   "max": 17.07,
+   "n": 100,
+   "reply_bytes": 743,
+   "redacted": 0
+  },
+  {
+   "tool": "run_select",
+   "label": "Read one row by key",
+   "median": 9.89,
+   "p95": 10.91,
+   "min": 7.9,
+   "max": 12.13,
+   "n": 100,
+   "reply_bytes": 541,
+   "redacted": 0
+  },
+  {
+   "tool": "run_select",
+   "label": "Read 50 rows, two columns masked",
+   "median": 7.85,
+   "p95": 8.49,
+   "min": 6.6,
+   "max": 8.89,
+   "n": 100,
+   "reply_bytes": 8259,
+   "redacted": 100
+  },
+  {
+   "tool": "explain_query",
+   "label": "Explain a query",
+   "median": 6.11,
+   "p95": 6.88,
+   "min": 5.24,
+   "max": 7.47,
+   "n": 100,
+   "reply_bytes": 871,
+   "redacted": 0
+  },
+  {
+   "tool": "table_stats",
+   "label": "Size and activity of one table",
+   "median": 10.99,
+   "p95": 12.52,
+   "min": 9.62,
+   "max": 14.43,
+   "n": 100,
+   "reply_bytes": 2451,
+   "redacted": 0
+  }
+ ],
+ "rss_after_calls_mb": 18.7
+}

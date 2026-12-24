@@ -24,7 +24,7 @@ body{margin:0}
 
 <section class="enter" style="max-width: 1180px; margin: 0 auto; padding: 112px 28px 0; display: flex; gap: 64px; flex-wrap: wrap">
 <div style="flex: 1.2 1 420px">
-<h1 style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.4vw, 72px); letter-spacing: -0.03em; line-height: 1.04">Open at the core. <span style="font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent-hi)">Shipped every week.</span></h1>
+<h1 style="margin: 0; font-weight: 400; font-size: clamp(44px, 5.4vw, 72px); letter-spacing: -0.03em; line-height: 1.04">Open at the core. <span style="font-family: 'Instrument Serif', serif; font-style: italic; color: var(--accent-hi)">Yours to read.</span></h1>
 <p style="margin: 26px 0 0; font-size: 18px; line-height: 1.65; color: var(--muted); font-weight: 300; max-width: 520px">The core is MIT-licensed — read it, fork it, keep it. The Marketplace build adds premium features on top.</p>
 <div style="margin-top: 36px; display: flex; gap: 10px; flex-wrap: wrap">
 <a class="tb bp mag" onMouseMove="{{mag}}" onMouseLeave="{{unmag}}" href="https://github.com/NexQL-OSS/core" style="padding: 14px 22px; border-radius: 10px; background: var(--fg); color: var(--accent-ink); font-weight: 500; font-size: 14px">Read the source</a>
@@ -35,29 +35,28 @@ body{margin:0}
 <span class="lbl" style="margin-bottom: 8px">Recent releases</span>
 <a class="rl" href="https://github.com/NexQL-OSS/core/blob/main/CHANGELOG.md" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--hair); color: var(--fg)">
 <span style="position: relative; width: 8px; height: 8px; flex-shrink: 0"><span style="position: absolute; inset: -3px; border-radius: 50%; background: var(--accent); animation: breathe 3s ease-in-out infinite"></span><span style="position: absolute; inset: 0; border-radius: 50%; background: var(--accent)"></span></span>
-<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.5.0</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">Nightly channel</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Aug 08</span></a>
+<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.10.0</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">Run .sql files, safer SSH, Schema Diff 2</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Dec 24</span></a>
 <a class="rl" href="https://github.com/NexQL-OSS/core/blob/main/CHANGELOG.md" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--hair); color: var(--fg)">
 <span style="width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--ok)"></span>
-<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.4.0</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">NexQL Bot and smarter MCP setup</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Aug 08</span></a>
+<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.8.1</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">Real .xlsx export and import</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Dec 21</span></a>
 <a class="rl" href="https://github.com/NexQL-OSS/core/blob/main/CHANGELOG.md" style="display: flex; gap: 18px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--hair); color: var(--fg)">
 <span style="width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--line-2)"></span>
-<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.2.3</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">MCP server moves to stdio</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Jul 29</span></a>
+<span style="font: 500 15px 'JetBrains Mono', monospace; width: 64px">v2.8.0</span><span style="flex: 1; font-size: 15px; color: var(--muted); font-weight: 300">New NexQL Bot, charts, 30+ AI providers</span><span style="font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)">Dec 19</span></a>
 <a href="https://github.com/NexQL-OSS/core/blob/main/CHANGELOG.md" style="margin-top: 18px; font-size: 14px">Full changelog ↗</a>
 </div>
 </section>
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 200px 28px 0">
 <span class="lbl">Compatibility</span>
-<h2 class="sr" style="margin: 18px 0 0; font-weight: 400; font-size: 40px; letter-spacing: -0.035em">PostgreSQL 12 through 17.</h2>
-<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; max-width: 640px">
-<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--muted)">12</span>
-<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--muted)">13</span>
-<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--muted)">14</span>
-<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--prose)">15</span>
-<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--fg)">16</span>
-<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font: 400 18px 'JetBrains Mono', monospace; color: var(--accent-hi)">17</span>
+<h2 class="sr" style="margin: 18px 0 0; font-weight: 400; font-size: 40px; letter-spacing: -0.035em">PostgreSQL 15 through 19.</h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 640px">
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--muted)">15</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--muted)">16</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--prose)">17</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: var(--panel); border: 1px solid var(--hair); font: 400 18px 'JetBrains Mono', monospace; color: var(--fg)">18</span>
+<span style="padding: 16px 0; text-align: center; border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font: 400 18px 'JetBrains Mono', monospace; color: var(--accent-hi)">19</span>
 </div>
-<p style="margin: 18px 0 0; font-size: 14px; color: var(--faint)">Self-hosted, in Docker, or managed:</p>
+<p style="margin: 18px 0 0; font-size: 14px; color: var(--faint)">12 to 14 still connect, as best effort. Self-hosted, in Docker, or managed:</p>
 <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px">
 <span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">Neon</span>
 <span class="pf" style="padding: 22px; border-radius: 14px; border: 1px solid var(--hair); font-size: 16px; color: var(--prose)">Supabase</span>

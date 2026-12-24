@@ -27,7 +27,7 @@ body{margin:0}
 </div>
 <a href="OpenCore.dc.html" class="rv tb" style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; font: 500 12.5px 'JetBrains Mono', monospace; color: var(--muted); background: var(--glass); backdrop-filter: blur(14px); box-shadow: 1px 2px 3px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.09)">
 <span style="position: relative; width: 7px; height: 7px"><span style="position: absolute; inset: -3px; border-radius: 50%; background: var(--hot); animation: breathe 3.2s ease-in-out infinite"></span><span style="position: absolute; inset: 0; border-radius: 50%; background: var(--hot)"></span></span>
-<span style="color: var(--fg)">v2.4.0</span>NexQL Bot and smarter MCP setup <span style="color: var(--accent)">→</span></a>
+<span style="color: var(--fg)">v2.10</span>Run any .sql file, safer SSH, PostgreSQL 18 and 19 <span style="color: var(--accent)">→</span></a>
 <h1 class="rv" style="margin: 40px 0 0; font-weight: 500; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.035em; max-width: 980px; animation-delay: .08s">Postgres never leaves<br><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; background: var(--ribbon); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding: 0 8px 6px 0">your editor.</span></h1>
 <svg class="rv" aria-hidden="true" width="300" height="20" viewBox="0 0 300 20" style="margin-top: 8px; animation-delay: .2s"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#3d6fe0"></stop><stop offset=".5" stop-color="#a23bc9"></stop><stop offset=".8" stop-color="#e0388f"></stop><stop offset="1" stop-color="#f5b23a"></stop></linearGradient></defs><path d="M4 13 C 70 3, 150 19, 296 7" stroke="url(#rb)" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" style="animation: draw 1.6s .7s cubic-bezier(.2,.8,.2,1) forwards"></path></svg>
 <p class="rv" style="margin: 26px 0 0; font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 580px; font-weight: 300; animation-delay: .16s">Browse, query, ask and watch your database — in the VS Code window you already have open.</p>
@@ -39,7 +39,7 @@ body{margin:0}
 <kbd>⌘P</kbd><span>ext install ric-v.postgres-explorer</span><span style="font: 500 12px 'JetBrains Mono', monospace; padding: 4px 9px; border-radius: 7px; color: {{copyFg}}; border: 1px solid {{copyLine}}; transition: color .2s, border-color .2s">{{copyLabel}}</span>
 </button>
 <div class="rv" style="margin-top: 40px; display: flex; gap: 10px 22px; flex-wrap: wrap; justify-content: center; font: 400 13px 'JetBrains Mono', monospace; color: var(--faint); animation-delay: .36s">
-<span>✓ Free tier, forever</span><span>✓ MIT core</span><span>✓ AI without an API key</span><span>✓ PostgreSQL 12–17</span>
+<span>✓ Free tier, forever</span><span>✓ MIT core</span><span>✓ AI without an API key</span><span>✓ PostgreSQL 15–19</span>
 </div>
 <a href="#see" aria-label="See it work" style="margin-top: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint)"><span>See it work</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="animation: nudge 2.4s ease-in-out infinite"><path d="M4 6l4 4 4-4" style="stroke: var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </section>
@@ -169,7 +169,7 @@ body{margin:0}
 <span style="font: 400 12.5px/1.6 'JetBrains Mono', monospace; color: var(--prose)"><span style="color: var(--kw)">delete from</span> sessions<br><span style="color: var(--kw)">where</span> expires_at &lt; now();</span>
 <span style="display: flex; align-items: center; gap: 10px; font: 400 12px 'JetBrains Mono', monospace; color: var(--faint)"><span style="display: inline-flex; width: 28px; height: 28px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); align-items: center; justify-content: center; animation: ring 2.2s ease-out infinite"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" style="fill: var(--accent)"></path></svg></span>written by NexQL Bot · not run</span>
 </div>
-<h3 style="margin: 28px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Nothing runs without you.</h3>
+<h3 style="margin: 28px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Nothing changes without you.</h3>
 <p style="margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: var(--muted); font-weight: 300">The assistant writes SQL into a notebook cell and stops. You read it, then you press play.</p>
 </div>
 <div class="lit sr" onMouseMove="{{lit}}" style="padding: 32px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2)">
@@ -190,8 +190,8 @@ body{margin:0}
 <span style="position: relative; padding: 8px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); font: 500 11px 'JetBrains Mono', monospace; color: var(--ok)">read-only</span>
 <span style="position: relative; padding: 8px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line-2); font-size: 12px">Postgres</span>
 </div>
-<h3 style="margin: 28px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Agents read. They don’t write.</h3>
-<p style="margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: var(--muted); font-weight: 300">The bundled MCP server gives Copilot, Cursor and Claude Desktop 55 tools — read-only until you say otherwise.</p>
+<h3 style="margin: 28px 0 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">Agents read. Changes ask first.</h3>
+<p style="margin: 12px 0 0; font-size: 15.5px; line-height: 1.65; color: var(--muted); font-weight: 300">NexQL MCP gives Copilot, Cursor and Claude Desktop 44 tools. Reading is automatic; a change waits for your approval.</p>
 </div>
 </div>
 <div class="sr" style="margin-top: 36px"><a href="Tour.dc.html" style="font-size: 15px">Take the six-minute tour →</a></div>
@@ -229,7 +229,7 @@ body{margin:0}
 
 <!-- WORKS WITH: marquee -->
 <section class="mq" style="padding: 180px 0 0">
-<div class="sr" style="text-align: center; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint)">PostgreSQL 12–17, wherever it lives</div>
+<div class="sr" style="text-align: center; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--faint)">PostgreSQL 15–19, wherever it lives</div>
 <div style="margin-top: 32px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent)">
 <div class="mqt" style="display: flex; gap: 14px; width: max-content; animation: marq 46s linear infinite">
 <sc-for list="{{plats}}" as="p" hint-placeholder-count="18"><span style="padding: 14px 22px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--fg) 2%, transparent); font-size: 17px; color: var(--prose); white-space: nowrap">{{p}}</span></sc-for>
@@ -242,13 +242,13 @@ body{margin:0}
 <section style="max-width: 1180px; margin: 0 auto; padding: 180px 28px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
 <a class="lit sr" onMouseMove="{{lit}}" href="Mcp.dc.html" style="display: flex; flex-direction: column; gap: 16px; padding: 40px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); color: var(--fg); min-height: 280px; text-decoration: none">
 <span class="lbl">For your agents</span>
-<span style="font-size: 72px; font-weight: 400; letter-spacing: -0.035em; line-height: 1">55 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 44px; color: var(--accent)">tools</span></span>
-<span style="font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 400px; font-weight: 300">Schema search, plans, locks, index advice, safe migrations — over stdio, bundled with the extension.</span>
+<span style="font-size: 72px; font-weight: 400; letter-spacing: -0.035em; line-height: 1">44 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 44px; color: var(--accent)">tools</span></span>
+<span style="font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 400px; font-weight: 300">Schema search, plans, locks, index advice, safe migrations — over stdio, set up by the extension.</span>
 <span style="margin-top: auto; font-size: 15px; color: var(--accent)">Explore the MCP server →</span>
 </a>
 <a class="lit sr" onMouseMove="{{lit}}" href="Playground.dc.html" style="display: flex; flex-direction: column; gap: 16px; padding: 40px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-2); color: var(--fg); min-height: 280px; text-decoration: none">
 <span class="lbl">For your eyes</span>
-<span style="font-size: 72px; font-weight: 400; letter-spacing: -0.035em; line-height: 1">39 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 44px; color: var(--accent)">themes</span></span>
+<span style="font-size: 72px; font-weight: 400; letter-spacing: -0.035em; line-height: 1">27 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 44px; color: var(--accent)">themes</span></span>
 <span style="font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 400px; font-weight: 300">Try every one on sample data in the playground before you install anything.</span>
 <span style="margin-top: auto; font-size: 15px; color: var(--accent)">Open the playground →</span>
 </a>
@@ -270,7 +270,7 @@ body{margin:0}
 <!-- STATUS BAR (Workbench signature: slides up once you scroll past the hero) -->
 <div class="sbar" role="region" aria-label="Install NexQL">
 <span class="seg"><img src="/_blob/ea78b32f37f9a97e883a6efc8dcb7b3a" alt="" width="14" height="14" style="width: 14px; height: 14px">NexQL</span>
-<span class="hide-sm">● shop_dev</span><span class="hide-sm">PostgreSQL 12–17</span><span class="hide-sm">⎇ main</span>
+<span class="hide-sm">● shop_dev</span><span class="hide-sm">PostgreSQL 15–19</span><span class="hide-sm">⎇ main</span>
 <span style="flex: 1; padding: 0"></span>
 <span class="hide-sm">ext install ric-v.postgres-explorer</span>
 <button onClick="{{copy}}">{{copyLabel}}</button>
@@ -312,7 +312,7 @@ class Component extends DCLogic {
     const data = [['Dec 11', '$18,420', 92], ['Dec 10', '$16,905', 84], ['Dec 09', '$12,310', 62], ['Dec 08', '$14,780', 74], ['Dec 07', '$9,640', 48]];
     const captions = ['Notebooks with results under each cell — streaming for big ones.', 'Ask in English. Get SQL you can read before anything runs.', 'Sessions, locks, WAL and bloat — cancel or kill in place.'];
     const files = ['revenue.pgsql', 'revenue.pgsql — NexQL Bot', 'Live dashboard · shop_dev'];
-    const plats = ['PostgreSQL 12–17', 'Neon', 'Supabase', 'TimescaleDB', 'YugabyteDB', 'AWS RDS', 'Aurora', 'Cloud SQL', 'AlloyDB', 'Azure Flexible', 'Docker'];
+    const plats = ['PostgreSQL 15–19', 'Neon', 'Supabase', 'TimescaleDB', 'YugabyteDB', 'AWS RDS', 'Aurora', 'Cloud SQL', 'AlloyDB', 'Azure Flexible', 'Docker'];
     return { ...B,
       tabs: labels.map((label, i) => ({ label, on: s.tab === i, c: s.tab === i ? 'var(--fg)' : 'var(--faint)', prog: s.auto && s.tab === i, lamp: !s.auto && s.tab === i, go: () => { this.setState({ auto: false }); this.go(i); } })),
       indX: s.tab * 120, isNb: s.tab === 0, isAsk: s.tab === 1, isDash: s.tab === 2,

@@ -1,0 +1,37 @@
+{
+ "measured": "24 December 2026",
+ "version": "2.10.0",
+ "vscode": "1.151.1",
+ "vsix_bytes": 31718101,
+ "active_before_use": false,
+ "activate_ms": {
+  "median": 278.2,
+  "min": 274.4,
+  "max": 304.5,
+  "n": 5
+ },
+ "memory_added_mb": {
+  "median": 20.2,
+  "min": 18.4,
+  "max": 21.2,
+  "n": 5
+ },
+ "first_query_ms": {
+  "median": 71.7,
+  "min": 70.0,
+  "max": 75.9,
+  "n": 5
+ },
+ "one_row_ms": {
+  "median": 32.9,
+  "min": 30.5,
+  "max": 41.6,
+  "n": 50
+ },
+ "grid_page_ms": {
+  "median": 280.9,
+  "min": 264.9,
+  "max": 305.4,
+  "n": 50
+ }
+}

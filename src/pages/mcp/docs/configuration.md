@@ -74,6 +74,20 @@ A project's `.nexql/config.toml` picks a `default_profile` and can only **tighte
 
 Put `audit_log = "audit.jsonl"` at the top of your own `config.toml` to keep a local record of every tool call: time, tool, database, whether it was approved or refused, and the SQL with its values removed. It's off by default and stays on your computer.
 
+## Your own queries as tools
+
+Offer the assistant a fixed list of queries. You write the SQL, it only fills in the values:
+
+```toml
+[[tools]]
+name = "orders_of_customer"
+description = "Latest orders of one customer."
+sql = "SELECT id, total, created_at FROM shop.orders WHERE customer_id = $1 ORDER BY created_at DESC"
+params = [{ name = "customer_id", type = "integer" }]
+```
+
+Every rule of `run_select` applies to them. Start the server with `--tools custom` to offer only these. The [full reference](https://github.com/NexQL-OSS/mcp/blob/main/docs/custom-tools.md) lists every field.
+
 ## Environment variables
 
 | Variable | Same as |
