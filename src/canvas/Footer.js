@@ -18,7 +18,7 @@ class Component extends DCLogic {
       mcp: { name: 'NexQL MCP', blurb: 'A Postgres MCP server that runs on your computer. GPL-3.0-only.', legal: '© NexQL · GPL-3.0-only',
         cols: [{ h: 'Server', links: [{ t: 'Tour', href: 'McpTour.dc.html' }, { t: 'See a session', href: 'McpHome.dc.html#session' }, { t: 'Docs', href: '/mcp/docs' }, { t: 'All tools ↗', href: '/mcp/docs/tools' }] },
           { h: 'Community', links: [{ t: 'GitHub ↗', href: 'https://github.com/NexQL-OSS/mcp' }, { t: 'MCP Registry ↗', href: 'https://registry.modelcontextprotocol.io' }, { t: 'Report a problem ↗', href: 'https://github.com/NexQL-OSS/mcp/issues' }] }] },
-      themes: { name: 'NexQL Themes', blurb: '39 colour themes for VS Code, made for SQL. MIT licensed.', legal: '© NexQL · MIT',
+      themes: { name: 'NexQL Themes', blurb: '27 colour themes for VS Code, made for SQL. MIT licensed.', legal: '© NexQL · MIT',
         cols: [{ h: 'Themes', links: [{ t: 'Gallery', href: 'ThemesGallery.dc.html' }, { t: 'Families', href: 'ThemesHome.dc.html#families' }, { t: 'Syntax', href: 'ThemesHome.dc.html#syntax' }, { t: 'Install', href: 'ThemesHome.dc.html#install' }] },
           { h: 'Get it', links: [{ t: 'Marketplace ↗', href: 'https://marketplace.visualstudio.com/items?itemName=ric-v.nexql-themes' }, { t: 'Open VSX ↗', href: 'https://open-vsx.org/extension/ric-v/nexql-themes' }, { t: 'GitHub ↗', href: 'https://github.com/NexQL-OSS/vsc-themes' }, { t: 'Report a problem ↗', href: 'https://github.com/NexQL-OSS/vsc-themes/issues' }] }] }
       ,desk: { name: 'NexQL Desktop', blurb: 'A native PostgreSQL workbench in Rust. Public beta. Apache-2.0 or GPL-3.0.', legal: '© NexQL · Apache-2.0 OR GPL-3.0-only',

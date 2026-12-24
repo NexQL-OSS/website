@@ -5,9 +5,10 @@ import { TOOLS, toolHref } from "../../../sites/mcp/data/docs";
 
 const count = (set: string) => TOOLS.filter((t) => t.sets.includes(set)).length;
 const SETS = [
+  { id: "core", note: "", for: "The basics, for small context windows: search, describe, run_select, explain_query, execute_sql." },
   { id: "query", note: "(default)", for: "Asking questions: schema search, run_select, explain_query, exports, connections." },
   { id: "dba", note: "", for: "Looking after a database: health checks, locks, slow queries, index advice, migrations." },
-  { id: "meta", note: "", for: "The smallest start. The assistant loads more with discover_tools when it needs them." },
+  { id: "meta", note: "", for: "A small start. The assistant loads more with discover_tools when it needs them." },
 ];
 const config = `{
   "mcpServers": {
@@ -52,8 +53,8 @@ const config = `{
     <h2>Sets aren't permissions</h2>
     <p>
       A tool set only decides what the assistant is <em>shown</em>. What it may <em>run</em> is decided by the{" "}
-      <a href="/mcp/docs/safety">access mode</a>. Write and admin tools stay off the list until a connection allows them, whichever
-      set you choose, and are still checked on every call.
+      <a href="/mcp/docs/safety">access mode</a>. A tool that changes something asks you first,
+      whichever set lists it.
     </p>
 
     <h2>Loading tools on demand</h2>

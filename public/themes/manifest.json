@@ -110,33 +110,8 @@
     "uiTheme": "vs"
   },
   {
-    "label": "NexQL First Light",
-    "filename": "nexql-first-light-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "label": "NexQL High Noon",
-    "filename": "nexql-high-noon-color-theme.json",
-    "uiTheme": "vs"
-  },
-  {
-    "label": "NexQL Golden Hour",
-    "filename": "nexql-golden-hour-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "label": "NexQL Midnight Oil",
-    "filename": "nexql-midnight-oil-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
     "label": "NexQL Focus",
     "filename": "nexql-focus-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "label": "NexQL Spectrum",
-    "filename": "nexql-spectrum-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
@@ -145,53 +120,18 @@
     "uiTheme": "vs-dark"
   },
   {
-    "label": "NexQL Rustacean",
-    "filename": "nexql-rustacean-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "label": "NexQL Pythonic",
-    "filename": "nexql-pythonic-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "label": "NexQL Webflow",
-    "filename": "nexql-webflow-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "label": "NexQL Data Pipeline",
-    "filename": "nexql-data-pipeline-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
     "label": "NexQL Redacted",
     "filename": "nexql-redacted-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
-    "label": "NexQL Audit Trail",
-    "filename": "nexql-audit-trail-color-theme.json",
+    "label": "NexQL Colorblind Dark",
+    "filename": "nexql-colorblind-dark-color-theme.json",
     "uiTheme": "vs-dark"
   },
   {
-    "label": "NexQL Aurora",
-    "filename": "nexql-aurora-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "label": "NexQL Solstice",
-    "filename": "nexql-solstice-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "label": "NexQL Harvest",
-    "filename": "nexql-harvest-color-theme.json",
-    "uiTheme": "vs-dark"
-  },
-  {
-    "label": "NexQL Bloom",
-    "filename": "nexql-bloom-color-theme.json",
+    "label": "NexQL Colorblind Light",
+    "filename": "nexql-colorblind-light-color-theme.json",
     "uiTheme": "vs"
   }
 ]

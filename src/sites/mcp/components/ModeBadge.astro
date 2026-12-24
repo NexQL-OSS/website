@@ -5,7 +5,7 @@ interface Props {
   mode: Mode;
 }
 const { mode } = Astro.props;
-const label = { read: "Works in read mode", write: "Needs write mode", admin: "Needs admin mode" }[mode];
+const label = { read: "Works in read mode", write: "Asks first · write", admin: "Asks first · admin" }[mode];
 ---
 
 <span class:list={["mode", mode]} title={label}>{label}</span>

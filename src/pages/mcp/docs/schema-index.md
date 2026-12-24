@@ -20,7 +20,7 @@ It's stored per connection and database under `~/.local/share/nexql-mcp` (or `NE
 
 - **Automatically**, the first time nexql-mcp meets a database with no index.
 - **On first search** for other databases, when [`search_all_databases`](/mcp/docs/tools/search-all-databases) reaches them.
-- **On request**, with [`rebuild_index`](/mcp/docs/tools/rebuild-index) / [`refresh_index`](/mcp/docs/tools/refresh-index), or from a terminal:
+- **On request**, with [`refresh_index`](/mcp/docs/tools/refresh-index), or from a terminal:
 
 ```bash
 npx -y nexql-mcp@latest index build
@@ -31,7 +31,7 @@ Only one build per database runs at a time. A second request waits for the first
 
 ## How search ranks results
 
-[`search_schema`](/mcp/docs/tools/search-schema) scores objects by how well their names, columns and comments match your words (TF-IDF over the index).
+[`inspect_or_search`](/mcp/docs/tools/inspect-or-search) scores objects by how well their names, columns and comments match your words (TF-IDF over the index).
 
 Turn on **local embeddings** and it also ranks by meaning, then merges the two rankings (reciprocal rank fusion). That's how "money customers still owe us" can find `invoices` with no word in common:
 
@@ -55,7 +55,7 @@ How much the index reads is its **depth**:
 | From | Options | Default |
 | --- | --- | --- |
 | The automatic first build | structure only | |
-| [`rebuild_index`](/mcp/docs/tools/rebuild-index) | `shallow` (structure) or `full` (structure and sample values) | `full` |
+| [`refresh_index`](/mcp/docs/tools/refresh-index) with `full: true` | `structure`, or `profiles` (adds sample values) | `structure` |
 | `nexql-mcp index build --depth` | `structure`, `stats`, or `profiles` (adds sample values) | `structure` |
 
 Sample values help the assistant match your wording to real data, but take longer to collect on big tables. `NEXQL_MCP_INDEX_DEPTH` sets the command-line default.

@@ -90,7 +90,7 @@ Paste the full output here. If a check fails, tell me what it reported and how t
 const PROMPT_FIRST = `NexQL MCP should now be connected to my Postgres database. Use its MCP tools for this, not raw SQL through a shell or a database driver you write yourself:
 
 1. orient: call this first. One call gives you the foreign-key joins and a digest of the tables, views and functions.
-2. search_schema: only if orient didn't already surface what I'm asking about.
+2. inspect_or_search: only if orient didn't already surface what I'm asking about.
 3. get_join_path: only if the join I need isn't already in orient's overview.
 
 After orient, ask me what I actually want to know before running any queries. Don't invent a question to demo the tools.
@@ -102,11 +102,11 @@ If I want another database connected later, call add_database with its host, por
 const STANDING_RULE = `Whenever you need to read, search, or modify data in this project's Postgres database, use the nexql-mcp MCP tools. Do not open a raw psql/DB-driver connection or hand-write a connection string.
 
 - Call \`orient\` first on any database you haven't explored yet in this session. One call gives you the foreign-key joins and a digest of tables, views and functions instead of guessing.
-- Use \`search_schema\` / \`describe_object\` before writing SQL. Never assume a table or column exists.
+- Use \`inspect_or_search\` / \`describe_object\` before writing SQL. Never assume a table or column exists.
 - Prefer \`run_select\` for reads; it enforces read-only, row limits and masking of personal data.
 - For writes use \`execute_sql\` / \`edit_row\`; for schema changes use \`apply_ddl\`. Both run inside a transaction and support \`dry_run: true\` to preview first.
-- If a statement is flagged CRITICAL risk (e.g. DROP TABLE, TRUNCATE), stop and get my explicit confirmation. Never pass \`confirm_destructive: true\` on your own judgment.
-- nexql-mcp is read-only by default. Check \`get_current_context\` before assuming you can write.
+- If a statement is flagged CRITICAL risk (e.g. DROP TABLE, TRUNCATE), stop and get my explicit confirmation. Never pass \`approved_by_user: true\` on your own judgment.
+- nexql-mcp asks me before anything that isn't a read. If I say no, stop; don't look for another way to run it.
 - Never ask me for a database password, or put one in a command, a file or the chat. To connect another database, call \`add_database\`; I'll type the password on the page it opens.`;
 
 /* ---------- From the dry run ---------- */

@@ -43,7 +43,7 @@ import { GUIDES, LINES, TOOLS, toolHref } from "../../../sites/mcp/data/docs";
       <li>
         <span class="stopn">02</span>
         <strong>Your AI app</strong>
-        <span>Picks tools: <code>search_schema</code>, then <code>run_select</code>.</span>
+        <span>Picks tools: <code>inspect_or_search</code>, then <code>run_select</code>.</span>
       </li>
       <li class="nex">
         <span class="stopn">03</span>
@@ -61,7 +61,7 @@ import { GUIDES, LINES, TOOLS, toolHref } from "../../../sites/mcp/data/docs";
 
   <section aria-labelledby="lines-h">
     <h2 id="lines-h">Tools, by line</h2>
-    <p class="sub">Grouped by what you'd use them for. All but seven work in the default read-only mode; those seven, on the Changes line, need write or admin mode.</p>
+    <p class="sub">Grouped by what you'd use them for. All but six only read. Those six, on the Changes line, wait for your approval.</p>
     <div class="lines">
       {
         LINES.map((line) => (

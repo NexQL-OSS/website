@@ -46,6 +46,8 @@ WITH u AS (SELECT email FROM users) SELECT email AS contact FROM u;
 SELECT email FROM user_emails;   -- a view over users.email
 ```
 
+Query lists, column statistics and database errors hide the values of masked columns too.
+
 Whole-row constructs that would pack a masked column into one value, such as `row_to_json(u)`, are refused instead.
 
 The same masking applies to [`sample_values`](/mcp/docs/tools/sample-values) and [`export_query`](/mcp/docs/tools/export-query).
@@ -67,6 +69,8 @@ To see personal data in results, for example on a local development database ful
 url = "postgres://dev@localhost:5432/appdb"
 personal_data_heuristics = false
 ```
+
+To show a single column and keep the rest masked, list it: `unmask_columns = ["public.users.email"]`. It never reveals a secret or a column in `pii_columns`.
 
 `sensitive_name_heuristics = false` turns off the secret rules too. Do that only for a database with no real secrets in it.
 

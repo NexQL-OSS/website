@@ -59,21 +59,13 @@ export const LINES: Line[] = [
           "Past 40 tables it lists the rest by name only, to keep the answer small. Pass `focus` (e.g. `orders`) to zoom in.",
         ],
       },
-      search_schema: {
-        summary: "Finds tables, views and functions that match your words.",
+      inspect_or_search: {
+        summary: "Finds the tables, views and functions that match your words, and describes them.",
         ask: "Where do we keep customer emails?",
         how: [
-          "Ranks objects in the schema index by how well their names, columns and comments match the query (TF-IDF).",
+          "Ranks objects in the schema index by how well their names, columns and comments match (TF-IDF), and returns the top 3 with columns, keys and row estimates.",
           "With local embeddings switched on (`--embeddings local`), it also ranks by meaning and fuses both lists, so \"money we're owed\" can find `invoices`.",
           "The server's instructions tell the assistant to start here and to treat a table that isn't returned as one that doesn't exist.",
-        ],
-      },
-      inspect_or_search: {
-        summary: "Searches and describes the matches in one step.",
-        ask: "Show me the tables about card payments and their columns.",
-        how: [
-          "Runs the same search as `search_schema`, then attaches columns, keys and row estimates for the top matches (3 by default).",
-          "Saves a round trip when the assistant would otherwise call `search_schema` and then `describe_object` on each hit.",
         ],
       },
       describe_object: {
@@ -142,7 +134,8 @@ export const LINES: Line[] = [
         summary: "Runs a read-only query and returns the rows.",
         ask: "How much revenue did we make each month this year?",
         how: [
-          "The SQL is parsed with Postgres's own parser (`pg_query`). Anything other than a single SELECT or WITH is refused before it reaches the database, and the connection itself is read-only.",
+          "The SQL is parsed with Postgres's own parser (`pg_query`). Anything other than a single read-only statement is refused, and the query runs in a read-only transaction on every profile.",
+          "It only calls functions known to change nothing. If one of your own is refused and only reads, name it in the profile's `allow_functions`.",
           "Returns 50 rows by default, up to the profile's `max_rows` (500 unless set). `has_more` says when there are more.",
           "Runs under a statement timeout (30 seconds unless the profile sets `statement_timeout_ms`). `timeout_ms` can lower it, never raise it.",
           "Columns that look like personal data or secrets come back as `<redacted>`, and tables in `deny_tables` are refused.",
@@ -150,9 +143,13 @@ export const LINES: Line[] = [
         ],
       },
       explain_query: {
-        summary: "Shows how Postgres plans to run a query, without running it.",
-        ask: "Will this query use the index on created_at?",
-        how: ["Runs plain `EXPLAIN`, so nothing executes. For timings, use `deep_plan_analysis`."],
+        summary: "Shows how Postgres plans to run a query, and where the time goes.",
+        ask: "Why is this report query slow?",
+        how: [
+          "By default it runs plain `EXPLAIN`, so the query itself doesn't execute.",
+          "`deep: true` parses the plan and grades what it finds: bad row estimates, expensive scans, costly functions, CTEs and subqueries.",
+          "Add `analyze: true` for real timings. That executes the query, in a read-only transaction that is rolled back.",
+        ],
       },
       export_query: {
         summary: "Runs a query and formats the result as CSV, JSON or INSERT statements.",
@@ -160,22 +157,6 @@ export const LINES: Line[] = [
         how: [
           "Same read-only checks, row cap and masking as `run_select`.",
           "`sqlinsert` produces `INSERT` statements for a target table you name, handy for copying rows into a test database.",
-        ],
-      },
-      deep_plan_analysis: {
-        summary: "Runs a query with timing and explains where the time goes.",
-        ask: "Why is this report query slow?",
-        how: [
-          "Runs `EXPLAIN ANALYZE` by default, so the query really executes. Pass `analyze: false` for estimates only.",
-          "Parses the plan and grades findings by severity: bad row estimates, expensive scans, costly functions, CTEs and subqueries, with suggestions.",
-        ],
-      },
-      auto_tune_query: {
-        summary: "Suggests step-by-step fixes for a slow query.",
-        ask: "Make this query faster.",
-        how: [
-          "Runs `EXPLAIN ANALYZE`, reads the statistics of the tables involved and looks for missing indexes.",
-          "Returns recommendations. It never creates an index or rewrites anything itself.",
         ],
       },
     },
@@ -193,7 +174,7 @@ export const LINES: Line[] = [
           "The assistant passes the host, port, database and user, but never a password. The tool refuses a password, and refuses a URL that contains one.",
           "nexql-mcp opens a one-time page on `127.0.0.1` with a random port and secret link. You check the details and type the password there.",
           "When you submit, it tests the connection, stores the password in your OS keyring, saves a read-only profile and makes it available straight away, with no restart.",
-          "The page accepts 5 attempts and expires after 10 minutes. The assistant calls again with `setupId` to see whether you finished.",
+          "The page accepts 5 attempts and expires after 10 minutes. The assistant calls again with `setup_id` to see whether you finished.",
           "If nexql-mcp runs on another machine, it gives you a `nexql-mcp profile add …` command to run in a terminal instead.",
         ],
         local: true,
@@ -214,7 +195,7 @@ export const LINES: Line[] = [
         how: [
           "`prompt` (the default) asks you every time a write or schema change would run.",
           "`auto` and `turbo` are the same: the server asks you once, and if you agree, writes and schema changes within the connection's access mode stop asking for the rest of the session.",
-          "Statements that need more access than the connection allows, or that reach outside the database, still ask.",
+          "Statements that need more access than the connection allows, reach outside the database, name a denied table or can't be fully checked still ask.",
         ],
       },
       switch_connection: {
@@ -222,7 +203,7 @@ export const LINES: Line[] = [
         ask: "Switch to the analytics database.",
         how: [
           "Pass a profile name, a database, or both. Passing only `database` stays on the same server.",
-          "Most query tools also accept `connectionId` / `database` for one call, without switching.",
+          "Most query tools also accept `connection_id` / `database` for one call, without switching.",
         ],
       },
       list_databases: {
@@ -247,15 +228,6 @@ export const LINES: Line[] = [
           "If one match is clearly best it switches to it; if several fit equally it returns them and the assistant should ask you.",
         ],
       },
-      setup_connection: {
-        summary: "Detects or creates a connection from what's already on your machine.",
-        ask: "Connect to the database this project uses.",
-        how: [
-          "Looks at environment variables such as `DATABASE_URL`, workspace files and saved settings.",
-          "A password given here goes to the OS keyring, never to a file in plain text. Prefer `add_database`, which keeps the password out of the chat entirely.",
-        ],
-        local: true,
-      },
       save_profile: {
         summary: "Saves or updates a connection profile.",
         ask: "Lower the row limit on the prod profile to 200.",
@@ -271,17 +243,6 @@ export const LINES: Line[] = [
         ask: "Can you still reach the reporting database?",
         how: ["Connects and returns the server version, whether the role is a superuser, and the round-trip time. Saves nothing."],
       },
-      export_profile: {
-        summary: "Produces a shareable config with every secret stripped.",
-        ask: "Give me a config my team can use.",
-        how: ["Outputs TOML for `.nexql/config.toml` in a project. Passwords and other credentials are removed."],
-      },
-      import_profile: {
-        summary: "Imports a team config into your own.",
-        ask: "Import the connections from this project's .nexql/config.toml.",
-        how: ["Takes a path or TOML text. Each person still supplies their own password."],
-        local: true,
-      },
     },
   },
   {
@@ -290,18 +251,14 @@ export const LINES: Line[] = [
     color: "var(--hue-magenta)",
     blurb: "See how the database is doing, what's slow, what's stuck, and which indexes help or hurt.",
     tools: {
-      db_dashboard: {
-        summary: "Gives a live snapshot of the database in one call.",
-        ask: "How's the database doing right now?",
+      db_health_check: {
+        summary: "Checks how the database is doing and reports common problems.",
+        ask: "Run a health check.",
         how: [
-          "Size and owner, connections by state, the largest tables, object counts, active queries and blocking locks.",
+          "Size and connections, cache hit ratio, tables with many dead rows that need vacuuming, and blocking locks.",
+          "`detail: \"full\"` returns a live dashboard instead: the largest tables, object counts and active queries.",
           "If one section fails (say, a missing permission), the others are still returned.",
         ],
-      },
-      db_health_check: {
-        summary: "Checks for common problems and reports them.",
-        ask: "Run a health check.",
-        how: ["Cache hit ratio, tables with many dead rows that need vacuuming, connection use and blocking locks. Sections fail independently."],
       },
       table_stats: {
         summary: "Shows size and activity for one table.",
@@ -309,9 +266,13 @@ export const LINES: Line[] = [
         how: ["Size, row count, scans, inserts/updates/deletes, dead rows, last vacuum and analyze, plus per-column statistics."],
       },
       index_usage: {
-        summary: "Shows how often each index on a table is used.",
-        ask: "Are the indexes on orders being used?",
-        how: ["Scan counts, size, type and definition for every index on the table, from `pg_stat_user_indexes`."],
+        summary: "Shows how often indexes are used, and which ones never are.",
+        ask: "Which indexes could we drop?",
+        how: [
+          "For one table: scan counts, size, type and definition of every index, from `pg_stat_user_indexes`.",
+          "`unused_only: true` lists indexes with zero scans since statistics were last reset, for the whole database or one table. Primary keys, unique and constraint-backed indexes are left out.",
+          "Check how long statistics have been collecting before dropping anything.",
+        ],
       },
       list_running_queries: {
         summary: "Lists the queries running right now.",
@@ -332,19 +293,12 @@ export const LINES: Line[] = [
         ],
       },
       suggest_indexes: {
-        summary: "Suggests indexes that would likely help.",
-        ask: "Which indexes are we missing?",
+        summary: "Suggests indexes that would likely help, for the database or for one query.",
+        ask: "Make this query faster.",
         how: [
           "Looks at tables read mostly by sequential scans, foreign-key columns with no index, and slow statements.",
-          "Pass `sql` to base the suggestions on one query's plan. Nothing is created.",
-        ],
-      },
-      find_unused_indexes: {
-        summary: "Lists indexes that have never been used.",
-        ask: "Which indexes could we drop?",
-        how: [
-          "Indexes with zero scans since statistics were last reset. Primary keys, unique and constraint-backed indexes are left out.",
-          "Check how long statistics have been collecting before dropping anything.",
+          "Pass `sql` to tune one query from its plan. With `analyze: true` it also runs that query, read-only, for real timings.",
+          "It only recommends. Nothing is created or rewritten.",
         ],
       },
       bloat_report: {
@@ -353,14 +307,12 @@ export const LINES: Line[] = [
         how: ["A quick estimate from the dead-row ratio in `pg_stat_user_tables` (tables with over 1,000 dead rows), not a measurement of on-disk bloat."],
       },
       server_settings: {
-        summary: "Shows the server settings that matter most.",
+        summary: "Shows the server settings that matter most, and installed extensions.",
         ask: "How much memory is Postgres allowed to use?",
-        how: ["Memory, connections, timeouts, autovacuum and version, from `pg_settings`."],
-      },
-      list_extensions: {
-        summary: "Lists installed extensions.",
-        ask: "Is PostGIS installed?",
-        how: ["Name, version and schema of each installed extension."],
+        how: [
+          "Memory, connections, timeouts, autovacuum and version, from `pg_settings`.",
+          "`include: [\"extensions\"]` adds the name, version and schema of each installed extension.",
+        ],
       },
       list_roles: {
         summary: "Lists database roles, or one role's memberships and privileges.",
@@ -376,14 +328,13 @@ export const LINES: Line[] = [
     blurb: "Plan schema changes safely, and, only when you allow it, change data and run maintenance.",
     tools: {
       schema_diff: {
-        summary: "Compares two schemas in the same database.",
-        ask: "What's different between public and staging?",
-        how: ["Returns table, column, constraint and index differences. Changes nothing."],
-      },
-      generate_migration: {
-        summary: "Writes the SQL to turn one schema into another.",
+        summary: "Compares two schemas in the same database, or writes the migration between them.",
         ask: "Write a migration that brings public in line with staging.",
-        how: ["Builds on `schema_diff` and returns SQL text. It never runs it, and destructive drops come out commented out so you decide on them."],
+        how: [
+          "Returns table, column, constraint and index differences.",
+          "`output: \"migration\"` returns the SQL that turns the first schema into the second. Destructive drops come out commented out, so you decide on them.",
+          "Changes nothing either way.",
+        ],
       },
       check_ddl_safety: {
         summary: "Warns about schema changes that would lock or rewrite a table.",
@@ -394,11 +345,12 @@ export const LINES: Line[] = [
         ],
       },
       execute_sql: {
-        summary: "Runs an INSERT, UPDATE or DELETE.",
+        summary: "Runs SQL that changes something, once you approve it.",
         ask: "Mark order 1042 as refunded.",
         how: [
-          "Needs write mode. DDL through this tool needs admin mode.",
+          "Reads run at once. Anything else waits for your yes, in a prompt your app shows. The guide on access modes says when it asks.",
           "Runs inside a transaction. Any error rolls everything back. `dry_run: true` runs it and rolls back, with before-and-after snapshots of the affected rows.",
+          "Statements that can't run in a transaction, such as `VACUUM`, run on their own and can't be dry-run.",
           "`timeout_ms` may raise the time limit for a big batch, up to 10 minutes (`NEXQL_MCP_MAX_TIMEOUT_MS`).",
         ],
       },
@@ -406,35 +358,30 @@ export const LINES: Line[] = [
         summary: "Inserts, updates or deletes one row by its primary key.",
         ask: "Change customer 88's plan to annual.",
         how: [
-          "Needs write mode. You give the table, the values and the primary key, and the server builds the parameterized SQL.",
+          "Waits for your yes. The assistant gives the table, the values and the primary key, and the server builds the parameterized SQL.",
           "Supports `dry_run` with a before-and-after diff, like `execute_sql`.",
         ],
       },
       import_data: {
         summary: "Inserts many rows from a list.",
         ask: "Add these 30 products to the catalog.",
-        how: ["Needs write mode. Takes a JSON array of rows and inserts them in batches. Column order comes from `columns` or from the first row's keys."],
+        how: ["Waits for your yes. Takes a JSON array of rows and inserts them in batches. Column order comes from `columns` or from the first row's keys."],
       },
       apply_ddl: {
         summary: "Runs a schema change: CREATE, ALTER, DROP, TRUNCATE.",
-        ask: "Add a deleted_at column to orders.",
+        ask: "Add an index on orders(customer_id) without locking the table.",
         how: [
-          "Needs admin mode. Runs inside a transaction, and supports `dry_run`.",
-          "For a CRITICAL-risk statement such as `DROP TABLE`, nexql-mcp asks you directly (MCP elicitation) when your app supports it. Otherwise the call needs `confirm_destructive: true`.",
-          "Works on objects inside the connected database. `CREATE DATABASE` and `DROP DATABASE` are refused in every mode.",
+          "Waits for your yes. The prompt includes what `check_ddl_safety` found, such as a lock or a table rewrite.",
+          "Runs inside a transaction and supports `dry_run`. `CREATE INDEX CONCURRENTLY`, `CREATE DATABASE` and `DROP DATABASE` can't run in one, so they run on their own.",
+          "If your app can't show prompts, the assistant has to show you the statement and call again with `approved_by_user: true`. That works only within the connection's access mode.",
           "Marks the schema index stale, so the next search reflects the change after a refresh.",
         ],
-      },
-      create_index_concurrently: {
-        summary: "Builds an index without blocking writes.",
-        ask: "Add an index on orders(customer_id) without locking the table.",
-        how: ["Needs admin mode. Accepts only `CREATE INDEX CONCURRENTLY`, which Postgres can't run inside a transaction, so this tool runs it on its own."],
       },
       run_maintenance: {
         summary: "Runs VACUUM, ANALYZE or REINDEX.",
         ask: "Vacuum and analyze the events table.",
         how: [
-          "Needs admin mode. Runs outside a transaction, as Postgres requires.",
+          "Waits for your yes. Runs outside a transaction, as Postgres requires.",
           "`full: true` runs `VACUUM FULL`, which rewrites the table and locks it while it runs.",
         ],
       },
@@ -442,7 +389,7 @@ export const LINES: Line[] = [
         summary: "Cancels or ends a running query by its pid.",
         ask: "Cancel the query that's blocking checkout.",
         how: [
-          "Needs admin mode. Cancels the query by default; `force: true` ends the whole session.",
+          "Waits for your yes. Cancels the query by default; `force: true` ends the whole session.",
           "Refuses to touch superuser sessions or its own.",
         ],
       },
@@ -464,19 +411,14 @@ export const LINES: Line[] = [
         ask: "Is your view of the schema up to date?",
         how: ["Returns when it was built, its fingerprint and object counts, and whether the live schema has drifted since. Reports `missing` if no index exists yet."],
       },
-      rebuild_index: {
-        summary: "Rebuilds the schema index from scratch.",
+      refresh_index: {
+        summary: "Updates the schema index, or rebuilds it from scratch.",
         ask: "Re-read the schema; we just added tables.",
         how: [
-          "`full` (default) reads structure and sample values; `shallow` reads structure only and is quicker on big schemas.",
+          "By default it repeats the last build's settings. `apply_ddl` marks the index stale so the assistant knows to refresh.",
+          "`full: true` rebuilds from scratch: `depth: \"structure\"` (the default) reads structure only, `\"profiles\"` adds sample values and takes longer.",
           "Only one build runs per database at a time; a second request waits for the first.",
         ],
-        local: true,
-      },
-      refresh_index: {
-        summary: "Updates the schema index using the last build's settings.",
-        ask: "Refresh the schema index.",
-        how: ["Use after schema changes. `apply_ddl` marks the index stale so the assistant knows to refresh."],
         local: true,
       },
       discover_tools: {
@@ -490,9 +432,9 @@ export const LINES: Line[] = [
   },
 ];
 
-/** Required access mode, from `ToolName::required_mode` in registry.rs. */
+/** Access mode in which auto mode stops asking, from `ToolName::required_mode` in registry.rs. */
 const WRITE = new Set(["execute_sql", "edit_row", "import_data"]);
-const ADMIN = new Set(["apply_ddl", "create_index_concurrently", "run_maintenance", "terminate_query"]);
+const ADMIN = new Set(["apply_ddl", "run_maintenance", "terminate_query"]);
 
 export interface DocTool extends ServerTool, ToolNotes {
   line: Line;
@@ -520,11 +462,11 @@ export const toolHref = (name: string) => `/mcp/docs/tools/${name.replaceAll("_"
 /** Feature guides, in reading order. `slug` is the page under /docs/. */
 export const GUIDES = [
   { slug: "how-it-works", title: "How a question travels", blurb: "What happens between your question and the answer." },
-  { slug: "safety", title: "Access modes and guardrails", blurb: "Read, write and admin, and what's blocked in every mode." },
+  { slug: "safety", title: "Access modes and guardrails", blurb: "What runs at once, what asks you first, and what always asks." },
   { slug: "privacy", title: "Masking personal data", blurb: "Which columns come back as <redacted>, and how to tune it." },
   { slug: "connections", title: "Connections and passwords", blurb: "Profiles, the keyring, and adding databases from the chat." },
   { slug: "schema-index", title: "The schema index", blurb: "How NexQL knows your tables before it writes SQL." },
-  { slug: "tool-sets", title: "Tool sets", blurb: "query, dba, meta, full: how many tools your app sees." },
+  { slug: "tool-sets", title: "Tool sets", blurb: "core, query, dba, meta, full: how many tools your app sees." },
   { slug: "prompts", title: "Prompts and resources", blurb: "Ready-made tasks your app can offer as slash commands." },
   { slug: "cli", title: "Command line", blurb: "Every nexql-mcp command, from setup to diff." },
   { slug: "configuration", title: "Configuration", blurb: "config.toml fields, environment variables, HTTP mode." },

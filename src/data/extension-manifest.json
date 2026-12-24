@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.10.0",
   "containers": [
     {
       "id": "postgres-explorer",
@@ -12,6 +12,12 @@
       "title": "NexQL Bot",
       "location": "activitybar",
       "pro": true
+    },
+    {
+      "id": "nexql-results",
+      "title": "NexQL Results",
+      "location": "panel",
+      "pro": false
     }
   ],
   "views": [
@@ -45,6 +51,14 @@
       "container": "postgres-explorer",
       "type": "tree",
       "collapsedByDefault": true,
+      "pro": false
+    },
+    {
+      "id": "nexql.sqlResults",
+      "name": "Results",
+      "container": "nexql-results",
+      "type": "webview",
+      "collapsedByDefault": false,
       "pro": false
     },
     {
@@ -315,6 +329,15 @@
       "pro": true
     },
     {
+      "id": "postgres-explorer.audit.exportLog",
+      "title": "Export Production Audit Log",
+      "category": "NexQL",
+      "icon": null,
+      "palette": true,
+      "locations": [],
+      "pro": true
+    },
+    {
       "id": "postgres-explorer.audit.openLog",
       "title": "Open Production Audit Log",
       "category": "NexQL",
@@ -393,6 +416,15 @@
         }
       ],
       "pro": true
+    },
+    {
+      "id": "postgres-explorer.checkForNewRelease",
+      "title": "Check for New Release",
+      "category": "NexQL",
+      "icon": null,
+      "palette": true,
+      "locations": [],
+      "pro": false
     },
     {
       "id": "postgres-explorer.clearHistory",
@@ -1024,6 +1056,24 @@
       "pro": false
     },
     {
+      "id": "postgres-explorer.databaseHealth",
+      "title": "Database Health Report",
+      "category": "NexQL",
+      "icon": "$(pulse)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "view-item",
+          "view": "postgresExplorer",
+          "items": [
+            "database"
+          ],
+          "inline": false
+        }
+      ],
+      "pro": false
+    },
+    {
       "id": "postgres-explorer.databaseOperations",
       "title": "Database Operations",
       "category": null,
@@ -1318,6 +1368,24 @@
             "database"
           ],
           "inline": false
+        }
+      ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.dismissDesktopBanner",
+      "title": "Dismiss NexQL Desktop Banner",
+      "category": "NexQL",
+      "icon": "$(close)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "view-item",
+          "view": "postgresExplorer",
+          "items": [
+            "desktop-banner"
+          ],
+          "inline": true
         }
       ],
       "pro": false
@@ -1711,6 +1779,22 @@
       "pro": false
     },
     {
+      "id": "postgres-explorer.dryRunCell",
+      "title": "Dry Run (Preview Changes, Then Roll Back)",
+      "category": "NexQL",
+      "icon": "$(debug-reverse-continue)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "notebook-cell",
+          "notebookTypes": [
+            "postgres-notebook"
+          ]
+        }
+      ],
+      "pro": false
+    },
+    {
       "id": "postgres-explorer.duplicateConnection",
       "title": "Duplicate Connection",
       "category": null,
@@ -1993,6 +2077,21 @@
       "pro": false
     },
     {
+      "id": "postgres-explorer.exportConnectionsToNexqlConfig",
+      "title": "Export Connections to .nexql/config.toml (nexql-mcp)",
+      "category": "NexQL",
+      "icon": "$(export)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "view-title",
+          "view": "postgresExplorer",
+          "toolbar": false
+        }
+      ],
+      "pro": false
+    },
+    {
       "id": "postgres-explorer.exportNotebook",
       "title": "Export Notebook (HTML / Gist)",
       "category": "NexQL",
@@ -2119,7 +2218,7 @@
         {
           "key": "shift+alt+f",
           "mac": "shift+alt+f",
-          "when": "editorLangId == sql || editorLangId == pgsql"
+          "when": "editorTextFocus && (nexql.sqlFileBound || nexql.queryStudioActive || editorLangId == pgsql || editorLangId == postgres || notebookType == postgres-notebook || notebookType == postgres-query)"
         }
       ],
       "locations": [],
@@ -2454,6 +2553,21 @@
       "icon": "$(import)",
       "palette": true,
       "locations": [],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.importConnectionsFromNexqlConfig",
+      "title": "Import Connections from .nexql/config.toml (nexql-mcp)",
+      "category": "NexQL",
+      "icon": "$(import)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "view-title",
+          "view": "postgresExplorer",
+          "toolbar": false
+        }
+      ],
       "pro": false
     },
     {
@@ -2963,6 +3077,15 @@
       "pro": false
     },
     {
+      "id": "postgres-explorer.mcp.shareConnections",
+      "title": "Share Connections with Agents…",
+      "category": "NexQL",
+      "icon": "$(share)",
+      "palette": true,
+      "locations": [],
+      "pro": true
+    },
+    {
       "id": "postgres-explorer.migrationHub",
       "title": "Migration Hub: Detect Framework & Show Runbook",
       "category": "NexQL",
@@ -3213,6 +3336,15 @@
       "pro": false
     },
     {
+      "id": "postgres-explorer.openDesktopDownload",
+      "title": "Download NexQL Desktop",
+      "category": "NexQL",
+      "icon": null,
+      "palette": true,
+      "locations": [],
+      "pro": false
+    },
+    {
       "id": "postgres-explorer.openErd",
       "title": "View ERD (Entity-Relationship Diagram)",
       "category": "NexQL: Schema",
@@ -3408,15 +3540,6 @@
       "palette": true,
       "locations": [],
       "pro": true
-    },
-    {
-      "id": "postgres-explorer.openSqlAssistantTab",
-      "title": "SQL Assistant: Open in Editor Tab (Deprecated)",
-      "category": "NexQL",
-      "icon": null,
-      "palette": true,
-      "locations": [],
-      "pro": false
     },
     {
       "id": "postgres-explorer.openTableDesigner",
@@ -3752,6 +3875,15 @@
           "inline": false
         }
       ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.resetWorkspaceConnectionsPrompt",
+      "title": "Ask Again About Workspace Connections",
+      "category": "NexQL",
+      "icon": "$(refresh)",
+      "palette": true,
+      "locations": [],
       "pro": false
     },
     {
@@ -4673,6 +4805,142 @@
       "pro": false
     },
     {
+      "id": "postgres-explorer.sqlFile.cancel",
+      "title": "Cancel SQL Query",
+      "category": "NexQL",
+      "icon": "$(debug-stop)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "editor-title",
+          "when": "nexql.sqlFileBound && nexql.sqlFileRunning"
+        }
+      ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.commit",
+      "title": "Commit Transaction of SQL File",
+      "category": "NexQL",
+      "icon": "$(git-commit)",
+      "palette": true,
+      "locations": [],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.connect",
+      "title": "Connect This SQL File…",
+      "category": "NexQL",
+      "icon": "$(plug)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "editor-title",
+          "when": "nexql.sqlFileBound"
+        }
+      ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.disconnect",
+      "title": "Disconnect This SQL File",
+      "category": "NexQL",
+      "icon": "$(debug-disconnect)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "editor-title",
+          "when": "nexql.sqlFileBound"
+        }
+      ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.explain",
+      "title": "Explain SQL Statement",
+      "category": "NexQL",
+      "icon": "$(info)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "editor-title",
+          "when": "nexql.sqlFileBound"
+        }
+      ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.explainAnalyze",
+      "title": "Explain Analyze SQL Statement",
+      "category": "NexQL",
+      "icon": "$(type-hierarchy-sub)",
+      "palette": true,
+      "locations": [],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.rollback",
+      "title": "Roll Back Transaction of SQL File",
+      "category": "NexQL",
+      "icon": "$(discard)",
+      "palette": true,
+      "locations": [],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.run",
+      "title": "Run SQL Statement",
+      "category": "NexQL",
+      "icon": "$(play)",
+      "palette": true,
+      "keybindings": [
+        {
+          "key": "ctrl+enter",
+          "mac": "cmd+enter",
+          "when": "nexql.sqlFileBound && editorTextFocus && !notebookEditorFocused"
+        }
+      ],
+      "locations": [
+        {
+          "type": "editor-title",
+          "when": "nexql.sqlFileBound && !nexql.sqlFileRunning"
+        }
+      ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.runAll",
+      "title": "Run All Statements in File",
+      "category": "NexQL",
+      "icon": "$(run-all)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "editor-title",
+          "when": "nexql.sqlFileBound"
+        }
+      ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.sqlFile.showResults",
+      "title": "Show SQL Results",
+      "category": "NexQL",
+      "icon": "$(output)",
+      "palette": true,
+      "locations": [],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.ssh.forgetHostKey",
+      "title": "Forget SSH Host Key...",
+      "category": "NexQL",
+      "icon": null,
+      "palette": true,
+      "locations": [],
+      "pro": false
+    },
+    {
       "id": "postgres-explorer.switchConnection",
       "title": "Switch Connection",
       "category": "NexQL",
@@ -4743,6 +5011,15 @@
       "id": "postgres-explorer.sync.diagnostics",
       "title": "Sync Diagnostics",
       "category": "NexQL Sync",
+      "icon": null,
+      "palette": true,
+      "locations": [],
+      "pro": true
+    },
+    {
+      "id": "postgres-explorer.sync.encryption",
+      "title": "NexQL Sync: Encryption (Preview)...",
+      "category": "NexQL",
       "icon": null,
       "palette": true,
       "locations": [],
@@ -5104,6 +5381,27 @@
           "notebookTypes": [
             "postgres-notebook"
           ]
+        }
+      ],
+      "pro": false
+    },
+    {
+      "id": "postgres-explorer.toggleReadOnlyMode",
+      "title": "Toggle Read-only / Read/write Mode",
+      "category": "NexQL",
+      "icon": "$(lock)",
+      "palette": true,
+      "locations": [
+        {
+          "type": "view-item",
+          "view": "postgresExplorer",
+          "items": [
+            "connection",
+            "connection-disconnected",
+            "connection-pinned",
+            "connection-pinned-disconnected"
+          ],
+          "inline": false
         }
       ],
       "pro": false
@@ -5508,14 +5806,48 @@
       "enum": [
         "nexql-free",
         "vscode-lm",
-        "github",
         "cursor",
         "opencode",
+        "claude-code",
+        "pi",
+        "omp",
+        "agy",
+        "codex",
+        "copilot-cli",
+        "freehand",
+        "acp-custom",
         "openai",
         "anthropic",
         "gemini",
+        "deepseek",
+        "moonshot",
+        "mistral",
+        "openrouter",
+        "vercel-gateway",
+        "cloudflare",
+        "vertex",
+        "groq",
+        "xai",
+        "together",
+        "fireworks",
+        "cerebras",
+        "huggingface",
+        "nvidia",
+        "deepinfra",
+        "sambanova",
+        "nebius",
+        "zai",
+        "qwen",
+        "minimax",
+        "cohere",
         "ollama",
         "lmstudio",
+        "llamacpp",
+        "vllm",
+        "jan",
+        "localai",
+        "docker-model-runner",
+        "litellm",
         "custom"
       ],
       "description": "AI provider for the NexQL Bot chat panel",
@@ -5546,26 +5878,59 @@
       "enum": [
         "nexql-free",
         "vscode-lm",
-        "github",
         "cursor",
         "opencode",
+        "claude-code",
+        "pi",
+        "omp",
+        "agy",
+        "codex",
+        "copilot-cli",
+        "freehand",
+        "acp-custom",
         "openai",
         "anthropic",
         "gemini",
+        "deepseek",
+        "moonshot",
+        "mistral",
+        "openrouter",
+        "vercel-gateway",
+        "cloudflare",
+        "vertex",
+        "groq",
+        "xai",
+        "together",
+        "fireworks",
+        "cerebras",
+        "huggingface",
+        "nvidia",
+        "deepinfra",
+        "sambanova",
+        "nebius",
+        "zai",
+        "qwen",
+        "minimax",
+        "cohere",
         "ollama",
         "lmstudio",
+        "llamacpp",
+        "vllm",
+        "jan",
+        "localai",
+        "docker-model-runner",
+        "litellm",
         "custom"
       ],
       "description": "AI provider for notebook assist, dashboard, and saved-query AI",
       "pro": false
     },
     {
-      "key": "postgresExplorer.aiApiKey",
-      "type": "string",
-      "default": "",
-      "scope": null,
-      "description": "Deprecated: API keys are stored in Secret Storage per provider via AI Settings.",
-      "deprecation": "Deprecated: API keys are stored in Secret Storage per provider via AI Settings.",
+      "key": "postgresExplorer.ai.providerOptions",
+      "type": "object",
+      "default": {},
+      "scope": "machine",
+      "markdownDescription": "Per-provider settings that are not secret, such as a local endpoint, a Cloudflare account ID, a Google Cloud project or the path of a command-line agent. Edit them in **AI Settings**. API keys are kept in Secret Storage, never here.",
       "pro": false
     },
     {
@@ -5575,33 +5940,6 @@
       "scope": null,
       "description": "Custom API endpoint (optional)",
       "pro": false
-    },
-    {
-      "key": "postgresExplorer.aiModel",
-      "type": "string",
-      "default": "",
-      "scope": null,
-      "description": "Deprecated: use ai.notebook.model or ai.chat.model.",
-      "deprecation": "Deprecated: use ai.notebook.model or ai.chat.model.",
-      "pro": true
-    },
-    {
-      "key": "postgresExplorer.aiProvider",
-      "type": "string",
-      "default": "vscode-lm",
-      "scope": null,
-      "enum": [
-        "vscode-lm",
-        "github",
-        "cursor",
-        "openai",
-        "anthropic",
-        "gemini",
-        "custom"
-      ],
-      "description": "Deprecated: use ai.notebook.provider or ai.chat.provider. Kept for migration.",
-      "deprecation": "Deprecated: use ai.notebook.provider or ai.chat.provider. Kept for migration.",
-      "pro": true
     },
     {
       "key": "postgresExplorer.autoRefresh.enabled",
@@ -5618,6 +5956,22 @@
       "scope": null,
       "minimum": 10,
       "description": "How often (in seconds) to poll PostgreSQL for schema changes.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.claudeCodeCliPath",
+      "type": "string",
+      "default": "",
+      "scope": null,
+      "description": "Optional path to the Claude Code CLI binary. Auto-detected from PATH and common install locations when empty.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.claudeCodeShowLog",
+      "type": "boolean",
+      "default": true,
+      "scope": null,
+      "description": "Show the Claude Code output channel while requests are running.",
       "pro": false
     },
     {
@@ -5700,11 +6054,38 @@
       "pro": true
     },
     {
+      "key": "postgresExplorer.ddlSafety.enabled",
+      "type": "boolean",
+      "default": true,
+      "scope": null,
+      "description": "Warn inline in SQL notebook cells about DDL that takes heavy locks or rewrites tables (CREATE INDEX without CONCURRENTLY, ADD CONSTRAINT without NOT VALID, ALTER COLUMN TYPE, VACUUM FULL, DELETE/UPDATE without WHERE, ...) and offer safer rewrites as quick fixes.",
+      "pro": false
+    },
+    {
       "key": "postgresExplorer.debug",
       "type": "boolean",
       "default": false,
       "scope": "machine",
       "markdownDescription": "Write verbose diagnostic logging to the **NexQL Debug** output channel. Off by default to keep SQL, schema, and AI payloads out of logs.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.dryRun.maxRows",
+      "type": "number",
+      "default": 200,
+      "scope": null,
+      "minimum": 1,
+      "maximum": 5000,
+      "description": "Maximum rows shown in each dry-run before/after snapshot. The true affected row count is always reported.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.dryRun.statementTimeoutMs",
+      "type": "number",
+      "default": 30000,
+      "scope": null,
+      "minimum": 100,
+      "description": "Statement timeout (milliseconds) applied with SET LOCAL while a notebook cell runs as a dry run. A dry run is always rolled back.",
       "pro": false
     },
     {
@@ -5768,35 +6149,11 @@
       "pro": false
     },
     {
-      "key": "postgresExplorer.license.endpoint",
-      "type": "string",
-      "default": "https://nexql.astrx.dev/api",
-      "scope": "machine",
-      "description": "Base URL for the NexQL license validation API.",
-      "pro": true
-    },
-    {
-      "key": "postgresExplorer.license.enforcement",
-      "type": "string",
-      "default": "freemium",
-      "scope": "machine",
-      "enum": [
-        "off",
-        "freemium"
-      ],
-      "enumDescriptions": [
-        "No metering — all features unlimited for everyone (development / dark-ship).",
-        "Freemium: free tier gets daily/weekly per-feature allowances; paid tiers are unlimited (default)."
-      ],
-      "markdownDescription": "Controls premium feature access. `freemium` (default) gives the free tier metered daily/weekly use of premium features and unlimited use to paid subscribers. `off` disables all metering. Legacy values `soft`/`hard` are treated as `freemium`.",
-      "pro": true
-    },
-    {
       "key": "postgresExplorer.mcp.binaryPath",
       "type": "string",
       "default": "",
       "scope": "window",
-      "markdownDescription": "Absolute path to a standalone `nexql-mcp` binary. Used as a fallback when Node.js/npx is not available. When empty, NexQL tries `NEXQL_MCP_BIN`, then PATH.",
+      "markdownDescription": "Absolute path to a standalone `nexql-mcp` binary. Pro managed host only: used as a fallback when Node.js/npx is not available. When empty, NexQL tries `NEXQL_MCP_BIN`, then PATH.",
       "pro": true
     },
     {
@@ -5804,8 +6161,8 @@
       "type": "boolean",
       "default": true,
       "scope": "window",
-      "markdownDescription": "Expose NexQL's read-only database tools as an MCP server by spawning `nexql-mcp` via `npx -y nexql-mcp@latest` (stdio). VS Code Copilot and other MCP clients discover it via the extension registry. On by default.",
-      "pro": true
+      "markdownDescription": "Register NexQL's `nexql-mcp` server with VS Code so Copilot, agent mode and other MCP clients can use it. Launches a bundled binary when present, otherwise `npx -y nexql-mcp@0.8 --stdio`. Free builds use your own `nexql-mcp` profiles (`~/.config/nexql-mcp/`); Pro builds use a managed profile built from your NexQL connections; for Copilot sessions, choose them with **NexQL: Share Connections with Agents…**. On by default.",
+      "pro": false
     },
     {
       "key": "postgresExplorer.mcp.maxRows",
@@ -5823,12 +6180,13 @@
       "default": "full",
       "scope": "window",
       "enum": [
+        "core",
         "meta",
         "query",
         "dba",
         "full"
       ],
-      "markdownDescription": "Tool surface exposed to the NexQL Bot MCP client. `full` (default) sends all tools; `meta` sends a small core set plus `discover_tools`; `query`/`dba` are intent-scoped subsets.",
+      "markdownDescription": "Tool surface exposed to the NexQL Bot MCP client. `full` (default) sends all tools; `core` sends the fewest that find, read and change data; `meta` sends a small core set plus `discover_tools`; `query`/`dba` are intent-scoped subsets.",
       "pro": true
     },
     {
@@ -6100,7 +6458,97 @@
       "type": "object",
       "default": {},
       "scope": null,
-      "description": "Map of environment (production, staging, development) to color theme label.",
+      "description": "Map of environment (production, staging, development) to color theme id. A theme label also works and is rewritten to the id.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.sqlFiles.codeLens",
+      "type": "string",
+      "default": "auto",
+      "scope": null,
+      "enum": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "enumDescriptions": [
+        "Unless another SQL extension is installed",
+        "Always",
+        "Never"
+      ],
+      "description": "Show “Run” above each statement of a connected .sql file.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.sqlFiles.completions",
+      "type": "string",
+      "default": "bound",
+      "scope": null,
+      "enum": [
+        "bound",
+        "off"
+      ],
+      "enumDescriptions": [
+        "In .sql files that are connected to a database",
+        "Never in .sql files"
+      ],
+      "description": "Where NexQL suggests tables, columns and functions in .sql files.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.sqlFiles.enabled",
+      "type": "boolean",
+      "default": true,
+      "scope": null,
+      "markdownDescription": "Run `.sql` files on a NexQL connection. NexQL does nothing in a `.sql` file until you connect it.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.sqlFiles.resultsLocation",
+      "type": "string",
+      "default": "panel",
+      "scope": null,
+      "enum": [
+        "panel",
+        "beside"
+      ],
+      "enumDescriptions": [
+        "In the panel area, below the editor",
+        "In an editor column beside the file"
+      ],
+      "description": "Where results of .sql files and Query Studio open.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.sqlFiles.showStatusBar",
+      "type": "boolean",
+      "default": true,
+      "scope": null,
+      "description": "Show “NexQL: not connected” in the status bar for .sql files that are not connected.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.sqlIntelligence.enabled",
+      "type": "boolean",
+      "default": false,
+      "scope": null,
+      "markdownDescription": "(Preview) Show hover information and Go to Definition for tables, views, columns and functions in NexQL notebooks and in `.sql` files that you connected to NexQL.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.ssh.hostKeyChecking",
+      "type": "string",
+      "default": "ask",
+      "scope": "machine",
+      "enum": [
+        "ask",
+        "accept-new"
+      ],
+      "enumDescriptions": [
+        "Ask before the first connection to a host, showing the fingerprint of its key.",
+        "Record the key of an unknown host without asking."
+      ],
+      "description": "How NexQL treats an SSH host it has not seen before. A changed host key is always refused.",
       "pro": false
     },
     {
@@ -6117,6 +6565,14 @@
       "default": true,
       "scope": null,
       "description": "Enable automatic sync (pull on activation, debounced push, periodic pull).",
+      "pro": true
+    },
+    {
+      "key": "postgresExplorer.sync.encryption.enabled",
+      "type": "boolean",
+      "default": false,
+      "scope": "application",
+      "markdownDescription": "**Preview.** Offer to encrypt your personal sync space on this device before upload. Set it up with **NexQL Sync: Encryption (Preview)...**. All your devices need NexQL 2.10 or later. Team workspaces are not encrypted. It has not been reviewed by outside experts yet. Turning this off does not decrypt a space that is encrypted already.",
       "pro": true
     },
     {
@@ -6189,7 +6645,7 @@
         "basic",
         "detailed"
       ],
-      "description": "Telemetry collection mode. off disables telemetry. basic sends anonymous usage counters. detailed adds anonymized performance buckets.",
+      "description": "Telemetry collection mode. off disables telemetry. basic sends anonymous usage counters. detailed adds anonymized performance buckets. Details: https://nexql.astrx.dev/telemetry",
       "pro": false
     },
     {
@@ -6206,6 +6662,14 @@
       "default": "https://us.i.posthog.com",
       "scope": null,
       "description": "PostHog ingestion host used for telemetry transport.",
+      "pro": false
+    },
+    {
+      "key": "postgresExplorer.updates.checkForNewRelease",
+      "type": "boolean",
+      "default": true,
+      "scope": null,
+      "description": "Check GitHub for a newer NexQL release at most once a day. This sends one anonymous request to api.github.com with no identifiers and nothing about you or your databases.",
       "pro": false
     }
   ],
@@ -6231,7 +6695,7 @@
       "title": "Format SQL",
       "key": "shift+alt+f",
       "mac": "shift+alt+f",
-      "when": "editorLangId == sql || editorLangId == pgsql",
+      "when": "editorTextFocus && (nexql.sqlFileBound || nexql.queryStudioActive || editorLangId == pgsql || editorLangId == postgres || notebookType == postgres-notebook || notebookType == postgres-query)",
       "pro": false
     },
     {
@@ -6283,6 +6747,14 @@
       "pro": true
     },
     {
+      "command": "postgres-explorer.sqlFile.run",
+      "title": "Run SQL Statement",
+      "key": "ctrl+enter",
+      "mac": "cmd+enter",
+      "when": "nexql.sqlFileBound && editorTextFocus && !notebookEditorFocused",
+      "pro": false
+    },
+    {
       "command": "postgres-explorer.switchNotebookConnection",
       "title": "Switch Notebook Connection",
       "key": "ctrl+shift+c",
@@ -6298,15 +6770,27 @@
       "steps": [
         {
           "id": "nexqlWelcome.addConnection",
-          "title": "Add a database connection"
-        },
-        {
-          "id": "nexqlWelcome.openExplorer",
-          "title": "Open the NexQL explorer"
+          "title": "1. Connect a database"
         },
         {
           "id": "nexqlWelcome.newNotebook",
-          "title": "Create a SQL notebook"
+          "title": "2. Open a notebook"
+        },
+        {
+          "id": "nexqlWelcome.runQuery",
+          "title": "3. Run a query"
+        },
+        {
+          "id": "nexqlWelcome.openExplorer",
+          "title": "4. Explore results"
+        },
+        {
+          "id": "nexqlWelcome.connectAiApp",
+          "title": "5. Optional: connect an AI app via nexql-mcp"
+        },
+        {
+          "id": "nexqlWelcome.healthReport",
+          "title": "6. Database Health report"
         }
       ]
     },

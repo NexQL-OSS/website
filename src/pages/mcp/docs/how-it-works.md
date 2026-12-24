@@ -14,7 +14,7 @@ NexQL MCP is a small program that runs **on your computer**. Your AI app (Claude
 
 When the app launches, it starts `nexql-mcp` as a local process and talks to it over standard input and output. nexql-mcp works out which database to use, from a URL, a saved profile or environment variables (see [Connections](/mcp/docs/connections)), and opens a small pool of connections.
 
-In the default **read** mode, every connection is opened read-only by Postgres itself (`default_transaction_read_only = on`), on top of NexQL's own checks.
+Read tools run every query in a read-only transaction, enforced by Postgres itself, on top of NexQL's own checks.
 
 ### 2. It learns your schema
 
@@ -24,7 +24,7 @@ If it has never seen this database, nexql-mcp builds a **schema index**: a compa
 
 Along with the tool list, nexql-mcp sends the assistant short instructions. The most important ones:
 
-- Find tables with `search_schema` (or `orient` for broad questions) and confirm columns with `describe_object` **before** writing SQL.
+- Find tables with `inspect_or_search` (or `orient` for broad questions) and confirm columns with `describe_object` **before** writing SQL.
 - If a table isn't found, it doesn't exist. Ask the user instead of guessing.
 - To connect another database, use `add_database`. Never ask for a password in the chat.
 - If a column comes back as `<redacted>`, tell the user rather than working around it.
@@ -33,8 +33,8 @@ Along with the tool list, nexql-mcp sends the assistant short instructions. The 
 
 For "Which customers churned last month?" a typical sequence is:
 
-1. [`search_schema`](/mcp/docs/tools/search-schema) with "customers churn subscriptions" → finds `public.customers` and `billing.subscriptions`.
-2. [`describe_object`](/mcp/docs/tools/describe-object) on each → exact column names and types.
+1. [`inspect_or_search`](/mcp/docs/tools/inspect-or-search) with "customers churn subscriptions" → finds `public.customers` and `billing.subscriptions`.
+2. [`describe_object`](/mcp/docs/tools/describe-object) if it needs more detail → keys, indexes, enum values.
 3. [`get_join_path`](/mcp/docs/tools/get-join-path) if the link isn't obvious.
 4. [`run_select`](/mcp/docs/tools/run-select) with the finished query.
 
@@ -42,8 +42,8 @@ For "Which customers churned last month?" a typical sequence is:
 
 The SQL is parsed with **Postgres's own parser** (`libpg_query`), not matched against text patterns. Then:
 
-- `run_select` accepts exactly one `SELECT` or `WITH` statement. Anything else is refused.
-- Functions that read server files, open network links or run SQL hidden inside a string (`pg_read_file`, `dblink`, `query_to_xml`, …) are refused in every mode.
+- `run_select` accepts exactly one read-only statement, and only functions known to change nothing. Anything else is refused.
+- A change goes through a separate tool, such as `execute_sql`, and waits for your approval.
 - Tables listed in the profile's `deny_tables`, and schemas outside `schemas`, are refused.
 
 See [Access modes and guardrails](/mcp/docs/safety) for the full list.
@@ -60,6 +60,6 @@ Long results are cut at 20,000 characters, with a note saying so.
 
 ## What leaves your computer
 
-nexql-mcp sends nothing anywhere except to your database. But whatever the assistant receives (table descriptions and query results) becomes part of your conversation, so **your AI provider sees it** like anything else you type. Masking is there so that personal data doesn't make that trip.
+nexql-mcp sends your data nowhere except to your database. Once a day it asks the npm registry whether a newer version is out; `--no-update-check` turns that off. But whatever the assistant receives (table descriptions and query results) becomes part of your conversation, so **your AI provider sees it** like anything else you type. Masking is there so that personal data doesn't make that trip.
 
 > Never paste a database password into the chat. Chats are stored by your AI provider. If you already did, change that password.

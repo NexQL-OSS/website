@@ -58,6 +58,20 @@ On Linux without a running keyring, nexql-mcp falls back to an encrypted file un
 npx -y nexql-mcp@latest profile set-password billing
 ```
 
+## Through an SSH server
+
+If the database is only reachable through a jump host, add the server to the profile in your own `config.toml`:
+
+```toml
+[profiles.behind-bastion]
+host = "localhost"              # as seen from the SSH server
+dbname = "app"
+user = "readonly_agent"
+ssh_host = "bastion.example.com"
+```
+
+It uses the keys in your ssh-agent unless you set `ssh_key`. The server must already be in `known_hosts`, so connect once with `ssh` first. An unknown or changed host key ends the connection.
+
 ## Which database it connects to
 
 When nexql-mcp starts, the first of these that's present wins:
@@ -76,7 +90,7 @@ When nexql-mcp starts, the first of these that's present wins:
 
 - [`list_connections`](/mcp/docs/tools/list-connections) shows your saved profiles; [`get_current_context`](/mcp/docs/tools/get-current-context) shows which one is active.
 - [`switch_connection`](/mcp/docs/tools/switch-connection) moves the session to another profile or database.
-- Most query tools also take `connectionId` and `database` for a single call, without switching.
+- Most query tools also take `connection_id` and `database` for a single call, without switching.
 - [`search_all_databases`](/mcp/docs/tools/search-all-databases) finds which database holds a table, and [`resolve_target`](/mcp/docs/tools/resolve-target) picks a connection from a hint like "staging".
 
 So you can ask *"Compare last month's orders in shop with paid invoices in billing"* and the assistant reads each part from the right place.
@@ -93,7 +107,7 @@ deny_tables = ["auth.*"]
 max_rows = 200
 ```
 
-Each person keeps the actual connection, and their own password, in their personal config. [`export_profile`](/mcp/docs/tools/export-profile) writes a shareable version of a profile with credentials stripped, and [`import_profile`](/mcp/docs/tools/import-profile) brings one in.
+Each person keeps the actual connection, and their own password, in their personal config. `nexql-mcp profile export` prints a shareable version with credentials stripped, and `nexql-mcp profile import <file>` brings one in.
 
 ## Use a role that can only read
 

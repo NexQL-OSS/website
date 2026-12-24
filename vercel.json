@@ -155,6 +155,136 @@
       "source": "/privacy.html",
       "destination": "/privacy",
       "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/search-schema",
+      "destination": "/mcp/docs/tools/inspect-or-search",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/find-unused-indexes",
+      "destination": "/mcp/docs/tools/index-usage",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/db-dashboard",
+      "destination": "/mcp/docs/tools/db-health-check",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/deep-plan-analysis",
+      "destination": "/mcp/docs/tools/explain-query",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/auto-tune-query",
+      "destination": "/mcp/docs/tools/suggest-indexes",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/generate-migration",
+      "destination": "/mcp/docs/tools/schema-diff",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/list-extensions",
+      "destination": "/mcp/docs/tools/server-settings",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/rebuild-index",
+      "destination": "/mcp/docs/tools/refresh-index",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/create-index-concurrently",
+      "destination": "/mcp/docs/tools/apply-ddl",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/setup-connection",
+      "destination": "/mcp/docs/tools/add-database",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/export-profile",
+      "destination": "/mcp/docs/cli",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/docs/tools/import-profile",
+      "destination": "/mcp/docs/cli",
+      "permanent": true
+    },
+    {
+      "source": "/themes/first-light",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/high-noon",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/golden-hour",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/midnight-oil",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/spectrum",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/rustacean",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/pythonic",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/webflow",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/data-pipeline",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/audit-trail",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/aurora",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/solstice",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/harvest",
+      "destination": "/themes/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/themes/bloom",
+      "destination": "/themes/gallery",
+      "permanent": true
     }
   ],
   "crons": [

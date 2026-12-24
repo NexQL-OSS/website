@@ -88,7 +88,7 @@ npx -y nexql-mcp@latest --profile shop diff public staging --migration
 | --- | --- |
 | `profile export` | Prints your profiles as TOML with every secret removed, for a project's `.nexql/config.toml`. |
 | `profile import <path>` | Imports profiles from such a file. |
-| `profile readonly-role` | Prints SQL for a least-privilege read-only role. |
+| `profile readonly-role` | Prints SQL for a least-privilege read-only role. `--create` makes the role with an admin connection you use once, and saves a read-only profile for it. |
 | `profile migrate-secrets` | Moves any plain-text passwords in your config into the keyring. This also happens automatically. |
 
 ## Server options
@@ -99,9 +99,10 @@ These matter when an app starts nexql-mcp. They go in the app's config, in the `
 | --- | --- |
 | `--profile <name>` | Connect with a saved profile. |
 | `--access-mode read\|write\|admin` | See [Access modes](/mcp/docs/safety). `--allow-writes` is the same as `write`. |
-| `--tools query\|dba\|meta\|full` | See [Tool sets](/mcp/docs/tool-sets). |
+| `--tools core\|query\|dba\|meta\|full` | See [Tool sets](/mcp/docs/tool-sets). |
 | `--schemas a,b` | Only show these schemas, for profiles that don't set `schemas`. |
 | `--max-rows <n>` | Row cap for this run. |
 | `--embeddings local` | Rank schema search by meaning too. See [The schema index](/mcp/docs/schema-index). |
+| `--no-update-check` | Skip the once-a-day check for a newer version. |
 | `--i-know-what-im-doing` | Allow write or admin mode on a superuser connection. Avoid. |
 | `--http` | Serve over HTTP instead of stdio. See [Configuration](/mcp/docs/configuration#running-over-http). |

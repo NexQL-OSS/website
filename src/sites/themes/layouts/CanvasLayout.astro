@@ -31,7 +31,7 @@ const { pointer, ...props }: Props = Astro.props;
       <script is:inline src="/js/pointer.js" defer></script>
   </head>
   <body class="th site-themes">
-    {pointer === "intense" && <LandingIntro query="SELECT * FROM nexql.themes;" result="39 rows" />}
+    {pointer === "intense" && <LandingIntro query="SELECT * FROM nexql.themes;" result="27 rows" />}
     <a class="skip" href="#main">Skip to content</a>
     <main id="main" tabindex="-1"><slot /></main>
   </body>

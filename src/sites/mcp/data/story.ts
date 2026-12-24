@@ -37,7 +37,7 @@ const scenes: Scene[] = [
     where: "Mon 09:40",
     prompt: "Where in the checkout are people giving up?",
     steps: [
-      ["search_schema", "found the tables behind checkout", "9ms"],
+      ["inspect_or_search", "found the tables behind checkout", "9ms"],
       ["get_join_path", "linked website visits to real orders", "17ms"],
       ["run_select", "measured how far each visit got", "240ms"],
     ],
@@ -133,7 +133,7 @@ const scenes: Scene[] = [
     steps: [
       ["check_ddl_safety", "tested the fix before running it", "34ms"],
       ["get_ddl", "checked how the table is built", "21ms"],
-      ["auto_tune_query", "proposed a faster approach", "52ms"],
+      ["suggest_indexes", "proposed a faster approach", "52ms"],
     ],
     insight:
       "Two small pieces of work, and one trap to avoid. Refreshing the summary is instant. The shortcut that keeps it fast has to be added in two steps — written the obvious way, in one step, it would freeze every payment for four to seven minutes.",

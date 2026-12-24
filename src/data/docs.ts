@@ -136,6 +136,13 @@ export const AREAS: Area[] = [
       "Create and organise notebooks, open them quickly, jump between sections, and open the Query Tool, Query Studio or a psql session. Settings cover the query timeout, what happens when a statement in a batch fails, prompted parameters, and the SQL formatter.",
   },
   {
+    id: "sqlfiles",
+    name: "SQL files",
+    summary: "Run .sql files on a connection, with results, EXPLAIN and transactions.",
+    intro:
+      "Connect a .sql file to a database, then run one statement or the whole file, explain a statement, cancel a query, and commit or roll back the file's transaction. NexQL does nothing in a .sql file until you connect it. Settings cover suggestions, the Run links above statements and where results open.",
+  },
+  {
     id: "results",
     name: "Results & export",
     summary: "Result limits, binary display, streaming and exporting.",
@@ -233,11 +240,22 @@ const COMMAND_OVERRIDES: Record<string, string> = {
   refreshMaterializedView: "objects",
   "ddlViewer.executeRoutine": "scripts",
   disconnectDatabase: "connections",
+  exportConnectionsToNexqlConfig: "connections",
+  importConnectionsFromNexqlConfig: "connections",
+  resetWorkspaceConnectionsPrompt: "connections",
+  toggleReadOnlyMode: "connections",
+  "ssh.forgetHostKey": "connections",
+  "mcp.shareConnections": "mcp",
+  dryRunCell: "notebooks",
+  databaseHealth: "performance",
+  checkForNewRelease: "help",
+  dismissDesktopBanner: "help",
   switchNotebookConnection: "connections",
 };
 
 const COMMAND_RULES: [area: string, test: RegExp][] = [
   ["sync", /^sync\./],
+  ["sqlfiles", /^sqlFile\./],
   ["help", /^(license\.|settingsHub$|showWhatsNew$)/],
   ["diagnostics", /^(telemetry\.|showConfiguration$)/],
   ["connections", /^(sentinel\.|audit\.)/],
@@ -265,7 +283,9 @@ const COMMAND_RULES: [area: string, test: RegExp][] = [
 const SETTING_RULES: [area: string, test: RegExp][] = [
   ["sync", /^sync\./],
   ["diagnostics", /^(telemetry\.|debug$)/],
-  ["connections", /^(connections$|sentinel\.)/],
+  ["connections", /^(connections$|sentinel\.|ssh\.)/],
+  ["sqlfiles", /^sqlFiles\./],
+  ["help", /^updates\./],
   ["mcp", /^mcp\./],
   ["ai", /^(ai|opencode|claudeCode)/],
   ["schema", /^dbIndex\./],
@@ -273,7 +293,7 @@ const SETTING_RULES: [area: string, test: RegExp][] = [
   ["performance", /^performance\.slowQueryThresholdMs$/],
   ["results", /^(performance\.|query\.(autoLimitEnabled|byteaDisplayFormat)$)/],
   ["saved", /^queryHistory\./],
-  ["notebooks", /^(query\.|queryTimeout$|formatter\.|parameters\.)/],
+  ["notebooks", /^(ddlSafety\.|dryRun\.|sqlIntelligence\.|query\.|queryTimeout$|formatter\.|parameters\.)/],
 ];
 
 /**
@@ -574,6 +594,7 @@ export function describeWhen(when: string | null): { text: string; raw: boolean 
 
 /** Which reference area each sidebar view belongs to. */
 const VIEW_AREA: Record<string, string> = {
+  "nexql.sqlResults": "sqlfiles",
   postgresExplorer: "connections",
   "postgresExplorer.notebooks": "notebooks",
   "postgresExplorer.savedQueries": "saved",
