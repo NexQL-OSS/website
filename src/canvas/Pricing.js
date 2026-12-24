@@ -23,7 +23,7 @@ class Component extends DCLogic {
       ['Is it actually open source?', 'The core is MIT-licensed and forkable. The Marketplace build adds premium features on top.'],
       ['Does it work with Neon and Supabase?', 'Yes, and with any PostgreSQL-compatible service. Use direct connections, or Supabase’s session pooler — transaction-mode poolers break some features.'],
       ['How are credentials stored?', 'In VS Code’s OS-backed secret storage. .pgpass files work too.'],
-      ['What does telemetry collect?', 'Never SQL text, schema or object names, hostnames or credentials. And you can turn it off.']
+      ['What does telemetry collect?', 'Anonymous usage events, on by default in the extension. Never SQL text, schema or object names, hostnames or credentials. You can turn it off in the settings.']
     ];
     return { ...B,
       indX: A ? 120 : 0, mC: A ? 'var(--faint)' : 'var(--fg)', aC: A ? 'var(--fg)' : 'var(--faint)',

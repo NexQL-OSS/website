@@ -3,7 +3,7 @@ import LegalLayout from "../layouts/LegalLayout.astro";
 
 const title = "Terms of Service — NexQL";
 const description =
-  "Terms of Service for NexQL, the PostgreSQL VS Code extension and its optional paid Sponsor/Singularity plans.";
+  "Terms of Service for NexQL, the PostgreSQL tools for VS Code, desktop and AI agents, and the optional paid Sponsor/Singularity plans.";
 const canonical = "https://nexql.astrx.dev/terms";
 ---
 
@@ -11,9 +11,10 @@ const canonical = "https://nexql.astrx.dev/terms";
   <article class="legal">
     <p class="eyebrow">Legal</p>
     <h1>Terms of Service</h1>
-    <p class="updated">Last updated: July 19, 2026</p>
+    <p class="updated">Last updated: December 25, 2026</p>
     <p class="lede">
-      NexQL is a free, MIT-licensed PostgreSQL extension for VS Code, with optional paid{" "}<strong>Sponsor</strong> and <strong>Singularity</strong> plans. These Terms cover the{" "}<a href="https://nexql.astrx.dev/">nexql.astrx.dev</a> website, the paid checkout/licensing
+      NexQL makes PostgreSQL tools: a free, MIT-licensed extension for VS Code, NexQL Desktop and
+      NexQL MCP, with optional paid{" "}<strong>Sponsor</strong> and <strong>Singularity</strong> plans. These Terms cover the{" "}<a href="https://nexql.astrx.dev/">nexql.astrx.dev</a> website, the paid checkout/licensing
       backend, and the optional Cloud Sync and hosted AI features. They're written to be short and
       readable — if anything is unclear, email{" "}<a href="mailto:support@astrx.dev">support@astrx.dev</a>.
     </p>
@@ -46,7 +47,8 @@ const canonical = "https://nexql.astrx.dev/terms";
           >github.com/NexQL-OSS/core</a
         >{" "}
         under the MIT license, which governs your right to use, modify, and redistribute the code
-        independently of these Terms.
+        independently of these Terms. NexQL Desktop, NexQL MCP and the themes come with their own
+        licenses, stated in their repositories.
       </p>
 
       <h2>3. Paid plans (Sponsor / Singularity)</h2>
@@ -93,8 +95,8 @@ const canonical = "https://nexql.astrx.dev/terms";
       <h2>7. AI features</h2>
       <p>
         NexQL Free AI (zero-config) and the "bring your own key" providers (OpenAI, Anthropic, Gemini,
-        GitHub Models, VS Code Language Model API) generate SQL, explanations, and optimizations from
-        the prompts and schema context you send. When you use your own API key, that provider's own
+        the VS Code Language Model API and others) generate SQL, explanations, and optimizations from
+        the prompts and context you send. AI answers can be wrong: check them before you rely on them. When you use your own API key, that provider's own
         terms and privacy policy govern how they handle your data — NexQL is just the client. See our{" "}<a href="/privacy">Privacy Policy</a> for what NexQL itself stores about AI usage (short
         version: usage counts for metering, not your prompt content).
       </p>
@@ -102,14 +104,15 @@ const canonical = "https://nexql.astrx.dev/terms";
       <h2>8. Cloud Sync (paid feature)</h2>
       <p>
         Cloud Sync is opt-in and lets Sponsor/Singularity users sync connection profiles, saved
-        queries, and notebooks across devices. Database <strong>passwords are never included</strong>
-        — credentials stay local via VS Code's encrypted Secret Storage. If your paid plan lapses,
-        synced data is retained for 30 days and then purged; see the Privacy Policy for details.
+        queries, and notebooks across devices. Database <strong>passwords are never included</strong>;
+        they stay in VS Code's Secret Storage. Host names, usernames, database names and the text of
+        your queries and notebooks <strong>are</strong> uploaded, and the sync server can read them.
+        If your paid plan lapses, synced data is kept for 30 days and then deleted. The{" "}<a href="/privacy">Privacy Policy</a> lists every field.
       </p>
 
       <h2>9. Database safety — use your own judgment</h2>
       <p>
-        NexQL includes safety features (environment labels, risk scoring for destructive statements)
+        NexQL includes safety features (access modes, approvals, dry runs, environment labels, risk scoring)
         as a convenience, not a guarantee. <strong
           >You are responsible for the SQL you run</strong
         > against your databases, including anything generated or suggested by AI. Always review

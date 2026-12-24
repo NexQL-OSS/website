@@ -11,21 +11,29 @@ const canonical = "https://nexql.astrx.dev/privacy";
   <article class="legal">
     <p class="eyebrow">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: July 19, 2026</p>
+    <p class="updated">Last updated: December 25, 2026</p>
     <p class="lede">
-      NexQL is a local-first VS Code extension — most of what you do (connecting to databases, running
-      queries, viewing results) never leaves your machine. This page explains, in full, the data our{" "}<strong>website and backend services</strong> (checkout, license activation, optional Cloud Sync,
-      optional hosted AI) do collect, and — just as importantly — what they don't.
+      This policy covers the NexQL extension for VS Code, NexQL Desktop, NexQL MCP, this website, and
+      our backend (checkout, licenses, optional Cloud Sync, optional hosted AI). NexQL works on your
+      machine and talks to your database directly. Below is what leaves your machine, when, and why.
     </p>
 
     <div class="prose">
       <h2>1. What stays on your machine</h2>
-      <p>
-        The extension core runs entirely inside your VS Code instance. Database connection credentials
-        (hosts, usernames, passwords) are encrypted and stored locally using VS Code's built-in{" "}<strong>Secret Storage</strong> (OS keychain) — they are never sent to NexQL servers, even if
-        you use paid features. Query results and table data you view in NexQL never pass through our
-        backend at all; they go directly between your machine and your database.
-      </p>
+      <ul>
+        <li>
+          <strong>Passwords and keys.</strong> The extension keeps database passwords in VS Code's{" "}<strong>Secret Storage</strong>. Desktop keeps them in your OS keyring, or in an encrypted
+          file if there is none. We never receive them.
+        </li>
+        <li>
+          <strong>Query results and table data.</strong> They travel between your machine and your
+          database, not through our backend. The one exception is AI: see section 3.
+        </li>
+        <li>
+          <strong>Connection details</strong> (hosts, ports, usernames), saved queries and notebooks,
+          unless you turn on Cloud Sync. If you do, they are uploaded: see section 4.
+        </li>
+      </ul>
 
       <h2>2. Data we collect, and why</h2>
       <div class="table-wrap">
@@ -61,9 +69,21 @@ const canonical = "https://nexql.astrx.dev/privacy";
               <td>Let you see and revoke which devices are linked to your account</td>
             </tr>
             <tr>
-              <td>Connection profiles, saved queries, notebooks (no passwords)</td>
-              <td>Only if you opt in to Cloud Sync (paid feature)</td>
-              <td>Sync your workspace across your own devices</td>
+              <td>Connection profiles (including host, port, username and database name), saved queries
+                and notebooks. No passwords</td>
+              <td>Only if you turn on Cloud Sync (paid feature)</td>
+              <td>Sync your workspace across your devices, and with your team if you use team spaces</td>
+            </tr>
+            <tr>
+              <td>Email addresses and roles of team members</td>
+              <td>Only if you use a team space</td>
+              <td>Invite people and decide what they can see</td>
+            </tr>
+            <tr>
+              <td>Anonymous usage events with a random install ID</td>
+              <td>VS Code extension: <strong>on by default</strong>, you can turn it off. Desktop: only
+                if you turn it on</td>
+              <td>See which features are used and where things fail. Every event is listed on the{" "}<a href="/telemetry">Telemetry page</a></td>
             </tr>
             <tr>
               <td>Monthly AI token counts</td>
@@ -82,20 +102,49 @@ const canonical = "https://nexql.astrx.dev/privacy";
         </table>
       </div>
 
-      <h2>3. What we never collect</h2>
+      <h2>3. What AI features send</h2>
+      <p>
+        When you use an AI feature, your question and the context it needs go to the AI provider you
+        chose. That context can include table and column names, SQL and error messages. If the
+        assistant runs a query for you, it can include rows from the result.
+      </p>
       <ul>
-        <li>Database passwords or connection credentials (local Secret Storage only)</li>
-        <li>Your query results, table contents, or schema data</li>
-        <li>Full payment card numbers — Razorpay handles and stores those under PCI-DSS</li>
-        <li>The text of your AI prompts, generated SQL, or AI responses</li>
+        <li>With your own API key or CLI, it goes to that provider under its own privacy policy.</li>
+        <li>With a local model, it stays on the machine that runs the model.</li>
+        <li>
+          With NexQL Free AI, it passes through our backend to an AI gateway. We count tokens. We do
+          not store your prompts or the answers.
+        </li>
       </ul>
 
+      <h2>4. What Cloud Sync uploads</h2>
+      <p>Cloud Sync is off until you turn it on. When it is on, it uploads:</p>
+      <ul>
+        <li>
+          for each connection: its name, host, port, username, database name, SSL mode, environment
+          label, read-only flag and group, the AWS profile and region names if you use AWS sign-in,
+          and the SSH or jump host with its port and username
+        </li>
+        <li>your saved queries, including their SQL text</li>
+        <li>your notebooks</li>
+      </ul>
       <p>
-        NexQL Desktop can also send optional, anonymous usage counts. They are off by default and
-        described in full on the <a href="/telemetry">Telemetry page</a>.
+        It does <strong>not</strong> upload passwords, or the paths of key and certificate files. Data
+        is protected in transit with TLS, but <strong>the sync server can read it</strong>. Encrypting
+        it on your device first is a preview feature that is off by default. If you don't want this
+        data on our servers, use your own PostgreSQL database as the sync backend, or leave Cloud Sync
+        off. Leave secrets out of saved queries and notebooks.
       </p>
 
-      <h2>4. Third parties we use</h2>
+      <h2>5. What we never collect</h2>
+      <ul>
+        <li>Database passwords, private keys or certificates</li>
+        <li>Full payment card numbers. Razorpay handles those under PCI-DSS</li>
+        <li>The text of your AI prompts or the answers (we pass them on for NexQL Free AI and don't store them)</li>
+        <li>SQL, query results or object names through telemetry</li>
+      </ul>
+
+      <h2>6. Third parties we use</h2>
       <ul>
         <li>
           <strong
@@ -115,10 +164,18 @@ const canonical = "https://nexql.astrx.dev/privacy";
           access logs.</li
         >
         <li>
-          <strong>AI providers</strong> — if you bring your own API key (OpenAI, Anthropic, Gemini,
-          etc.), your prompts go directly to that provider under their own privacy policy. NexQL Free
-          AI routes through our managed AI gateway, which does not retain prompt content beyond what's
-          needed to complete the request.
+          <strong>AI providers</strong> — with your own key, your prompts go directly to the provider
+          you chose. NexQL Free AI goes through Vercel AI Gateway, with Cloudflare AI Gateway as a
+          possible backup, to the company that runs the model.
+        </li>
+        <li>
+          <strong>PostHog</strong> (US region) — receives the anonymous usage events described on the{" "}<a href="/telemetry">Telemetry page</a>.
+        </li>
+        <li>
+          <strong>GitHub and npm</strong> — NexQL checks them for new versions, at most once a day for
+          the extension and NexQL MCP. They see your IP address, as with any download. The extension
+          setting is <code>postgresExplorer.updates.checkForNewRelease</code>; Desktop has a switch in
+          its settings.
         </li>
         <li>
           <strong>Google Fonts</strong> — the website loads typefaces from Google Fonts' CDN, which
@@ -127,17 +184,20 @@ const canonical = "https://nexql.astrx.dev/privacy";
         </li>
       </ul>
 
-      <h2>5. Data retention</h2>
+      <h2>7. Data retention</h2>
       <p>
         License and billing records are kept for as long as your account is active, and afterward as
         needed for tax/accounting records. Cloud Sync data for an account that loses paid access is
-        retained for <strong>30 days</strong> and then permanently purged (see the retention job in our
-        backend). Monthly AI usage counters reset every calendar month and aren't kept indefinitely.
+        kept for <strong>30 days</strong> and then deleted by a daily job. Monthly AI usage counters reset every calendar month and aren't kept indefinitely.
       </p>
 
-      <h2>6. Your choices</h2>
+      <h2>8. Your choices</h2>
       <ul>
-        <li>Cloud Sync is entirely opt-in — the extension works fully without it.</li>
+        <li>Cloud Sync is opt-in. Everything else works without it.</li>
+        <li>
+          To turn off usage events in the extension, set{" "}<code>postgresExplorer.telemetry.mode</code> to <code>off</code>, or turn off telemetry in VS
+          Code itself.
+        </li>
         <li>You can revoke a linked device from your account at any time.</li>
         <li
           >You can cancel your subscription anytime; see the{" "}<a href="/terms">Terms of Service</a>.</li
@@ -148,13 +208,13 @@ const canonical = "https://nexql.astrx.dev/privacy";
         </li>
       </ul>
 
-      <h2>7. Children's privacy</h2>
+      <h2>9. Children's privacy</h2>
       <p>
         NexQL is a developer tool and is not directed at, or knowingly used to collect data from,
         children under 13.
       </p>
 
-      <h2>8. Changes to this policy</h2>
+      <h2>10. Changes to this policy</h2>
       <p>
         If we change what we collect or how we use it, we'll update the "Last updated" date above and,
         for material changes, note it in the{" "}<a
@@ -164,7 +224,7 @@ const canonical = "https://nexql.astrx.dev/privacy";
         >.
       </p>
 
-      <h2>9. Contact</h2>
+      <h2>11. Contact</h2>
       <p>
         Questions, data requests, or concerns:{" "}<a href="mailto:support@astrx.dev">support@astrx.dev</a>.
       </p>

@@ -3,7 +3,7 @@ import LegalLayout from "../layouts/LegalLayout.astro";
 
 const title = "Telemetry — NexQL";
 const description =
-  "NexQL Desktop telemetry is opt-in and off by default. Exactly what usage counts are sent, why, and what is never collected.";
+  "What anonymous usage events the NexQL extension and NexQL Desktop send, how to turn them off, and what is never collected.";
 const canonical = "https://nexql.astrx.dev/telemetry";
 
 const events = [
@@ -14,20 +14,48 @@ const events = [
   ["ai_request", "The AI provider label (for example Anthropic) and whether the turn succeeded. Never prompts, replies, model names, URLs or keys"],
   ["feature_used", "Which feature was opened, such as a DBA tab or the schema-diff script"],
 ];
+
+const extEvents = [
+  ["extension_activated / extension_deactivated, daily_active_user", "The extension started or stopped (with a session-length bucket), and once per day it is used"],
+  ["command_invoked, command_repeat_rate, feature_used", "Which NexQL command group or feature was used, and roughly how often in a row"],
+  ["connection_opened / connection_closed / connection_error", "The kind of connection, why it closed, or an error category"],
+  ["cloud_auth_selected, platform_preset_selected", "Which cloud sign-in or hosting preset was picked"],
+  ["notebook_executed, saved_query_used, schema_diff_generated, dashboard_opened, designer_opened", "That the feature was used, with size or age buckets such as the number of cells"],
+  ["ai_request, nexql_free_request, ai_chat_feedback, agentic_loop_*", "The AI provider, for NexQL Free AI also the model and tier, whether it worked, the number of turns, and thumbs up or down"],
+  ["mcp_tool_invoked, mcp_server_ready, mcp_server_resolved", "Which NexQL tool an agent called and whether it failed, the server version, and a bucket for the number of connections"],
+  ["sync_setup_completed, sync_run, sync_failure", "The sync backend type, how many items moved, how long it took, and a failure category"],
+  ["sentinel_*, gate_decision", "Environment label changes (for example from staging to production), and whether a paid feature was available"],
+  ["error_captured, ai_settings_error", "The error type and the part of NexQL it came from"],
+];
 ---
 
 <LegalLayout {title} {description} {canonical} active="telemetry">
   <article class="legal">
     <p class="eyebrow">Privacy</p>
     <h1>Telemetry</h1>
-    <p class="updated">Last updated: December 15, 2026</p>
+    <p class="updated">Last updated: December 25, 2026</p>
     <p class="lede">
-      NexQL Desktop can send a small set of anonymous usage counts. It is{" "}<strong>optional and off by default</strong>. We use it for one purpose: to see how people use
-      NexQL, which features get used and where things fail, so we can improve the product.
+      NexQL can send a small set of anonymous usage events, so we can see which features get used and
+      where things fail. In the <strong>VS Code extension this is on by default</strong> and you can
+      turn it off. In <strong>NexQL Desktop it is off</strong> until you turn it on. NexQL MCP on its
+      own sends none.
     </p>
 
     <div class="prose">
       <h2>1. You decide</h2>
+      <p><strong>VS Code extension</strong></p>
+      <ul>
+        <li>
+          Set <code>postgresExplorer.telemetry.mode</code> to <code>off</code> to stop it. The default is{" "}<code>basic</code>.
+        </li>
+        <li>It is also off whenever telemetry is off in VS Code itself (<code>telemetry.telemetryLevel</code>).</li>
+        <li>
+          <code>detailed</code> adds timing: whether a query succeeded, with duration and result-size
+          buckets. It is never on unless you choose it.
+        </li>
+        <li>The <strong>NexQL Telemetry</strong> output channel in VS Code shows the events.</li>
+      </ul>
+      <p><strong>NexQL Desktop</strong></p>
       <ul>
         <li>
           Nothing is queued or sent until you turn on <strong>Settings → General → Usage telemetry</strong>.
@@ -43,6 +71,18 @@ const events = [
         Only the fixed events below. Each event may carry only its own listed properties, and the
         app drops anything else before it is queued.
       </p>
+      <p><strong>VS Code extension</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Event</th><th>What it tells us</th></tr>
+          </thead>
+          <tbody>
+            {extEvents.map(([name, what]) => (<tr><td><code>{name}</code></td><td>{what}</td></tr>))}
+          </tbody>
+        </table>
+      </div>
+      <p><strong>NexQL Desktop</strong></p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -54,10 +94,11 @@ const events = [
         </table>
       </div>
       <p>
-        Every event also carries the app version, the operating system name (for example linux) and a
-        random install ID. The install ID is a random UUID kept in a local file
-        (<code>telemetry-id</code>, in the NexQL data folder). It is not derived from your name,
-        machine, account or email. Delete the file to get a new one.
+        Every event also carries the version and a random install ID. Extension events add the telemetry
+        mode; Desktop events add the operating system name (for example linux). The install ID is not
+        derived from your name, machine, account or email. The extension keeps it in VS Code's own
+        storage. Desktop keeps it in a file (<code>telemetry-id</code>, in the NexQL data folder);
+        delete the file to get a new one.
       </p>
 
       <h2>3. What is never sent</h2>
@@ -72,7 +113,7 @@ const events = [
       <p>
         Events are used only in aggregate, to understand engagement and feature usage for product
         improvement. They are not used for advertising, sold, or used to identify or profile
-        individual people, and they are never joined to your license or account.
+        individual people, and we do not join them to your license or account.
       </p>
       <p>
         Events are sent over HTTPS to <a href="https://posthog.com/" target="_blank" rel="noopener noreferrer">PostHog</a>{" "}(US region), which processes them on our behalf. Like any web request, the connection itself
@@ -82,7 +123,7 @@ const events = [
       <h2>5. Retention</h2>
       <p>
         Telemetry events are kept for <strong>90 days</strong> and then deleted. The random install ID
-        stays on your machine until you delete the <code>telemetry-id</code> file.
+        stays on your machine.
       </p>
 
       <h2>6. Questions</h2>
