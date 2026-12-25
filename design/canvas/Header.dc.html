@@ -91,8 +91,8 @@ class Component extends DCLogic {
     const P = this.props, theme = this.state.own || P.theme || 'dark', a = P.active || '', site = P.site || 'vsc';
     const pick = (v) => () => { if (P.onTheme) P.onTheme(v); else this.setState({ own: v }); };
     const SITES = {
-      home: { home: '/', label: 'NexQL home — all products', gh: 'https://github.com/NexQL-OSS', cta: 'Pick a product', ctaHref: '#products',
-        links: [['Products', '#products', 'Four tools, one way of working with Postgres.'], ['Principles', '#principles', 'What every NexQL tool promises, and how each one keeps it.'], ['How they fit', '#together', 'One Rust core, shared connections, one design.']] },
+      home: { home: '/', label: 'NexQL home — all products', gh: 'https://github.com/NexQL-OSS', cta: 'Pick a product', ctaHref: '/#products',
+        links: [['Products', '/#products', 'Four tools, one way of working with Postgres.'], ['Principles', '/#principles', 'What every NexQL tool promises, and how each one keeps it.'], ['How they fit', '/#together', 'One Rust core, shared connections, one design.'], ['Blog', '/blog', 'Notes on PostgreSQL from building NexQL.']] },
       vsc: { home: 'Main.dc.html', label: 'NexQL for VS Code, version 2.10.0', gh: 'https://github.com/NexQL-OSS/core', cta: 'Install — free', ctaHref: 'https://marketplace.visualstudio.com/items?itemName=ric-v.postgres-explorer',
         links: [['Tour', 'Tour.dc.html', 'Five stops, about six minutes — connect to guard.'], ['Playground', 'Playground.dc.html', 'The real workbench on sample data. Type SQL, ask the bot.'], ['MCP', 'Mcp.dc.html', 'The 44-tool server that the extension sets up for you.'], ['Pricing', 'Pricing.dc.html', 'Free forever. Sponsor from $2 when it earns it.'], ['Open core', 'OpenCore.dc.html', 'What is open, what is paid, PostgreSQL 15–19.'], ['Speed', '/vscode/performance', 'Start, memory and query times, measured.'], ['Docs', '/vscode/docs', 'Guides, reference, shortcuts and settings.']] },
       mcp: { home: 'McpHome.dc.html', label: 'NexQL MCP home, version 0.8.0', gh: 'https://github.com/NexQL-OSS/mcp', cta: 'Start the tour', ctaHref: 'McpTour.dc.html',

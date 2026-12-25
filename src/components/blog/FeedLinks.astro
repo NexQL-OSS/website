@@ -1,0 +1,13 @@
+---
+/** <link rel="alternate"> tags for the blog feeds; goes in a layout's "head" slot. */
+import { BLOG_TITLE, tagFeedHref } from "../../data/blog";
+import { SITE_URL } from "../../data/site";
+
+interface Props {
+  tag?: string;
+}
+const { tag } = Astro.props;
+---
+
+<link rel="alternate" type="application/rss+xml" title={BLOG_TITLE} href={`${SITE_URL}/blog/rss.xml`} />
+{tag && <link rel="alternate" type="application/rss+xml" title={`${BLOG_TITLE}: ${tag}`} href={`${SITE_URL}${tagFeedHref(tag)}`} />}

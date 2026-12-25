@@ -12,6 +12,13 @@
  *  - prev/next: { href, label }, optional. Shown under the page.
  *  - sidebar:  boolean, default true. false gives a single centred column (legal pages).
  *  - width:    "prose" (default, 76ch) | "wide".
+ *  - site:     the family header and footer to show, default "vsc" ("home" for family pages such as the blog).
+ *  - homeHref: where the breadcrumb's "Home" goes, default "/vscode".
+ *  - noindex:  keep the page out of search engines (blog drafts on preview deployments).
+ *  - jsonLd:   structured data for the page (defaults to Head's SoftwareApplication).
+ *  - ogTitle, ogDescription: social preview copy (default to Head's extension copy).
+ *
+ * A slot named "head" adds tags to <head>, such as a feed link.
  *
  * Page content goes in the default slot. Prose styling applies to anything
  * inside <div class="prose">.
@@ -35,9 +42,30 @@ interface Props {
   next?: Link;
   sidebar?: boolean;
   width?: "prose" | "wide";
+  site?: "vsc" | "home";
+  homeHref?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  ogTitle?: string;
+  ogDescription?: string;
 }
 
-const { title, description, canonical, crumbs = [], prev, next, sidebar = true, width = "prose" } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  crumbs = [],
+  prev,
+  next,
+  sidebar = true,
+  width = "prose",
+  site = "vsc",
+  homeHref = "/vscode",
+  noindex = false,
+  jsonLd,
+  ogTitle,
+  ogDescription,
+} = Astro.props;
 const norm = (p: string) => p.replace(/\/$/, "") || "/";
 const path = norm(Astro.url.pathname);
 const isOn = (href: string) => norm(href) === path;
@@ -46,8 +74,9 @@ const here = crumbs.length ? crumbs[crumbs.length - 1].label : title;
 const onFeatures = path === "/vscode/features" || path.startsWith("/vscode/features/");
 ---
 
-<BaseLayout {title} {description} {canonical}>
-  <Chrome client:load site="vsc" />
+<BaseLayout {title} {description} {canonical} {noindex} {jsonLd} {ogTitle} {ogDescription}>
+  <slot name="head" slot="head" />
+  <Chrome client:load {site} />
   <div class:list={["wrap", "docs", { "docs--solo": !sidebar }]}>
     {
       sidebar && (
@@ -115,7 +144,7 @@ const onFeatures = path === "/vscode/features" || path.startsWith("/vscode/featu
       {
         crumbs.length > 0 && (
           <nav class="crumbs" aria-label="Breadcrumb">
-            <a href="/vscode">Home</a>
+            <a href={homeHref}>Home</a>
             {crumbs.map((c, i) => (
               <>
                 <span aria-hidden="true">/</span>
@@ -157,7 +186,7 @@ const onFeatures = path === "/vscode/features" || path.startsWith("/vscode/featu
       }
     </main>
   </div>
-  <Chrome client:visible site="vsc" part="footer" />
+  <Chrome client:visible {site} part="footer" />
 </BaseLayout>
 
 <script>

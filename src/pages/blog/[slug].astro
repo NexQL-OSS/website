@@ -1,0 +1,121 @@
+---
+import type { GetStaticPaths } from "astro";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import FeedLinks from "../../components/blog/FeedLinks.astro";
+import { POSTS, formatDate, postHref, tagHref, type Post } from "../../data/blog";
+import { SITE_URL } from "../../data/site";
+
+export const getStaticPaths = (() => POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }))) satisfies GetStaticPaths;
+
+const { post } = Astro.props as { post: Post };
+const { Content } = post;
+const url = `${SITE_URL}${postHref(post.slug)}`;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const i = POSTS.indexOf(post);
+const newer = POSTS[i - 1];
+const older = POSTS[i + 1];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.description,
+  datePublished: iso(post.date),
+  ...(post.updated ? { dateModified: iso(post.updated) } : {}),
+  author: { "@type": "Person", name: post.author },
+  publisher: { "@type": "Organization", name: "NexQL", url: SITE_URL },
+  mainEntityOfPage: url,
+  keywords: post.tags.join(", "),
+};
+---
+
+<DocsLayout
+  title={`${post.title} | NexQL blog`}
+  description={post.description}
+  canonical={url}
+  crumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
+  sidebar={false}
+  site="home"
+  homeHref="/"
+  noindex={post.draft}
+  jsonLd={jsonLd}
+  ogTitle={post.title}
+  ogDescription={post.description}
+  prev={older && { href: postHref(older.slug), label: older.title }}
+  next={newer && { href: postHref(newer.slug), label: newer.title }}
+>
+  <FeedLinks slot="head" />
+  <meta slot="head" property="article:published_time" content={iso(post.date)} />
+  {
+    post.draft && (
+      <p class="draft" role="note">
+        Draft. This post is not published: it shows only on preview deployments and in local builds, and it is not in the
+        feeds.
+      </p>
+    )
+  }
+  <article>
+    <header>
+      <p class="meta">
+        <time datetime={iso(post.date)}>{formatDate(post.date)}</time>
+        <span>{post.author}</span>
+        {post.updated && <span>Updated {formatDate(post.updated)}</span>}
+      </p>
+      <h1>{post.title}</h1>
+      <p class="lede">{post.description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    {
+      post.tags.length > 0 && (
+        <p class="tags">
+          {post.tags.map((t) => (
+            <a href={tagHref(t)}>#{t}</a>
+          ))}
+        </p>
+      )
+    }
+  </article>
+</DocsLayout>
+
+<style>
+  .draft {
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line-2);
+    background: var(--panel-2);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font: 400 13px/1.3 var(--font-mono);
+    color: var(--muted);
+  }
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(30px, 5vw, 42px);
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    margin-top: 12px;
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .prose {
+    margin-top: 28px;
+  }
+  .tags {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 14px;
+    font: 400 13px/1.3 var(--font-mono);
+  }
+</style>
