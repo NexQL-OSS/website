@@ -50,7 +50,9 @@ function need<T>(slug: string, fm: Record<string, unknown>, key: string): T {
 }
 
 function day(slug: string, v: unknown, key: string): Date {
-  const d = v instanceof Date ? v : new Date(`${String(v)}T00:00:00Z`);
+  // YAML may hand over a Date (from another realm, so no instanceof) or the string as written.
+  const text = String(v);
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(text) ? new Date(`${text}T00:00:00Z`) : new Date(v as string | number | Date);
   if (Number.isNaN(d.getTime())) throw new Error(`blog: ${slug}.md has a "${key}" that is not YYYY-MM-DD`);
   return d;
 }
