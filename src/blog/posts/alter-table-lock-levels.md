@@ -233,4 +233,4 @@ The test table is small. Lock modes and whether a rewrite happens do not depend 
 
 ## Where these numbers come from
 
-I build [NexQL](https://nexql.astrx.dev), a set of PostgreSQL tools. NexQL Desktop has a lock forecast that shows the lock, the rewrite and the full read of a statement before you run it. I measured these rows to check its rules, and the [test that runs them against PostgreSQL 15 to 19](https://github.com/NexQL-OSS/desktop/blob/main/crates/nexql-planner/tests/lock_forecast.rs) is open source. You don't need it for anything in this post: psql and `pg_locks` are enough.
+I build [NexQL](https://nexql.astrx.dev), a set of PostgreSQL tools. NexQL Desktop has a lock forecast that shows the lock, the rewrite and the full read of a statement before you run it. Its rules come from a [test that runs statements like these against PostgreSQL 15 to 19](https://github.com/NexQL-OSS/desktop/blob/main/crates/nexql-planner/tests/lock_forecast.rs), which is open source, and I measured this table again with the same method for this post. You don't need it for anything in this post: psql and `pg_locks` are enough.
