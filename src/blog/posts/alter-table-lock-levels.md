@@ -7,7 +7,7 @@ tags:
   - postgresql
   - locks
   - migrations
-draft: true
+draft: false
 ---
 
 Most schema changes finish in milliseconds. The danger is rarely the work itself. It is the lock.
