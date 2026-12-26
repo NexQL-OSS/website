@@ -48,6 +48,13 @@ A separate page so its legacy CSS (`public/styles/demo.css` → base-theme, work
 - `draft: true` keeps a post out of production builds, the feeds and the sitemap. Drafts build in `astro dev` and on Vercel preview deployments (`VERCEL_ENV=preview`), marked as drafts and noindex.
 - To publish: set `draft: false` and the real `date`.
 
+## Compare pages
+
+- `/compare` lists the comparisons; `/compare/pgadmin`, `/compare/dbeaver` and `/compare/microsoft-postgresql` are built by `components/compare/ComparePage.astro` from `src/data/compare.ts`. Linked from the family header (Compare) and the footer's family column.
+- Every cell has a source: NexQL from its repos, the other tool from its own site or docs (listed per page). "?" means the docs don't say. Keep "Where X is better" and "NexQL's limits" whole.
+- Desktop's measured numbers come from `src/sites/desktop/data/compare.json`, the same data as `/desktop/compare`.
+- Re-check prices, versions and cells when you change `CHECKED`.
+
 ## Maintenance rules
 
 - `src/styles/brand.css` is the one brand layer for docs, legal and per-theme pages (it used to be vendored from the MCP site; it now lives here).

@@ -1,0 +1,95 @@
+---
+/**
+ * /compare: NexQL next to the tools people switch from. Each page lives in src/data/compare.ts.
+ * NexQL Desktop's measured comparison with five desktop tools stays at /desktop/compare.
+ */
+import CanvasLayout from "../../layouts/CanvasLayout.astro";
+import Chrome from "../../canvas/Chrome.js";
+import NextStep from "../../canvas/NextStep.js";
+import { CHECKED, COMPARISONS } from "../../data/compare";
+import { SITE_URL } from "../../data/site";
+
+const title = "Compare NexQL with pgAdmin, DBeaver and Microsoft’s PostgreSQL extension";
+const description =
+  "Honest comparisons of NexQL for VS Code, NexQL Desktop and NexQL MCP with pgAdmin, DBeaver and Microsoft’s PostgreSQL extension for VS Code, including where the other tool is better.";
+const canonical = `${SITE_URL}/compare`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  url: canonical,
+  hasPart: COMPARISONS.map((c) => ({ "@type": "WebPage", name: c.title, url: `${SITE_URL}/compare/${c.slug}` })),
+};
+---
+
+<CanvasLayout site="" {title} {description} {canonical} ogTitle={title} ogDescription={description} {jsonLd}>
+  <Chrome client:load site="home" active="/compare" />
+
+  <div class="idx">
+    <header class="top enter">
+      <span class="lbl">Checked {CHECKED}</span>
+      <h1>Switching tools? <span class="em">Here is the honest version.</span></h1>
+      <p>
+        NexQL next to the PostgreSQL tools people most often come from. Each page says where the other tool is better,
+        and where NexQL falls short, with a source for every claim.
+      </p>
+    </header>
+
+    <ul class="list">
+      {
+        COMPARISONS.map((c) => (
+          <li>
+            <a class="card item" href={`/compare/${c.slug}`}>
+              <span class="lbl">NexQL vs</span>
+              <span class="name">{c.rival}</span>
+              <span class="teaser">{c.teaser}</span>
+              <span class="go">Read the comparison →</span>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a class="card item" href="/desktop/compare">
+          <span class="lbl">NexQL Desktop vs</span>
+          <span class="name">Five desktop tools</span>
+          <span class="teaser">Startup, memory and large results, measured next to pgAdmin, DBeaver, Beekeeper, DbGate and Antares.</span>
+          <span class="go">See the numbers →</span>
+        </a>
+      </li>
+    </ul>
+
+    <section class="card pad">
+      <h2>How these pages are made</h2>
+      <ul class="plain">
+        <li>NexQL’s side comes from its source code on GitHub, not from this site’s other pages.</li>
+        <li>The other tools were checked against their own sites and documentation, not by hand. “?” means their documentation does not say.</li>
+        <li>NexQL’s limits stay on every page: read-only mode in the VS Code extension is opt-in, its assistant uses a hosted model by default, and NexQL Desktop is still a beta.</li>
+        <li>Something wrong or out of date? <a href="https://github.com/NexQL-OSS/website/issues" rel="noopener">Tell us ↗</a>.</li>
+      </ul>
+    </section>
+  </div>
+
+  <NextStep client:load inPage href="/#products" title="Try NexQL on your own database." em="It’s free to start." sub="Install the VS Code extension in one command, or download the Desktop beta." cta="Pick a product" pad="110px 28px 120px" />
+  <Chrome client:load site="home" part="footer" />
+</CanvasLayout>
+
+<style>
+  .idx { max-width: 1180px; margin: 0 auto; padding: 96px 28px 0; box-sizing: border-box; color: var(--fg); }
+  .top { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 820px; }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
+  .top p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 720px; }
+  .list { margin: 64px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+  .item { display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box; padding: 30px; color: var(--fg); text-decoration: none; transition: border-color .3s; }
+  .item:hover, .item:focus-visible { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+  .name { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+  .teaser { font-size: 15px; line-height: 1.6; color: var(--muted); flex: 1; }
+  .go { font-size: 14px; color: var(--accent); }
+  .pad { margin-top: 80px; padding: 28px; }
+  .pad h2 { margin: 0 0 16px; font-size: 19px; font-weight: 500; }
+  .plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--prose); }
+  .plain a { color: var(--accent); }
+  @media (max-width: 640px) {
+    .idx { padding: 64px 18px 0; }
+  }
+</style>
