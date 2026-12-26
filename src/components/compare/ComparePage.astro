@@ -1,0 +1,273 @@
+---
+/**
+ * One comparison page (/compare/<slug>). Every cell and line comes from src/data/compare.ts; Desktop's measured
+ * numbers come from the desktop benchmark (src/sites/desktop/data/compare.json), the same data as /desktop/compare.
+ * Styled like /desktop/compare, on the plain NexQL brand of the family home.
+ */
+import CanvasLayout from "../../layouts/CanvasLayout.astro";
+import Chrome from "../../canvas/Chrome.js";
+import NextStep from "../../canvas/NextStep.js";
+import { CHECKED, CHECKED_ISO, COMPARISONS, type Cell, type Comparison, type Mark } from "../../data/compare";
+import { SITE_URL } from "../../data/site";
+import bench from "../../sites/desktop/data/compare.json";
+
+interface Props {
+  c: Comparison;
+}
+const { c } = Astro.props;
+
+const WORD: Record<Mark, string> = { yes: "Yes", partial: "Partly", paid: "Paid", no: "No", unknown: "?" };
+const cell = (x: Cell) => (Array.isArray(x) ? { v: x[0], note: x[1] } : { v: x, note: "" });
+
+// Desktop next to this tool, measured on one Linux laptop (see /desktop/compare).
+const sec = (n: number) => `${n.toFixed(n < 10 ? 2 : 1)} s`;
+const mb = (n: number) => `${Math.round(n).toLocaleString("en-US")} MB`;
+const rowsFmt = (n: number) => n.toLocaleString("en-US");
+const them = c.benchKey ? bench.tools.findIndex((t) => t.key === c.benchKey) : -1;
+const nums =
+  them > 0
+    ? [
+        { label: "Ready to use", key: "ready", fmt: sec },
+        { label: "Memory when idle", key: "idleMemory", fmt: mb },
+        { label: "Showing 100,000 rows", key: "time100k", fmt: sec },
+        { label: "Most rows it showed", key: "maxRows", fmt: rowsFmt },
+      ].map((m) => {
+        const values = bench.metrics[m.key as keyof typeof bench.metrics] as (number | null)[];
+        return { label: m.label, ours: m.fmt(values[0] as number), theirs: values[them] === null ? "not reached" : m.fmt(values[them] as number) };
+      })
+    : [];
+const benchName = them > 0 ? bench.tools[them].name : "";
+const benchVersion = them > 0 ? bench.tools[them].version : "";
+const others = COMPARISONS.filter((o) => o.slug !== c.slug);
+
+const canonical = `${SITE_URL}/compare/${c.slug}`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: c.title,
+  description: c.description,
+  url: canonical,
+  dateModified: CHECKED_ISO,
+  isPartOf: { "@type": "WebSite", name: "NexQL", url: `${SITE_URL}/` },
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "NexQL", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Compare", item: `${SITE_URL}/compare` },
+      { "@type": "ListItem", position: 3, name: c.rival, item: canonical },
+    ],
+  },
+};
+---
+
+<CanvasLayout site="" title={c.title} description={c.description} canonical={canonical} ogTitle={c.title} ogDescription={c.description} jsonLd={jsonLd}>
+  <Chrome client:load site="home" active="/compare" />
+
+  <div class="cmp">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">NexQL</a><span aria-hidden="true">/</span><a href="/compare">Compare</a><span aria-hidden="true">/</span><span aria-current="page">{c.rival}</span></nav>
+
+    <header class="top enter">
+      <span class="lbl">Checked {CHECKED}</span>
+      <h1>{c.h1} <span class="em">{c.h1em}</span></h1>
+      <p>{c.intro}</p>
+    </header>
+
+    <section class="two picks" aria-label="Short answer">
+      <div class="card pad">
+        <h2>Pick {c.rival} if</h2>
+        <ul class="plain">{c.pickThem.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="card pad us">
+        <h2>Pick NexQL if</h2>
+        <ul class="plain">{c.pickUs.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </section>
+
+    <section id="facts">
+      <h2 class="h">The facts, <span class="em">side by side.</span></h2>
+      <div class="card scroll" tabindex="0" role="region" aria-label="Facts">
+        <table class="facts">
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Fact</span></th>{c.columns.map((col) => <th scope="col">{col}</th>)}</tr>
+          </thead>
+          <tbody>
+            {c.facts.map((f) => (
+              <tr>
+                <th scope="row">{f.label}</th>
+                {f.cells.map((t) => <td>{t}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="h">Feature by feature.</h2>
+      <p class="lede">
+        NexQL was checked against its own source code. {c.rival} was checked against its own site and documentation.
+        “Paid” means only a paid edition has it, and “?” that its documentation does not say. NexQL for VS Code means the
+        Marketplace build on its free tier.
+      </p>
+      <div class="card scroll" tabindex="0" role="region" aria-label="Features">
+        <table class="feat">
+          <thead>
+            <tr><th scope="col">Feature</th>{c.columns.map((col) => <th scope="col">{col}</th>)}</tr>
+          </thead>
+          {c.groups.map((g) => (
+            <tbody>
+              <tr class="grp"><th scope="rowgroup" colspan={c.columns.length + 1}><span>{g.title}</span></th></tr>
+              {g.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.label}</th>
+                  {r.cells.map((x) => {
+                    const { v, note } = cell(x);
+                    return (
+                      <td class={`v-${v}`}>
+                        <span class="w">{WORD[v]}</span>
+                        {note && <span class="n">{note}</span>}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </section>
+
+    <section class="two" id="honest">
+      <div class="card pad">
+        <h2>Where {c.rival} is better</h2>
+        <ul class="plain">{c.better.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="card pad">
+        <h2>NexQL’s limits, as they are</h2>
+        <ul class="plain">{c.limits.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </section>
+
+    {
+      nums.length > 0 && (
+        <section id="speed">
+          <h2 class="h">Measured, <span class="em">not claimed.</span></h2>
+          <p class="lede">
+            NexQL Desktop {bench.tools[0].version} and {benchName} {benchVersion} on one Linux laptop with PostgreSQL 17. Lower is better,
+            except for rows shown. macOS and Windows were not measured.
+          </p>
+          <div class="card scroll" tabindex="0" role="region" aria-label="Measured results">
+            <table class="nums">
+              <thead>
+                <tr><th scope="col"><span class="sr-only">Measure</span></th><th scope="col">NexQL Desktop</th><th scope="col">{benchName}</th></tr>
+              </thead>
+              <tbody>
+                {nums.map((n) => (
+                  <tr>
+                    <th scope="row">{n.label}</th>
+                    <td class="mono">{n.ours}</td>
+                    <td class:list={["mono", { none: n.theirs === "not reached" }]}>{n.theirs}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Row limits were lifted for the test. By default {benchName} pages or fetches results in smaller batches, so everyday use
+            feels quicker than this table suggests. <a href="/desktop/compare">All the numbers, how they were measured and where NexQL does not lead →</a>
+          </p>
+        </section>
+      )
+    }
+
+    {
+      c.switching && (
+        <section id="switch">
+          <h2 class="h">Switching, <span class="em">or not.</span></h2>
+          <div class="card pad">
+            <ul class="plain">{c.switching.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </section>
+      )
+    }
+
+    <section id="sources">
+      <h2 class="h">Sources.</h2>
+      <div class="card pad">
+        <ul class="plain">
+          {c.sources.map((s) => <li><a href={s.href} rel="noopener">{s.label} ↗</a></li>)}
+          <li>NexQL: <a href="https://github.com/NexQL-OSS/core" rel="noopener">core ↗</a>, <a href="https://github.com/NexQL-OSS/desktop" rel="noopener">desktop ↗</a> and <a href="https://github.com/NexQL-OSS/mcp" rel="noopener">mcp ↗</a> on GitHub.</li>
+        </ul>
+        <p>
+          Checked on {CHECKED}. Something wrong or out of date? <a href="https://github.com/NexQL-OSS/website/issues" rel="noopener">Tell us ↗</a> and we will fix it.
+          Product names belong to their owners. NexQL is not affiliated with them.
+        </p>
+      </div>
+    </section>
+
+    <nav class="more" aria-label="Other comparisons">
+      <span class="lbl">Also compared</span>
+      {others.map((o) => <a href={`/compare/${o.slug}`}>NexQL vs {o.rival} →</a>)}
+      <a href="/compare">All comparisons →</a>
+    </nav>
+  </div>
+
+  <NextStep client:load inPage href="/#products" title="Try NexQL on your own database." em="It’s free to start." sub="Install the VS Code extension in one command, or download the Desktop beta." cta="Pick a product" pad="110px 28px 120px" />
+  <Chrome client:load site="home" part="footer" />
+</CanvasLayout>
+
+<style>
+  .cmp { max-width: 1180px; margin: 0 auto; padding: 72px 28px 0; box-sizing: border-box; color: var(--fg); }
+  .crumbs { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--faint); margin-bottom: 36px; }
+  .crumbs a { color: var(--muted); }
+  .top { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 820px; }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
+  .top p, .lede { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 760px; }
+  .lede { font-size: 16px; }
+  section { margin-top: 96px; display: flex; flex-direction: column; gap: 20px; }
+  .picks { margin-top: 56px; }
+  .h { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.06; font-weight: 500; letter-spacing: -0.03em; }
+  .note { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .cmp a { color: var(--accent); }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .pad { padding: 28px; }
+  .pad h2 { margin: 0 0 16px; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+  .us { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--prose); }
+  .pad p { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+  .scroll { overflow-x: auto; }
+  .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+  th, td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tbody:last-child tr:last-child > * { border-bottom: 0; }
+  th { font-weight: 500; color: var(--fg); }
+  thead th { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  thead th:nth-child(2), thead th:nth-child(3):not(:last-child) { color: var(--accent); }
+  th:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); padding-left: 20px; }
+  td { color: var(--prose); line-height: 1.55; }
+  .facts { min-width: 760px; }
+  .facts th:first-child { width: 170px; }
+  .facts td { font-size: 14px; }
+  .feat { min-width: 720px; }
+  .feat th:first-child { min-width: 230px; }
+  .feat td { text-align: center; }
+  .feat .grp th { padding-top: 24px; color: var(--accent); font-size: 13px; }
+  .w { display: block; font-size: 13px; font-weight: 500; }
+  .n { display: block; margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--muted); font-weight: 400; }
+  .v-yes .w { color: var(--ok); }
+  .v-partial .w, .v-paid .w { color: var(--warn); }
+  .v-no .w, .v-unknown .w { color: var(--faint); }
+  .nums { min-width: 480px; }
+  .nums td { font-size: 13.5px; }
+  td.none { color: var(--faint); }
+
+  .more { margin-top: 96px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font-size: 15px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .cmp { padding: 48px 18px 0; }
+    section { margin-top: 72px; }
+    th:first-child, .feat th:first-child, .facts th:first-child { min-width: 140px; max-width: 160px; width: auto; padding-left: 14px; }
+  }
+</style>
