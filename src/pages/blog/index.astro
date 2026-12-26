@@ -1,0 +1,47 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import PostList from "../../components/blog/PostList.astro";
+import FeedLinks from "../../components/blog/FeedLinks.astro";
+import { BLOG_DESCRIPTION, BLOG_TITLE, POSTS, tagFeedHref } from "../../data/blog";
+import { SITE_URL } from "../../data/site";
+---
+
+<DocsLayout
+  title={BLOG_TITLE}
+  description={BLOG_DESCRIPTION}
+  canonical={`${SITE_URL}/blog`}
+  crumbs={[{ label: "Blog" }]}
+  sidebar={false}
+  site="home"
+  homeHref="/"
+  ogTitle={BLOG_TITLE}
+  ogDescription={BLOG_DESCRIPTION}
+>
+  <FeedLinks slot="head" />
+  <h1>Blog</h1>
+  <p class="lede">{BLOG_DESCRIPTION}</p>
+  <p class="feeds">
+    <a href="/blog/rss.xml">RSS feed</a>
+    <a href={tagFeedHref("postgresql")}>PostgreSQL posts only</a>
+  </p>
+  <PostList posts={POSTS} />
+</DocsLayout>
+
+<style>
+  h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    margin-top: 12px;
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .feeds {
+    margin-top: 14px;
+    display: flex;
+    gap: 18px;
+    font: 400 13px/1.3 var(--font-mono);
+  }
+</style>

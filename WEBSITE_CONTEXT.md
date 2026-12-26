@@ -23,7 +23,7 @@ Header nav: **Tour · Playground · Features · MCP · Pricing · Themes ↗ · 
 4. **Sections** (`landing/Sections.astro`): `#mcp` (links to the MCP site rather than listing tools), `#platforms`, `#compare` (table on wide screens, cards on phones), `#pricing`, `#changelog`, `#faq`, `#install`.
 5. **Footer** (`SiteFooter.astro`): product, resources, community, plus cross-links to NexQL MCP and NexQL Themes.
 
-Other pages: `/features` and `/features/<slug>` on `DocsLayout`, `/privacy` and `/terms` on `LegalLayout`, `/demo/` (noindex), `device-auth.html` (extension device authorization).
+Other pages: `/blog` (see Blog below), `/features` and `/features/<slug>` on `DocsLayout`, `/privacy` and `/terms` on `LegalLayout`, `/demo/` (noindex), `device-auth.html` (extension device authorization).
 
 **Platform compatibility:** NexQL works with any PostgreSQL-wire database. The canonical matrix lives in `docs/COMPATIBILITY.md` in the extension repo (linked from the footer).
 
@@ -40,6 +40,13 @@ A separate page so its legacy CSS (`public/styles/demo.css` → base-theme, work
 | Singularity | `singularity` | Teams / org | Razorpay subscription, flat org license |
 
 `landing/PageScripts.astro` loads `playground.js`, Razorpay, `pricing.js` and `checkout.js` after the page is idle. The pricing markup in `sections/Pricing.astro` must keep the hooks those scripts bind to (listed in the `Sections.astro` header comment). Full Razorpay setup: `RAZORPAY.md`.
+
+## Blog
+
+- Posts are Markdown files in `src/blog/posts/<slug>.md`, read by `src/data/blog.ts` (frontmatter rules are at the top of that file). Pages: `/blog`, `/blog/<slug>`, `/blog/tags/<tag>`, all on `DocsLayout` with `site="home"`.
+- Feeds (RSS 2.0, full post in `content:encoded`): `/blog/rss.xml` for every post, `/blog/tags/<tag>/rss.xml` per tag. `/blog/tags/postgresql/rss.xml` is the feed for Planet PostgreSQL, so give a post the `postgresql` tag only when it is useful with NexQL left out.
+- `draft: true` keeps a post out of production builds, the feeds and the sitemap. Drafts build in `astro dev` and on Vercel preview deployments (`VERCEL_ENV=preview`), marked as drafts and noindex.
+- To publish: set `draft: false` and the real `date`.
 
 ## Maintenance rules
 
