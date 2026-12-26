@@ -78,7 +78,7 @@ const NEXQL_FACTS = {
   vscPrice: "Free. Sponsor $2 a month and Team $9 a month add larger AI allowances, cloud sync and team sharing",
   deskPrice: "Free during the public beta",
   vscLicence: "MIT core. The Marketplace build adds closed-source Pro features on top",
-  deskLicence: "Apache-2.0 or GPL-3.0",
+  deskLicence: "GPL-3.0-only as shipped. Its own code is Apache-2.0 or GPL-3.0, but it builds on the GPL-3.0-only NexQL MCP crates",
   vscRuns: "VS Code extension, also on Open VSX for Cursor and other editors",
   deskRuns: "Native app written in Rust, for Linux, macOS and Windows. Beta builds are not signed yet",
   vscVersion: `${VERSION}`,
