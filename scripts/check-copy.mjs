@@ -34,6 +34,13 @@ const REMOVED = [
   /every connection (opens|in READ)/i,
   /opens every connection/i,
   /updates are signed/i,
+  // Pricing: Schema Diff, ERD and Plan Studio are on Free
+  /unlimited schema diff/i,
+  /schema diff, unlimited saved queries/i,
+  // Desktop ships GPL-3.0-only
+  /public beta\. apache-2\.0/i,
+  /© NexQL · Apache-2\.0/i,
+  /'NexQL Desktop', 'Apache-2\.0/i,
   // Theme colours
   /tables and columns each get/i,
   /eight (distinct|token)/i,

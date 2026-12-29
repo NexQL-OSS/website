@@ -225,8 +225,8 @@ export const FEATURES: FeatureStory[] = [
     title: "Design, diff and map your *schema*",
     summary: "Table designer, schema diff, ERD and an import wizard, all as editor tabs.",
     lede: "A table designer, schema diff with reviewed migrations, an ERD built from foreign keys, a CSV, JSON and Excel import wizard, and DBML import. Each opens as a webview in the editor.",
-    tier: "sponsor",
-    tierLabel: "Pro, Sponsor",
+    tier: "free",
+    tierLabel: "Pro, Free",
     facts: ["Table designer", "Schema diff with migration SQL", "ERD export to SVG, PNG, Mermaid and DBML", "CSV, JSON and Excel import wizard"],
     steps: [
       {
@@ -259,8 +259,8 @@ export const FEATURES: FeatureStory[] = [
     title: "From slow query to concrete *fix*",
     summary: "Read EXPLAIN ANALYZE as a tree and flame graph, compare runs, and get index suggestions.",
     lede: "Run EXPLAIN ANALYZE in a notebook cell to open an interactive plan tree, a flame graph, and a diff between runs. Index recommendations are based on your schema.",
-    tier: "sponsor",
-    tierLabel: "Pro, Sponsor",
+    tier: "free",
+    tierLabel: "Pro, Free",
     facts: ["Visual EXPLAIN", "Plan diff between runs", "Flame graph", "Index suggestions", "Charts and an Analyst tab on result sets"],
     steps: [
       {
@@ -295,8 +295,8 @@ export const FEATURES: FeatureStory[] = [
     title: "Ops metrics without leaving your *editor*",
     summary: "Connections, locks, cache hit ratio and top tables, read from pg_stat views.",
     lede: "Connections, active queries, locks, cache hit ratio and top tables, refreshed from the pg_stat views. An optional AI health chat answers from the live metrics.",
-    tier: "sponsor",
-    tierLabel: "Pro, Sponsor",
+    tier: "free",
+    tierLabel: "Pro, Free",
     facts: ["Connections and active queries", "Locks and wait events", "Top queries and tables", "AI health chat", "pg_dump and pg_restore backup workspace"],
     steps: [
       {

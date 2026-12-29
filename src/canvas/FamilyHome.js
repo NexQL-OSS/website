@@ -54,7 +54,7 @@ class Component extends DCLogic {
       ['See it before it runs', 'You should never have to guess what a tool is about to do to your data.',
         [['vsc', 'NexQL for VS Code', 'Production connections get tinted chrome, and risky statements get a scored second look before they run.'], ['desk', 'NexQL Desktop', 'Cell edits and guided dialogs show the exact SQL first; the assistant can run read-only look-ups by itself, and anything that changes data waits for your approval unless you have allowed that tool.'], ['mcp', 'NexQL MCP', 'New databases are added read-only, and you type the password on your own machine — never in the chat.']]],
       ['Open by default', 'You can read every line that touches your database, and keep using it.',
-        [['vsc', 'NexQL for VS Code', 'MIT-licensed core, on GitHub.'], ['mcp', 'NexQL MCP', 'GPL-3.0-only, on GitHub.'], ['desk', 'NexQL Desktop', 'Apache-2.0 OR GPL-3.0-only.'], ['themes', 'NexQL Themes', 'MIT.']]]];
+        [['vsc', 'NexQL for VS Code', 'MIT-licensed core, on GitHub.'], ['mcp', 'NexQL MCP', 'GPL-3.0-only, on GitHub.'], ['desk', 'NexQL Desktop', 'GPL-3.0-only, on GitHub.'], ['themes', 'NexQL Themes', 'MIT.']]]];
     // four real NexQL themes (themes/*.json): name, background, foreground, keyword, function, number, comment
     const TH = [['Mute Dark', '#0B0E14', '#E6EDF3', '#7688B8', '#C4A4B8', '#7EE8A8', '#586674'], ['Postgres Homage Dark', '#121C28', '#EDE8DF', '#8CB4D9', '#6BB3E8', '#D9A032', '#5A6F82'],
       ['Paper White', '#FFFFFF', '#111111', '#0033CC', '#990066', '#006600', '#777777'], ['Sage Day', '#F0F3EC', '#262A26', '#5E6B58', '#0F766E', '#A16207', '#9AA293']];
