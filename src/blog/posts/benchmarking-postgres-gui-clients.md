@@ -8,7 +8,7 @@ tags:
   - benchmarks
   - performance
   - tools
-draft: true
+draft: false
 ---
 
 `EXPLAIN ANALYZE` can tell you that a query returned 100,000 rows in a few hundred milliseconds. It can't tell you how long you will stare at a spinner before those rows are on your screen. That part belongs to the client, and in my tests it ranged from half a second to 48 seconds for the same query on the same server.
